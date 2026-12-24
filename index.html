@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>武俠班級經營 - 宗門啟示錄 (V7.4 萬寶靈獸版)</title>
+    <title>武俠班級經營 - 宗門啟示錄</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231a1a1a'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle'%3E%E2%9A%94%3C/text%3E%3C/svg%3E">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap');
@@ -19,6 +19,23 @@
             --rank-1: #ffd700;
             --rank-2: #c0c0c0;
             --rank-3: #cd7f32;
+            /* v10.8：氣場特效用的圖案（自己畫的 SVG，不用另外下載） */
+            --fx-flame: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 150'><defs><linearGradient id='g' x1='0' y1='1' x2='0' y2='0'><stop offset='0' stop-color='%23fff2b8'/><stop offset='.28' stop-color='%23ffb347' stop-opacity='.95'/><stop offset='.65' stop-color='%23ff4a2a' stop-opacity='.8'/><stop offset='1' stop-color='%23ff2a55' stop-opacity='0'/></linearGradient></defs><path fill='url(%23g)' d='M30 0C34 30 56 54 52 100 50 128 42 150 30 150 18 150 8 128 8 102 6 74 22 58 20 34 28 44 32 26 30 0Z'/><path fill='%23fff6cf' fill-opacity='.75' d='M30 70C33 88 42 96 40 118 39 134 35 146 30 146 24 146 20 134 20 118 20 102 29 92 30 70Z'/></svg>");
+            --fx-ring-crimson: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 172 44'><g fill='none'><ellipse cx='86' cy='22' rx='76' ry='15' stroke='%23ff5a3a' stroke-width='7' stroke-opacity='.35'/><ellipse cx='86' cy='22' rx='76' ry='15' stroke='%23ffd08a' stroke-width='2.6'/><ellipse cx='86' cy='22' rx='54' ry='10' stroke='%23ff5a3a' stroke-width='2' stroke-dasharray='14 8'/><g stroke='%23ffd08a' stroke-width='2.4'><path d='M164.0 22.0L170.0 22.0'/><path d='M158.1 27.9L163.6 29.1'/><path d='M141.2 33.0L145.4 35.1'/><path d='M115.8 36.3L118.1 39.1'/><path d='M86.0 37.5L86.0 40.5'/><path d='M56.2 36.3L53.9 39.1'/><path d='M30.8 33.0L26.6 35.1'/><path d='M13.9 27.9L8.4 29.1'/><path d='M8.0 22.0L2.0 22.0'/><path d='M13.9 16.1L8.4 14.9'/><path d='M30.8 11.0L26.6 8.9'/><path d='M56.2 7.7L53.9 4.9'/><path d='M86.0 6.5L86.0 3.5'/><path d='M115.8 7.7L118.1 4.9'/><path d='M141.2 11.0L145.4 8.9'/><path d='M158.1 16.1L163.6 14.9'/></g></g></svg>");
+            --fx-ring-gold: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 172 44'><g fill='none'><ellipse cx='86' cy='22' rx='76' ry='15' stroke='%23ffb800' stroke-width='7' stroke-opacity='.35'/><ellipse cx='86' cy='22' rx='76' ry='15' stroke='%23fff0a8' stroke-width='2.6'/><ellipse cx='86' cy='22' rx='54' ry='10' stroke='%23ffb800' stroke-width='2' stroke-dasharray='14 8'/><g stroke='%23fff0a8' stroke-width='2.4'><path d='M164.0 22.0L170.0 22.0'/><path d='M158.1 27.9L163.6 29.1'/><path d='M141.2 33.0L145.4 35.1'/><path d='M115.8 36.3L118.1 39.1'/><path d='M86.0 37.5L86.0 40.5'/><path d='M56.2 36.3L53.9 39.1'/><path d='M30.8 33.0L26.6 35.1'/><path d='M13.9 27.9L8.4 29.1'/><path d='M8.0 22.0L2.0 22.0'/><path d='M13.9 16.1L8.4 14.9'/><path d='M30.8 11.0L26.6 8.9'/><path d='M56.2 7.7L53.9 4.9'/><path d='M86.0 6.5L86.0 3.5'/><path d='M115.8 7.7L118.1 4.9'/><path d='M141.2 11.0L145.4 8.9'/><path d='M158.1 16.1L163.6 14.9'/></g></g></svg>");
+            --fx-hex: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 196 196'><polygon points='190.0,98.0 144.0,177.7 52.0,177.7 6.0,98.0 52.0,18.3 144.0,18.3' fill='%233fd1a0' fill-opacity='.10' stroke='%233fd1a0' stroke-opacity='.4' stroke-width='7'/><polygon points='190.0,98.0 144.0,177.7 52.0,177.7 6.0,98.0 52.0,18.3 144.0,18.3' fill='none' stroke='%23c9fff0' stroke-width='2.4' stroke-dasharray='30 16 30 16.9'/><g fill='%237dffd4'><path d='M192.0 98.0L175.6 89.8L175.6 106.2Z'/><path d='M145.0 179.4L143.8 161.1L129.7 169.3Z'/><path d='M51.0 179.4L66.3 169.3L52.2 161.1Z'/><path d='M4.0 98.0L20.4 106.2L20.4 89.8Z'/><path d='M51.0 16.6L52.2 34.9L66.3 26.7Z'/><path d='M145.0 16.6L129.7 26.7L143.8 34.9Z'/></g></svg>");
+            --fx-hex2: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 152 152'><polygon points='136.6,111.0 76.0,146.0 15.4,111.0 15.4,41.0 76.0,6.0 136.6,41.0' fill='none' stroke='%233fd1a0' stroke-width='2' stroke-dasharray='6 5'/><polygon points='128.0,106.0 76.0,136.0 24.0,106.0 24.0,46.0 76.0,16.0 128.0,46.0' fill='none' stroke='%239dffe0' stroke-width='1.6' stroke-opacity='.8'/></svg>");
+            --fx-dna: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 80'><g fill='none' stroke-width='2.6'><path stroke='%237dffd4' d='M3 0C3 20 21 20 21 40S3 60 3 80'/><path stroke='%233fd1a0' d='M21 0C21 20 3 20 3 40S21 60 21 80'/></g><g stroke='%23c9fff0' stroke-width='1.6' stroke-opacity='.7'><path d='M5 8H19M5 32H19M5 48H19M5 72H19'/></g></svg>");
+            --fx-moon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 142 142'><defs><radialGradient id='m' cx='.35' cy='.4' r='.8'><stop offset='0' stop-color='%23fff'/><stop offset='1' stop-color='%238fd9ff'/></radialGradient></defs><circle cx='71' cy='71' r='66' fill='%2396e1ff' fill-opacity='.10'/><path d='M98 8A66 66 0 1 0 98 134A54 54 0 1 1 98 8Z' fill='url(%23m)' fill-opacity='.92'/><circle cx='71' cy='71' r='68' fill='none' stroke='%23c8f1ff' stroke-width='1.8' stroke-dasharray='3 9'/></svg>");
+            --fx-flake: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><circle cx='90' cy='90' r='84' fill='none' stroke='%238fd9ff' stroke-width='6' stroke-opacity='.4'/><circle cx='90' cy='90' r='84' fill='none' stroke='%23e4f8ff' stroke-width='3'/><g fill='none' stroke='%23d8f5ff' stroke-width='5'><g transform='rotate(0 90 90)'><path d='M90 90V8M90 30L74 16M90 30L106 16M90 52L72 36M90 52L108 36'/></g><g transform='rotate(60 90 90)'><path d='M90 90V8M90 30L74 16M90 30L106 16M90 52L72 36M90 52L108 36'/></g><g transform='rotate(120 90 90)'><path d='M90 90V8M90 30L74 16M90 30L106 16M90 52L72 36M90 52L108 36'/></g><g transform='rotate(180 90 90)'><path d='M90 90V8M90 30L74 16M90 30L106 16M90 52L72 36M90 52L108 36'/></g><g transform='rotate(240 90 90)'><path d='M90 90V8M90 30L74 16M90 30L106 16M90 52L72 36M90 52L108 36'/></g><g transform='rotate(300 90 90)'><path d='M90 90V8M90 30L74 16M90 30L106 16M90 52L72 36M90 52L108 36'/></g></g></svg>");
+            --fx-ice: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 58'><path d='M13 0L25 18 18 58 8 58 1 18Z' fill='%235fc4ff' fill-opacity='.5'/><path d='M13 0L25 18 13 24Z' fill='%23e9fbff'/><path d='M13 0L1 18 13 24Z' fill='%23a9e6ff'/><path d='M1 18L13 24 8 58Z' fill='%236cc8f7'/><path d='M25 18L13 24 18 58Z' fill='%23bdeeff'/><path d='M13 0L25 18 18 58 8 58 1 18Z' fill='none' stroke='%23fff' stroke-width='1.4'/></svg>");
+            --fx-bolt1: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 200'><g fill='none' stroke-linejoin='round'><g stroke='%239a4dff' stroke-width='9' stroke-opacity='.38'><path d='M96 186L66 160L78 142L38 112L56 94L22 58L40 46L20 14'/><path d='M56 94L18 96L6 82'/><path d='M78 142L48 150'/></g><g stroke='%23d9b3ff' stroke-width='4'><path d='M96 186L66 160L78 142L38 112L56 94L22 58L40 46L20 14'/><path d='M56 94L18 96L6 82'/><path d='M78 142L48 150'/></g><g stroke='%23fff' stroke-width='1.8'><path d='M96 186L66 160L78 142L38 112L56 94L22 58L40 46L20 14'/><path d='M56 94L18 96L6 82'/><path d='M78 142L48 150'/></g></g></svg>");
+            --fx-bolt2: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 200'><g fill='none' stroke-linejoin='round'><g stroke='%239a4dff' stroke-width='9' stroke-opacity='.38'><path d='M146 186L178 164L162 146L206 118L188 98L222 64L204 50L222 12'/><path d='M188 98L226 102L236 88'/><path d='M162 146L196 154'/></g><g stroke='%23d9b3ff' stroke-width='4'><path d='M146 186L178 164L162 146L206 118L188 98L222 64L204 50L222 12'/><path d='M188 98L226 102L236 88'/><path d='M162 146L196 154'/></g><g stroke='%23fff' stroke-width='1.8'><path d='M146 186L178 164L162 146L206 118L188 98L222 64L204 50L222 12'/><path d='M188 98L226 102L236 88'/><path d='M162 146L196 154'/></g></g></svg>");
+            --fx-bolt3: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 200'><g fill='none' stroke-linejoin='round'><g stroke='%239a4dff' stroke-width='9' stroke-opacity='.38'><path d='M24 66L52 40L66 50L92 18L118 30L142 12L168 36L184 24L214 58'/><path d='M92 18L84 2'/><path d='M168 36L176 54'/></g><g stroke='%23d9b3ff' stroke-width='4'><path d='M24 66L52 40L66 50L92 18L118 30L142 12L168 36L184 24L214 58'/><path d='M92 18L84 2'/><path d='M168 36L176 54'/></g><g stroke='%23fff' stroke-width='1.8'><path d='M24 66L52 40L66 50L92 18L118 30L142 12L168 36L184 24L214 58'/><path d='M92 18L84 2'/><path d='M168 36L176 54'/></g></g></svg>");
+            --fx-coil: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='none'><circle cx='100' cy='100' r='90' stroke='%238a3dff' stroke-width='12' stroke-opacity='.45'/><circle cx='100' cy='100' r='90' stroke='%23e7ccff' stroke-width='7' stroke-dasharray='60 34 18 29.4'/><circle cx='100' cy='100' r='70' stroke='%23b46eff' stroke-width='5' stroke-dasharray='8 14'/></g></svg>");
+            --fx-rays: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'><defs><radialGradient id='r' gradientUnits='userSpaceOnUse' cx='120' cy='120' r='118'><stop offset='.25' stop-color='%23ffe27a' stop-opacity='0'/><stop offset='.55' stop-color='%23ffe27a' stop-opacity='.5'/><stop offset='1' stop-color='%23ffb800' stop-opacity='0'/></radialGradient></defs><path transform='rotate(0 120 120)' d='M120 120L106 4H134Z' fill='url(%23r)'/><path transform='rotate(30 120 120)' d='M120 120L112 4H128Z' fill='url(%23r)'/><path transform='rotate(60 120 120)' d='M120 120L106 4H134Z' fill='url(%23r)'/><path transform='rotate(90 120 120)' d='M120 120L112 4H128Z' fill='url(%23r)'/><path transform='rotate(120 120 120)' d='M120 120L106 4H134Z' fill='url(%23r)'/><path transform='rotate(150 120 120)' d='M120 120L112 4H128Z' fill='url(%23r)'/><path transform='rotate(180 120 120)' d='M120 120L106 4H134Z' fill='url(%23r)'/><path transform='rotate(210 120 120)' d='M120 120L112 4H128Z' fill='url(%23r)'/><path transform='rotate(240 120 120)' d='M120 120L106 4H134Z' fill='url(%23r)'/><path transform='rotate(270 120 120)' d='M120 120L112 4H128Z' fill='url(%23r)'/><path transform='rotate(300 120 120)' d='M120 120L106 4H134Z' fill='url(%23r)'/><path transform='rotate(330 120 120)' d='M120 120L112 4H128Z' fill='url(%23r)'/></svg>");
+            --fx-bagua: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='none'><circle cx='100' cy='100' r='97' stroke='%23ffd23f' stroke-width='2.6'/><circle cx='100' cy='100' r='70' stroke='%23ffd23f' stroke-width='2.2'/><circle cx='100' cy='100' r='97' stroke='%23ffb800' stroke-width='7' stroke-opacity='.25'/><g stroke='%23fff0a8' stroke-width='4'><g transform='rotate(0 100 100)'><path d='M86 9H114'/><path d='M86 16H114'/><path d='M86 23H114'/></g><g transform='rotate(45 100 100)'><path d='M86 9H97M103 9H114'/><path d='M86 16H114'/><path d='M86 23H114'/></g><g transform='rotate(90 100 100)'><path d='M86 9H114'/><path d='M86 16H97M103 16H114'/><path d='M86 23H114'/></g><g transform='rotate(135 100 100)'><path d='M86 9H97M103 9H114'/><path d='M86 16H97M103 16H114'/><path d='M86 23H114'/></g><g transform='rotate(180 100 100)'><path d='M86 9H97M103 9H114'/><path d='M86 16H97M103 16H114'/><path d='M86 23H97M103 23H114'/></g><g transform='rotate(225 100 100)'><path d='M86 9H114'/><path d='M86 16H97M103 16H114'/><path d='M86 23H97M103 23H114'/></g><g transform='rotate(270 100 100)'><path d='M86 9H97M103 9H114'/><path d='M86 16H114'/><path d='M86 23H97M103 23H114'/></g><g transform='rotate(315 100 100)'><path d='M86 9H114'/><path d='M86 16H114'/><path d='M86 23H97M103 23H114'/></g></g></g></svg>");
+            --fx-hud: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'><g fill='none'><g stroke='%23ffe27a' stroke-width='2'><path transform='rotate(0 75 75)' d='M75 2V14'/><path transform='rotate(15 75 75)' d='M75 6V14'/><path transform='rotate(30 75 75)' d='M75 6V14'/><path transform='rotate(45 75 75)' d='M75 2V14'/><path transform='rotate(60 75 75)' d='M75 6V14'/><path transform='rotate(75 75 75)' d='M75 6V14'/><path transform='rotate(90 75 75)' d='M75 2V14'/><path transform='rotate(105 75 75)' d='M75 6V14'/><path transform='rotate(120 75 75)' d='M75 6V14'/><path transform='rotate(135 75 75)' d='M75 2V14'/><path transform='rotate(150 75 75)' d='M75 6V14'/><path transform='rotate(165 75 75)' d='M75 6V14'/><path transform='rotate(180 75 75)' d='M75 2V14'/><path transform='rotate(195 75 75)' d='M75 6V14'/><path transform='rotate(210 75 75)' d='M75 6V14'/><path transform='rotate(225 75 75)' d='M75 2V14'/><path transform='rotate(240 75 75)' d='M75 6V14'/><path transform='rotate(255 75 75)' d='M75 6V14'/><path transform='rotate(270 75 75)' d='M75 2V14'/><path transform='rotate(285 75 75)' d='M75 6V14'/><path transform='rotate(300 75 75)' d='M75 6V14'/><path transform='rotate(315 75 75)' d='M75 2V14'/><path transform='rotate(330 75 75)' d='M75 6V14'/><path transform='rotate(345 75 75)' d='M75 6V14'/></g><circle cx='75' cy='75' r='56' stroke='%23ffcf33' stroke-width='5' stroke-dasharray='70 47.3'/><circle cx='75' cy='75' r='56' stroke='%23fff6cf' stroke-width='1.6' stroke-dasharray='70 47.3'/></g></svg>");
         }
 
         body {
@@ -65,7 +82,7 @@
         .pixel-btn.gold { background: linear-gradient(to bottom, #ffd700, #ff8c00); border-color: #8b4500; color: #3e1f00; }
         .pixel-btn:disabled { filter: grayscale(1); cursor: not-allowed; opacity: 0.7; transform: none; box-shadow: none; }
 
-        #app-container { max-width: 1200px; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box; }
+        #app-container { max-width: 1860px; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box; }
         header { text-align: center; padding: 15px; background: var(--panel-bg); margin-bottom: 20px; display: flex; flex-direction: column; align-items: stretch; position: relative; gap: 10px; }
         /* v9.1：上方按鈕兩排＋管理選單 */
         .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -84,17 +101,29 @@
         .gender-radio { display: flex; gap: 10px; align-items: center; color: var(--text-brown); }
         .gender-radio label { cursor: pointer; display: flex; align-items: center; gap: 5px; }
         .gender-radio input[type="radio"] { accent-color: #b88a5a; width: 16px; height: 16px; }
-        .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; padding-right: 10px; padding-bottom: 50px; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; padding-bottom: 50px; }
 
         /* 卡片與光效 */
         .student-card { background-color: rgba(40, 30, 20, 0.9); padding: 15px; display: flex; flex-direction: column; gap: 8px; position: relative; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .student-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 15px 30px rgba(0,0,0,0.6); z-index: 10; border-color: var(--text-gold); }
         .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-color); padding-bottom: 5px; margin-bottom: 5px; }
-        .student-name { font-size: 1.5rem; color: var(--text-gold); font-weight: bold; text-shadow: 1px 1px 2px #000; display:flex; align-items:center; gap:5px;}
-        .title-badge { padding: 2px 6px; border: 1px solid #ffd700; color: #ffd700; background: rgba(255,215,0,0.1); border-radius: 6px; font-size: 0.75rem; text-shadow: 0 0 6px rgba(255,215,0,0.4); }
+        .student-name { font-size: 1.5rem; color: var(--text-gold); font-weight: bold; text-shadow: 1px 1px 2px #000; display:flex; align-items:center; gap:5px; min-width: 0; flex-wrap: wrap; }
+        .student-name .sn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; max-width: 100%; }
+        .level-badge { flex: none; }
+        .student-card > .badge-row { margin-bottom: auto; }
+        /* 白板夠寬時，標題和按鈕排成同一列，多留高度給名錄 */
+        @media (min-width: 1500px) {
+            header { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 22px; }
+            .header-top { display: contents; }
+            header > .controls:not(.teacher-row) { flex: 1; order: 1; }
+            .header-icons { order: 2; }
+            header > .teacher-row { flex: 1 0 100%; order: 3; }
+        }
+        .title-badge { padding: 2px 4px; border: 1px solid #ffd700; color: #ffd700; background: rgba(255,215,0,0.1); border-radius: 6px; font-size: 0.72rem; white-space: nowrap; text-shadow: 0 0 6px rgba(255,215,0,0.4); }
         /* ── 加購功能的樣式（門派徽記、門派面板、獎賞面板）── */
-        .sect-badge { padding: 2px 6px; border: 1px solid currentColor; background: rgba(0,0,0,0.35); border-radius: 6px; font-size: 0.75rem; }
+        .sect-badge { padding: 2px 4px; border: 1px solid currentColor; background: rgba(0,0,0,0.35); border-radius: 6px; font-size: 0.72rem; white-space: nowrap; }
         .sect-panel { background: var(--panel-bg); padding: 20px; width: 480px; max-width: 92vw; max-height: 86vh; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+        @media (max-width: 640px) { .sect-panel { box-sizing: border-box; width: 96vw !important; max-width: 96vw; padding: 14px; } }   /* 手機上原本左右各超出 10px */
         .sect-panel-title { margin: 0; color: var(--text-gold); text-align: center; text-shadow: 2px 2px 0 #000; }
         .sect-create { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px dashed rgba(140, 111, 79, 0.7); }
         .sect-create input[type=text] { width: 100%; font-size: 1.05rem; padding: 6px; }
@@ -141,6 +170,13 @@
         .set-price-name { flex-grow: 1; color: var(--text-beige); font-size: 0.9rem; }
         .set-price-input { width: 88px; }
         .set-price-hint { color: #888; font-size: 0.74rem; width: 74px; text-align: right; }
+        .set-fortune-row { flex-wrap: nowrap; padding: 3px 0; }
+        .set-fortune-row .set-price-name { min-width: 0; flex: 1 1 0; }
+        .set-fortune-row small { display: block; color: #999; font-size: 0.74rem; }
+        .set-fortune-row select { width: 92px; flex: none; background: #f5ead6; color: #2b1d10; border: 2px solid var(--border-color); padding: 4px; font-family: inherit; font-size: 0.95rem; }
+        .set-fortune-pct { flex: none; width: 74px; text-align: right; color: var(--text-gold); font-size: 0.82rem; line-height: 1.3; }
+        .set-free-draw { flex-wrap: wrap; }
+        .set-free-draw input { width: 56px; text-align: center; }
         /* ── v5：自訂特權卡、勾選分派、雙獎賞、寶箱、請假 ── */
         .set-card-row { padding: 6px; background: rgba(0,0,0,0.2); border: 1px solid rgba(112, 80, 48, 0.35); }
         .set-card-name { width: 110px; }
@@ -212,7 +248,7 @@
         .duel-hp-fill { height: 100%; background: linear-gradient(to bottom, #6fe38a, #269f43); transition: width 0.45s ease-out; }
         .duel-hp-fill.low { background: linear-gradient(to bottom, #ff8a7a, #b83224); }
         .duel-hp-text { position: absolute; inset: 0; text-align: center; font-size: 0.75rem; line-height: 14px; color: #fff; text-shadow: 1px 1px 0 #000; }
-        .duel-fig { position: relative; display: flex; justify-content: center; align-items: flex-end; height: 190px; zoom: var(--fig-scale, 1); flex-shrink: 0; }
+        .duel-fig { position: relative; display: flex; justify-content: center; align-items: flex-end; height: 190px; min-width: 150px; zoom: var(--fig-scale, 1); flex-shrink: 0; --u: 0.95px; --fx: 0.95; }
         .duel-fig .duel-img { position: relative; z-index: 2; height: 180px; image-rendering: pixelated; filter: drop-shadow(0 0 10px rgba(255,255,255,0.25)); pointer-events: none; }
         .duel-fig .duel-gear { position: absolute; inset: 0; pointer-events: none; }
         #duel-side-R .duel-fig { transform: scaleX(-1); }
@@ -222,6 +258,7 @@
         .duel-timer.urgent { color: #ff6b6b; }
         .duel-timer.waiting { color: #96e1ff; }
         .duel-opts.waiting .duel-opt { filter: grayscale(0.7) brightness(0.65); cursor: wait; }
+        .duel-gap { color: var(--text-gold); }
         .duel-question { background: rgba(30,22,14,0.95); border: 3px solid var(--border-color); color: #fff; font-size: clamp(1.05rem, min(2.4vw, 3.6vh), 2rem); line-height: 1.45; padding: 12px 18px; text-align: center; width: 100%; box-sizing: border-box; word-break: break-word; min-height: 0; flex: 0 1 auto; overflow-y: auto; }
         .duel-result:empty { visibility: hidden; }
         .duel-result { background: rgba(0,0,0,0.6); padding: 4px 14px; white-space: pre-line; min-height: 2.2em; color: var(--text-gold); font-size: 1.25rem; text-align: center; text-shadow: 1px 1px 0 #000; }
@@ -251,7 +288,7 @@
         .duel-combo.full span { display: inline; animation: comboPulse 0.6s ease-in-out infinite alternate; }
         @keyframes comboPulse { from { filter: brightness(1); } to { filter: brightness(1.6) drop-shadow(0 0 6px #fff3a0); } }
         .duel-dmg.special { color: #ffd700; font-size: 3.6rem; text-shadow: 0 0 10px #ff6a00, 3px 3px 0 #000; animation-duration: 2.8s; }
-        #duel-stage.shake-effect.special-shake, .duel-img.shake-effect.special-shake { animation-duration: 0.6s; }
+        #duel-stage.shake-effect.special-shake, .fig-body.shake-effect.special-shake { animation-duration: 0.6s; }
         .duel-special { position: absolute; left: 50%; top: 38%; z-index: 30; pointer-events: none; white-space: nowrap;
             font-size: clamp(2.2rem, 6vw, 4.6rem); font-weight: bold; color: #fff3a0; letter-spacing: 0.15em;
             text-shadow: 0 0 12px var(--sp-glow, #ff9d00), 0 0 30px var(--sp-glow, #ff9d00), 4px 4px 0 #000;
@@ -270,10 +307,20 @@
         @media (max-width: 760px) {
             .duel-head { grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0, 1fr); }
             .duel-center { grid-column: 1 / -1; order: -1; }
-            .duel-fig { height: 110px; }
+            .duel-fig { height: 110px; min-width: 90px; --u: 0.55px; --fx: 0.55; }
             .duel-fig .duel-img { height: 100px; }
-            .duel-answers { gap: 8px; }
+            .duel-fig .sword-orbit, .duel-fig .sword-qi-ring { scale: 0.6; }
+            .duel-answers { gap: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+            .duel-opts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+            .duel-opt { min-width: 0; }
+            .duel-name { flex: none; white-space: nowrap; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; }
             .qb-opts { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {   /* 手機：兩邊各自一直排，原本右邊的答案會被切掉 */
+            .duel-opts { grid-template-columns: minmax(0, 1fr); gap: 5px; padding: 5px; }
+            .duel-opt { min-height: 42px; padding: 4px 8px; font-size: 0.95rem; }
+            .duel-opt .duel-key { display: none; }
+            .duel-sub { font-size: 0.7rem; text-align: center; }
         }
         #set-pw-new, #set-pw-again { width: 118px; }
         .excel-inline { color: var(--text-brown); font-size: 0.85rem; display: flex; align-items: center; gap: 4px; }
@@ -287,21 +334,21 @@
         .excel-gender { color: #00d2ff; width: 22px; text-align: center; }
         .excel-sect { color: var(--text-gold); font-size: 0.8rem; }
         #draw-info { color: var(--text-gold); font-size: 0.85rem; margin: 0 0 6px; }
+        #battle-free-note { color: #9fe3ff; font-size: 0.82rem; margin: 0; line-height: 1.4; }
 
         .lb-tabs { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
         .lb-tab { cursor: pointer; }
         .lb-tab.active { border-color: var(--text-gold); color: var(--text-gold); box-shadow: 0 0 8px rgba(255,215,0,0.4); }
 
-        .level-badge { font-family: 'Black Ops One', cursive, sans-serif; font-size: 1.8rem; color: #00d2ff; text-shadow: 0 0 5px #005f73, 2px 2px 0 #000; background: rgba(0,0,0,0.5); padding: 0 8px; border-radius: 4px; border: 1px solid #005f73; }
-        .avatar-area { display: flex; justify-content: center; align-items: flex-end; margin: 5px 0; height: 200px; overflow: hidden; position: relative; background: radial-gradient(circle at bottom, rgba(255,255,255,0.12) 0%, rgba(0,0,0,0) 70%); border-radius: 4px; border: 1px solid rgba(112, 80, 48, 0.5); }
-        .avatar-img { height: 95%; width: auto; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 0 5px rgba(0,0,0,0.5)); transition: filter 0.3s; z-index: 2; animation: breathe 3s infinite ease-in-out; }
-        @keyframes breathe { 0%, 100% { filter: drop-shadow(0 0 5px rgba(0,0,0,0.5)) brightness(1); } 50% { filter: drop-shadow(0 0 16px rgba(255,215,0,0.55)) brightness(1.12); } }
+        .level-badge { font-family: 'Black Ops One', cursive, sans-serif; font-size: 1.6rem; color: #00d2ff; text-shadow: 0 0 5px #005f73, 2px 2px 0 #000; background: rgba(0,0,0,0.5); padding: 0 8px; border-radius: 4px; border: 1px solid #005f73; }
+        .avatar-area { display: flex; justify-content: center; align-items: flex-end; margin: 5px 0; height: calc(200 * var(--u)); overflow: hidden; position: relative; background: radial-gradient(circle at bottom, rgba(255,255,255,0.12) 0%, rgba(0,0,0,0) 70%); border-radius: 4px; border: 1px solid rgba(112, 80, 48, 0.5); }
+        .avatar-img { height: calc(190 * var(--u)); width: auto; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 0 5px rgba(0,0,0,0.5)); }
 
         /* ── v4：守護靈（神獸浮在身後）── */
         .gear-guardian { position: absolute; left: 50%; bottom: 4px; height: 172px; width: auto; image-rendering: pixelated; pointer-events: none; z-index: 1;
             --gop: 0.55;
             filter: drop-shadow(0 0 8px var(--glow)) drop-shadow(0 0 20px var(--glow));
-            animation: guardianBreath 4s ease-in-out infinite; }
+            animation: guardianBreath 4s ease-in-out infinite; animation-delay: var(--t0, 0s); }
         .gear-guardian.star-2 { --gop: 0.7; height: 180px; }
         .gear-guardian.star-3 { --gop: 0.85; height: 190px; filter: drop-shadow(0 0 10px var(--glow)) drop-shadow(0 0 28px var(--glow)) brightness(1.1); }
         @keyframes guardianBreath {
@@ -312,21 +359,24 @@
             background: repeating-conic-gradient(from 0deg, var(--glow) 0deg 6deg, transparent 6deg 30deg);
             -webkit-mask: radial-gradient(circle, transparent 52%, #000 54%, #000 62%, transparent 64%);
                     mask: radial-gradient(circle, transparent 52%, #000 54%, #000 62%, transparent 64%);
-            opacity: 0.55; animation: haloSpin 14s linear infinite; }
+            opacity: 0.55; animation: haloSpin 14s linear infinite; animation-delay: var(--t0, 0s); }
         @keyframes haloSpin { to { transform: rotate(360deg); } }
 
-        /* ── v4：飛劍護身（劍繞著角色轉，轉到後面會被身體擋住）── */
-        .sword-orbit { position: absolute; left: 50%; bottom: 42%; width: 0; height: 0; pointer-events: none;
-            animation: orbitZ 6s linear infinite; animation-delay: calc(0s - var(--lag, 0s)); }
-        .sword-orbit .ox { animation: orbitX 3s ease-in-out infinite alternate; animation-delay: calc(0s - var(--lag, 0s)); }
-        .sword-orbit .oy { animation: orbitY 3s ease-in-out infinite alternate; animation-delay: calc(-1.5s - var(--lag, 0s)); }
+        /* ── v4：飛劍護身（劍繞著角色轉，轉到後面會被身體擋住）──
+           v10.8：前面、後面各畫一把輪流顯示。原本是一直改 z-index，瀏覽器每一格都要重算全班的卡片，舊電腦會卡 */
+        .sword-orbit { position: absolute; left: 50%; bottom: 42%; width: 0; height: 0; pointer-events: none; z-index: 1; --ow: 66px; --oa: -52px; --ob: 30px;
+            animation: orbitBack 6s linear infinite; animation-delay: calc(var(--t0, 0s) - var(--lag, 0s)); }
+        .sword-orbit.front { z-index: 4; animation-name: orbitFront; }
+        .sword-orbit .ox { animation: orbitX 3s ease-in-out infinite alternate; animation-delay: calc(var(--t0, 0s) - var(--lag, 0s)); }
+        .sword-orbit .oy { animation: orbitY 3s ease-in-out infinite alternate; animation-delay: calc(var(--t0, 0s) - 1.5s - var(--lag, 0s)); }
         .sword-orbit .sword-img { position: absolute; height: 84px; width: auto; left: -28px; top: -42px; image-rendering: pixelated;
             filter: drop-shadow(0 0 4px var(--glow)) drop-shadow(0 0 10px var(--glow));
-            animation: orbitTilt 3s ease-in-out infinite alternate; animation-delay: calc(0s - var(--lag, 0s)); }
+            animation: orbitTilt 3s ease-in-out infinite alternate; animation-delay: calc(var(--t0, 0s) - var(--lag, 0s)); }
         .sword-orbit.ghost .sword-img { filter: blur(1px) drop-shadow(0 0 8px var(--glow)); }
-        @keyframes orbitZ { 0%, 49.9% { z-index: 4; } 50%, 100% { z-index: 1; } }
-        @keyframes orbitX { from { transform: translateX(-66px); } to { transform: translateX(66px); } }
-        @keyframes orbitY { from { transform: translateY(-52px) scale(0.7); } to { transform: translateY(30px) scale(1.12); } }
+        @keyframes orbitFront { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+        @keyframes orbitBack { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+        @keyframes orbitX { from { transform: translateX(calc(var(--ow) * -1)); } to { transform: translateX(var(--ow)); } }
+        @keyframes orbitY { from { transform: translateY(var(--oa)) scale(0.7); } to { transform: translateY(var(--ob)) scale(1.12); } }
         @keyframes orbitTilt { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
 
         /* ── v10：神兵合併後換外觀（+1 開鋒、+2 通靈、+3 神兵）── */
@@ -335,7 +385,7 @@
             filter: drop-shadow(0 0 1px #fff6c0) drop-shadow(0 0 2px #ffd700) drop-shadow(0 0 10px var(--glow)) drop-shadow(0 0 22px var(--glow)) brightness(1.2); }
         .sword-orbit.lv-3 .sword-img { height: 110px; left: -36px; top: -55px;
             filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 12px var(--glow)) drop-shadow(0 0 28px var(--glow)) brightness(1.25);
-            animation: orbitTilt 3s ease-in-out infinite alternate, swordRainbow 4s linear infinite; animation-delay: calc(0s - var(--lag, 0s)), 0s; }
+            animation: orbitTilt 3s ease-in-out infinite alternate, swordRainbow 4s linear infinite; animation-delay: calc(var(--t0, 0s) - var(--lag, 0s)), var(--t0, 0s); }
         .sword-orbit.ghost.lv-2 .sword-img, .sword-orbit.ghost.lv-3 .sword-img { filter: blur(1.5px) drop-shadow(0 0 10px var(--glow)); }
         @keyframes swordRainbow { from { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 12px var(--glow)) drop-shadow(0 0 28px var(--glow)) brightness(1.25) hue-rotate(0deg); }
             to { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 12px var(--glow)) drop-shadow(0 0 28px var(--glow)) brightness(1.25) hue-rotate(360deg); } }
@@ -348,7 +398,7 @@
         /* +3：身邊多一圈劍氣環 */
         .sword-qi-ring { position: absolute; left: 50%; bottom: 18%; width: 190px; height: 56px; margin-left: -95px; border-radius: 50%; pointer-events: none; z-index: 0;
             border: 3px dashed var(--glow); box-shadow: 0 0 12px var(--glow), inset 0 0 10px var(--glow); opacity: 0.7;
-            animation: qiRingSpin 3s linear infinite; }
+            animation: qiRingSpin 3s linear infinite; animation-delay: var(--t0, 0s); }
         @keyframes qiRingSpin { from { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.08); } to { transform: rotate(360deg) scale(1); } }
         .flying-sword.lv-1 { filter: drop-shadow(0 0 8px var(--glow)) drop-shadow(0 0 22px var(--glow)) brightness(1.15); }
         .flying-sword.lv-2 { height: 130px; filter: drop-shadow(0 0 2px #ffd700) drop-shadow(0 0 12px var(--glow)) drop-shadow(0 0 28px var(--glow)) brightness(1.2); }
@@ -358,43 +408,157 @@
         .inventory-item img.sw-lv-2, .awaken-box img.sw-lv-2 { filter: drop-shadow(0 0 2px #ffd700) drop-shadow(0 0 6px #ffd700); }
         .inventory-item img.sw-lv-3, .awaken-box img.sw-lv-3 { animation: swordRainbow 3s linear infinite; }
 
-        /* ── v4：氣場（純外觀，換光暈顏色）── */
-        .avatar-area.has-aura { background: radial-gradient(ellipse at 50% 100%, rgba(var(--aura-rgb), 0.42) 0%, rgba(var(--aura-rgb), 0.12) 45%, rgba(0,0,0,0) 72%); }
-        .avatar-area.has-aura::after { content: ''; position: absolute; left: 50%; bottom: 4px; width: 150px; height: 26px; margin-left: -75px; border-radius: 50%; z-index: 0; pointer-events: none;
-            border: 2px solid rgba(var(--aura-rgb), 0.7); box-shadow: 0 0 14px rgba(var(--aura-rgb), 0.8), inset 0 0 10px rgba(var(--aura-rgb), 0.6);
-            animation: auraRing 2.6s ease-in-out infinite; }
-        .avatar-area.has-aura .avatar-img { animation: auraBreathe 3s infinite ease-in-out; }
-        @keyframes auraRing { 0%, 100% { transform: scale(0.92); opacity: 0.6; } 50% { transform: scale(1.06); opacity: 1; } }
-        @keyframes auraBreathe {
-            0%, 100% { filter: drop-shadow(0 0 6px rgba(var(--aura-rgb), 0.5)) brightness(1); }
-            50% { filter: drop-shadow(0 0 18px rgba(var(--aura-rgb), 0.95)) brightness(1.12); }
-        }
-        /* ── v10：同時戴 2～3 個氣場：光暈混色、腳下光圈多色輪流轉；5 種集齊戴滿 3 格多一圈五彩光 ── */
-        @property --aura-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+        /* 氣場：卡片底色照氣場顏色染一層（戴兩三個就混色） */
+        .avatar-area.has-aura { background: radial-gradient(ellipse at 50% 100%, rgba(var(--aura-rgb), 0.34) 0%, rgba(var(--aura-rgb), 0.1) 45%, rgba(0,0,0,0) 72%); border-color: rgba(var(--aura-rgb), 0.55); }
         .avatar-area.multi-aura { background:
-            radial-gradient(ellipse at 28% 100%, rgba(var(--aura-rgb), 0.38) 0%, rgba(var(--aura-rgb), 0.1) 40%, rgba(0,0,0,0) 65%),
-            radial-gradient(ellipse at 72% 100%, rgba(var(--aura-rgb2), 0.38) 0%, rgba(var(--aura-rgb2), 0.1) 40%, rgba(0,0,0,0) 65%),
-            radial-gradient(ellipse at 50% 60%, rgba(var(--aura-rgb3), 0.22) 0%, rgba(0,0,0,0) 60%); }
-        .avatar-area.multi-aura::after, .duel-aura-ring.multi { border: none; box-shadow: none;
-            background: conic-gradient(from var(--aura-ang), rgb(var(--aura-rgb)), rgb(var(--aura-rgb2)), rgb(var(--aura-rgb3)), rgb(var(--aura-rgb)));
-            -webkit-mask: radial-gradient(ellipse, transparent 56%, #000 60%, #000 76%, transparent 82%);
-                    mask: radial-gradient(ellipse, transparent 56%, #000 60%, #000 76%, transparent 82%);
-            filter: drop-shadow(0 0 6px rgb(var(--aura-rgb))) blur(0.4px);
-            animation: auraRing 2.6s ease-in-out infinite, auraSpin 3s linear infinite; }
-        @keyframes auraSpin { to { --aura-ang: 360deg; } }
-        .avatar-area.multi-aura .avatar-img { animation: multiAuraBreathe 4.5s infinite ease-in-out; }
-        @keyframes multiAuraBreathe {
-            0%, 100% { filter: drop-shadow(0 0 14px rgba(var(--aura-rgb), 0.9)) brightness(1.1); }
-            33% { filter: drop-shadow(0 0 14px rgba(var(--aura-rgb2), 0.9)) brightness(1.1); }
-            66% { filter: drop-shadow(0 0 14px rgba(var(--aura-rgb3), 0.9)) brightness(1.1); } }
-        .avatar-area.aura-rainbow::before { content: ''; position: absolute; left: 50%; bottom: 14px; width: 168px; height: 168px; margin-left: -84px; border-radius: 50%; pointer-events: none; z-index: 0;
-            background: conic-gradient(from var(--aura-ang), #ff5a4a, #ffd700, #3fd1a0, #96e1ff, #b46eff, #ff5a4a);
-            -webkit-mask: radial-gradient(circle, transparent 60%, #000 63%, #000 67%, transparent 70%);
-                    mask: radial-gradient(circle, transparent 60%, #000 63%, #000 67%, transparent 70%);
-            filter: blur(1px) drop-shadow(0 0 8px #fff); opacity: 0.75; animation: auraSpin 6s linear infinite; }
-        .duel-aura-ring { position: absolute; left: 50%; bottom: 0; width: 170px; height: 30px; margin-left: -85px; border-radius: 50%; z-index: 0; pointer-events: none;
-            border: 2px solid rgba(var(--aura-rgb), 0.75); box-shadow: 0 0 16px rgba(var(--aura-rgb), 0.9), inset 0 0 10px rgba(var(--aura-rgb), 0.6);
-            animation: auraRing 2.6s ease-in-out infinite; }
+            radial-gradient(ellipse at 28% 100%, rgba(var(--aura-rgb), 0.32) 0%, rgba(var(--aura-rgb), 0.08) 40%, rgba(0,0,0,0) 65%),
+            radial-gradient(ellipse at 72% 100%, rgba(var(--aura-rgb2), 0.32) 0%, rgba(var(--aura-rgb2), 0.08) 40%, rgba(0,0,0,0) 65%),
+            radial-gradient(ellipse at 50% 60%, rgba(var(--aura-rgb3), 0.18) 0%, rgba(0,0,0,0) 60%); }
+        /* ══ v10.8：人物舞台（卡片、歷練、對戰共用）══
+           由後到前：氣場後層 → 飛劍（繞圈時會換前後）→ 靈獸後層＋人＋靈獸前層 → 氣場前層
+           --u 是大小單位（卡片 1px，歷練、對戰用倍數），--t0 是「從開網頁到現在幾秒」，重畫名錄時動畫才會接著動、不會從頭跳 */
+        :where(.fig) { --u: 1px; --fx: 1; }
+        .fig-body { position: relative; z-index: 2; display: flex; justify-content: center; align-items: flex-end; }
+        .fig-bob { position: relative; display: flex; justify-content: center; align-items: flex-end; }
+        .fig.riding .fig-bob { width: 0; height: calc(200 * var(--u)); animation: rideBob 3.2s ease-in-out infinite; animation-delay: calc(var(--t0, 0s) + var(--t, 0s)); }
+        @keyframes rideBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5%); } }
+        .fig.riding .fig-bob > .rider { position: absolute; left: calc(var(--rx) * var(--u)); bottom: calc(var(--rb) * var(--u)); height: calc(var(--rh) * var(--u)); width: auto; max-width: none;
+            transform: translateX(-50%); clip-path: var(--rc); filter: none; z-index: 2; }
+        .mount { position: absolute; left: calc(var(--mx) * var(--u)); bottom: calc(var(--my) * var(--u)); width: calc(var(--m) * var(--u)); height: calc(var(--m) * var(--u)); pointer-events: none; z-index: 1; }
+        .mount.front { z-index: 3; }
+        .mount.flip { transform: scaleX(-1); }
+        .fig .mount img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; image-rendering: pixelated; filter: none; transition: none; }
+        .fig .mount .wing { transform-origin: var(--jo); animation: rideFlap var(--fd, 1.6s) ease-in-out infinite; animation-delay: calc(var(--t0, 0s) + var(--t, 0s)); }
+        @keyframes rideFlap { 0%, 100% { transform: rotate(calc(var(--fa) * -1)); } 50% { transform: rotate(var(--fa)); } }
+        .mount .rein { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+        /* 靈獸的光：1 星微光、2 星腳下多一圈懸浮能量環、3 星再加光環和往上飄的光點 */
+        .ride-glow { position: absolute; left: 50%; bottom: calc(6 * var(--u)); width: calc(210 * var(--u)); height: calc(190 * var(--u)); margin-left: calc(-105 * var(--u)); pointer-events: none; z-index: 0;
+            background: radial-gradient(ellipse, var(--glow), transparent 68%); opacity: 0.28; }
+        .ride-glow.star-2 { opacity: 0.4; }
+        .ride-glow.star-3 { opacity: 0.55; }
+        .ride-ring { position: absolute; left: 50%; bottom: calc(1 * var(--u)); width: calc(150 * var(--u)); height: calc(26 * var(--u)); margin-left: calc(-75 * var(--u)); box-sizing: border-box; border-radius: 50%; pointer-events: none; z-index: 1;
+            border: 3px solid var(--glow); box-shadow: 0 0 12px var(--glow), inset 0 0 10px var(--glow); animation: ridePulse 2.4s ease-in-out infinite; animation-delay: var(--t0, 0s); }
+        @keyframes ridePulse { 0%, 100% { transform: scale(0.86); opacity: 0.55; } 50% { transform: scale(1.06); opacity: 1; } }
+        .fig.riding .guardian-halo { width: calc(196 * var(--u)); height: calc(196 * var(--u)); margin-left: calc(-98 * var(--u)); bottom: 0; }
+        .fig.riding .sword-orbit { bottom: calc(var(--sc) * var(--u)); --ow: 84px; --oa: calc(var(--sh) * -1px); --ob: calc(var(--sh) * 1px); }   /* 坐在靈獸上的人位置比較高或比較低，劍從前面經過時要走在下巴以下，劍光才不會蓋住臉 */
+        .fig.riding .sword-orbit .sword-img { scale: 0.76; }   /* 騎乘時人只露出上半身，劍也縮小一點才相稱 */
+        .fig.riding .sword-qi-ring { bottom: calc(8 * var(--u)); }
+        .ride-enter { animation: rideEnter 0.75s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+        @keyframes rideEnter { 0% { transform: translate(-90px, -70px) scale(0.6); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+
+        /* ══ v10.8：五種氣場各自的特效 ══ 240×200 的舞台，原點在腳下正中間；只動 transform／opacity，教室的電腦才跑得順 */
+        .afx { position: absolute; left: 50%; bottom: 0; width: 240px; height: 200px; margin-left: -120px; pointer-events: none; z-index: 0; transform: scale(var(--fx)); transform-origin: 50% 100%; }
+        .afx.front { z-index: 5; }
+        .afx i { position: absolute; display: block; background: center / 100% 100% no-repeat; }
+        .afx i, .afx b { animation-delay: calc(var(--t0, 0s) + var(--d, 0s)) !important; }   /* 各自的時間差寫在 --d */
+        @keyframes fxSpin { to { transform: rotate(360deg); } }
+        @keyframes fxSpinR { to { transform: rotate(-360deg); } }
+        @keyframes fxPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+        .afx .flat { transform: scaleY(0.25); }   /* 把圓壓扁，看起來像躺在地上的陣 */
+
+        /* 赤霞：電漿推進器（火舌＋套著身體往上升的約束環） */
+        .fx-crimson .glow { left: 20px; bottom: -30px; width: 200px; height: 190px; background-image: radial-gradient(ellipse at 50% 80%, rgba(255,110,50,.75), rgba(255,60,40,.25) 45%, transparent 70%); animation: fxPulse 1.6s ease-in-out infinite; }
+        .fx-crimson .tg { bottom: 6px; background-image: var(--fx-flame); transform-origin: 50% 100%; opacity: 0; animation: fxPlasma 1.6s ease-out infinite; }
+        .fx-crimson .tg1 { left: 6px;   width: 58px; height: 122px; --d: -.2s; }
+        .fx-crimson .tg2 { left: 40px;  width: 66px; height: 168px; --d: -.95s; }
+        .fx-crimson .tg3 { left: 134px; width: 66px; height: 172px; --d: -.55s; }
+        .fx-crimson .tg4 { left: 176px; width: 58px; height: 118px; --d: -1.3s; }
+        @keyframes fxPlasma { 0% { transform: scale(.75, .55); opacity: 0; } 25% { opacity: .95; } 70% { opacity: .8; } 100% { transform: scale(.9, 1.15) translateY(-10px); opacity: 0; } }
+        .fx-crimson .ring { left: 34px; bottom: -4px; width: 172px; height: 44px; background-image: var(--fx-ring-crimson); }
+        .fx-crimson .lift { left: 35px; bottom: 6px; width: 170px; height: 38px; border: 3px solid #ffb25a; border-radius: 50%; box-sizing: border-box; opacity: 0; clip-path: inset(0 0 50% 0); animation: fxLift 2.6s linear infinite; }
+        .fx-crimson.front .lift { clip-path: inset(50% 0 0 0); }
+        .fx-crimson .lift2 { --d: -1.3s; }
+        @keyframes fxLift { 0% { transform: translateY(0) scale(1.05); opacity: 0; } 15% { opacity: .95; } 80% { opacity: .5; } 100% { transform: translateY(-165px) scale(.62); opacity: 0; } }
+
+        /* 碧落：全息護盾（六角框對轉＋兩側能量螺旋＋掃描線） */
+        .fx-jade .glow { left: 10px; bottom: -10px; width: 220px; height: 210px; background-image: radial-gradient(ellipse at 50% 50%, rgba(63,209,160,.38), transparent 68%); }
+        .fx-jade .hex { left: 22px; bottom: 2px; width: 196px; height: 196px; background-image: var(--fx-hex); animation: fxSpin 22s linear infinite; }
+        .fx-jade .hex2 { left: 44px; bottom: 24px; width: 152px; height: 152px; background-image: var(--fx-hex2); animation: fxSpinR 14s linear infinite; }
+        .fx-jade .dna { bottom: 0; width: 24px; height: 200px; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 25%, #000 80%, transparent); mask: linear-gradient(transparent, #000 25%, #000 80%, transparent); }
+        .fx-jade .dnaL { left: 0; } .fx-jade .dnaR { right: 0; }
+        .fx-jade .dna b { position: absolute; left: 0; top: 0; width: 24px; height: 280px; background: var(--fx-dna) 0 0 / 24px 80px repeat-y; animation: fxDna 2.6s linear infinite; }
+        @keyframes fxDna { to { transform: translateY(-80px); } }
+        .fx-jade .scan { left: 36px; bottom: 8px; width: 168px; height: 30px; background-image: linear-gradient(to top, rgba(216,255,240,.95) 0 2px, rgba(63,209,160,.4) 3px, transparent); animation: fxScan 3.4s ease-in-out infinite alternate; }
+        @keyframes fxScan { from { transform: translateY(0); } to { transform: translateY(-160px); } }
+
+        /* 寒月：冰晶浮游砲（四枚冰晶懸浮＋寒月＋腳下旋轉的雪花陣） */
+        .fx-frost .moon { left: 49px; bottom: 52px; width: 142px; height: 142px; background-image: var(--fx-moon); animation: fxSway 7s ease-in-out infinite; }
+        @keyframes fxSway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+        .fx-frost .flat { left: 30px; bottom: -70px; width: 180px; height: 180px; }
+        .fx-frost .flake { left: 0; top: 0; width: 180px; height: 180px; background-image: var(--fx-flake); animation: fxSpin 16s linear infinite; }
+        .fx-frost .bitbox { width: 26px; height: 58px; animation: fxHover 2.8s ease-in-out infinite; }
+        .fx-frost .bitbox i { width: 26px; height: 58px; background-image: var(--fx-ice); transform: var(--r); }
+        .fx-frost .b1 { left: 10px;  bottom: 118px; --r: rotate(-24deg); }
+        .fx-frost .b2 { right: 10px; bottom: 118px; --r: rotate(24deg); --d: -1.4s; }
+        .fx-frost .b3 { left: 20px;  bottom: 22px; --r: rotate(-150deg) scale(.8); --d: -.7s; }
+        .fx-frost .b4 { right: 20px; bottom: 22px; --r: rotate(150deg) scale(.8); --d: -2.1s; }
+        @keyframes fxHover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+        .fx-frost .mist { bottom: -16px; width: 170px; height: 56px; background-image: radial-gradient(ellipse, rgba(200,240,255,.5), transparent 68%); animation: fxDrift 6s ease-in-out infinite alternate; }
+        .fx-frost .m1 { left: 0; } .fx-frost .m2 { right: 0; animation-direction: alternate-reverse; }
+        @keyframes fxDrift { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
+
+        /* 紫電：特斯拉線圈（繞身電環前後各半圈＋閃電輪流放電；放慢、不快速連閃） */
+        .fx-thunder .glow { left: 14px; bottom: -8px; width: 212px; height: 206px; background-image: radial-gradient(ellipse at 50% 52%, rgba(170,90,255,.5), rgba(110,60,255,.16) 50%, transparent 70%); animation: fxPulse 2.7s ease-in-out infinite; }
+        .fx-thunder .bolt { left: 0; bottom: 0; width: 240px; height: 200px; opacity: 0; animation: fxZap 3.6s linear infinite; }
+        .fx-thunder .z1 { background-image: var(--fx-bolt1); }
+        .fx-thunder .z2 { background-image: var(--fx-bolt2); --d: -1.2s; }
+        .fx-thunder .z3 { background-image: var(--fx-bolt3); --d: -2.4s; }
+        @keyframes fxZap { 0% { opacity: 0; } 4% { opacity: 1; } 24% { opacity: .8; } 36% { opacity: 0; } 100% { opacity: 0; } }
+        .fx-thunder .half { left: 0; bottom: 62px; width: 240px; height: 48px; overflow: hidden; }
+        .fx-thunder .half .flat { left: 20px; top: -76px; width: 200px; height: 200px; }
+        .fx-thunder .half .coil { left: 0; top: 0; width: 200px; height: 200px; background-image: var(--fx-coil); animation: fxSpin 1.8s linear infinite; }
+        .fx-thunder .half { clip-path: inset(0 0 50% 0); }
+        .fx-thunder.front .half { clip-path: inset(50% 0 0 0); }
+
+        /* 金光：八卦能量陣（八卦盤＋刻度環對轉＋光芒） */
+        .fx-gold .rays { left: 0; bottom: -22px; width: 240px; height: 240px; background-image: var(--fx-rays); animation: fxSpin 40s linear infinite; }
+        .fx-gold .glow { left: 20px; bottom: 0; width: 200px; height: 200px; background-image: radial-gradient(circle, rgba(255,225,120,.55), rgba(255,190,40,.18) 48%, transparent 68%); animation: fxPulse 2.6s ease-in-out infinite; }
+        .fx-gold .bagua { left: 20px; bottom: 0; width: 200px; height: 200px; background-image: var(--fx-bagua); animation: fxSpin 26s linear infinite; }
+        .fx-gold .hud { left: 45px; bottom: 25px; width: 150px; height: 150px; background-image: var(--fx-hud); animation: fxSpinR 9s linear infinite; }
+        .fx-gold .ring { left: 34px; bottom: -4px; width: 172px; height: 40px; background-image: var(--fx-ring-gold); }
+        .fx-gold .mote { width: 7px; height: 7px; background: #fff3b0; border-radius: 1px; box-shadow: 0 0 8px 2px #ffd700; opacity: 0; animation: fxMote 3s linear infinite; }
+        .fx-gold .o1 { left: 30px; bottom: 10px; } .fx-gold .o2 { left: 200px; bottom: 16px; --d: -1s; } .fx-gold .o3 { left: 176px; bottom: 4px; --d: -2s; }
+        @keyframes fxMote { 0% { transform: translateY(0) rotate(45deg); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-130px) rotate(225deg); opacity: 0; } }
+
+        /* 五種集齊又戴滿 3 格：五彩護體 */
+        .fx-rainbow i { left: 18px; bottom: -2px; width: 204px; height: 204px; border-radius: 50%; animation: fxSpin 8s linear infinite;
+            background: conic-gradient(#ff5a4a, #ffd700, #3fd1a0, #96e1ff, #b46eff, #ff5a4a);
+            -webkit-mask: radial-gradient(circle, transparent 64%, #000 66%, #000 69%, transparent 71%); mask: radial-gradient(circle, transparent 64%, #000 66%, #000 69%, transparent 71%); }
+
+        /* 看不到的卡片、被全螢幕畫面蓋住的名錄、請假的人、選了「精簡特效」：動畫停在當下的樣子 */
+        .fig.still, .fig.still *, body.fx-off .fig, body.fx-off .fig *, body.grid-paused #studentGrid .fig, body.grid-paused #studentGrid .fig *, .student-card.on-leave .fig, .student-card.on-leave .fig * { animation-play-state: paused !important; }
+        .avatar-area.riding { --fx: 1.08; }
+
+        /* ── v10.8：小卡（全班一個畫面看完）── */
+        @media (max-width: 520px) { .view-btn .vt { display: none; } .header-icons { flex-wrap: wrap; } }
+        .view-btn[aria-pressed="true"] { background: linear-gradient(to bottom, #3a7bd5, #00a5c8); border-color: #005f73; }
+        body.cards-small .grid-container { grid-template-columns: repeat(auto-fill, minmax(min(172px, 46%), 1fr)); gap: 10px; }
+        body.cards-small header { margin-bottom: 10px; padding: 8px 15px; }
+        body.cards-small #today-bar { margin-bottom: 8px; padding: 3px 12px; }
+        body.cards-small #tb-boss img { height: 34px; }
+        body.cards-small .student-card { padding: 8px; gap: 3px; }
+        body.cards-small .avatar-area { --u: 0.68px; --fx: 0.68; margin: 0; }
+        body.cards-small .avatar-area.riding { --fx: 0.74; }
+        body.cards-small .avatar-area .gear-guardian { height: calc(172 * var(--u)); }
+        body.cards-small .avatar-area .guardian-halo { width: calc(180 * var(--u)); height: calc(180 * var(--u)); margin-left: calc(-90 * var(--u)); bottom: calc(12 * var(--u)); }
+        body.cards-small .avatar-area .sword-orbit { scale: 0.68; }
+        body.cards-small .avatar-area .sword-orbit.ghost { display: none; }   /* 卡片小，殘影看不出來 */
+        body.cards-small .avatar-area .sword-qi-ring { scale: 0.68; }
+        body.cards-small .card-header { margin-bottom: 0; padding-bottom: 3px; gap: 4px; }
+        body.cards-small .student-name { font-size: 1.15rem; flex: 1; gap: 4px; flex-wrap: nowrap; }
+        body.cards-small .level-badge { font-size: 1.05rem; padding: 0 5px; flex: none; }
+        body.cards-small .title-badge, body.cards-small .badge-row, body.cards-small .rep-rank, body.cards-small .stat-label { display: none; }
+        body.cards-small .sect-badge { padding: 0 3px; border: none; background: none; font-size: 0.95rem; flex: none; }
+        body.cards-small .sect-badge .sb-name { display: none; }
+        body.cards-small .stat-row { margin: 0; font-size: 0.85rem; }
+        body.cards-small .stat-value { font-size: 0.68rem; min-width: 0; }
+        body.cards-small .bar-container { height: 10px; }
+        body.cards-small .card-foot { display: flex; align-items: center; gap: 6px; }
+        body.cards-small .card-foot .action-btn-small { width: 100%; padding: 4px 2px; }
+        body.cards-small .bag-text { display: none; }
+        body.cards-small .card-foot .common-actions { flex: 1; margin: 0; }
+        body.cards-small .card-actions { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 4px; }
+        body.cards-small .card-actions .pixel-btn { padding: 3px 2px; font-size: 0.72rem; }
         .aura-slot-hint { color: #80ffea; font-size: 0.8rem; }
         /* ── v10：成就徽章、師徒、江湖傳聞 ── */
         .badge-row { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; min-height: 22px; margin: 2px 0 0; font-size: 0.78rem; color: #cbb89a; }
@@ -418,7 +582,7 @@
         #rumor-bar .rumor-label { color: var(--text-gold); font-weight: bold; white-space: nowrap; flex-shrink: 0; }
         #rumor-bar .rumor-track { flex: 1; overflow: hidden; min-width: 0; position: relative; height: 1.6em; }
         #rumor-scroll { position: absolute; left: 0; top: 0; white-space: nowrap; color: #fff3d0; font-size: 1.05rem; line-height: 1.6em; will-change: transform; animation: rumorScroll var(--dur, 20s) linear infinite; }
-        #rumor-scroll.idle { animation: none; color: #aaa; font-size: 0.9rem; }
+        #rumor-scroll.idle { animation: none; color: #aaa; font-size: 0.9rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
         @keyframes rumorScroll { from { transform: translateX(var(--from, 100%)); } to { transform: translateX(-100%); } }
         #rumor-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center; }
         .rumor-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 4px; max-height: 160px; overflow-y: auto; background: rgba(0,0,0,0.25); padding: 6px; }
@@ -450,7 +614,10 @@
 
         /* ── v4：戰鬥畫面的裝備 ── */
         .battle-fig-wrap { position: relative; display: flex; justify-content: center; align-items: flex-end; }
-        .battle-fig-wrap > #battle-student-img { position: relative; z-index: 2; }
+        #battle-fig { --u: 1.2px; --fx: 1.15; min-width: 190px; }
+        #battle-fig.riding { width: 260px; }
+        .battle-fig-wrap .mount, .duel-fig .mount { filter: drop-shadow(0 0 3px var(--glow)); }   /* 暗色背景（洞窟、火山）也看得清楚靈獸的輪廓 */
+        .teacher-controls-flex { justify-content: center; flex-wrap: wrap; }
         #fighter-student .gear-guardian { height: 240px; bottom: -4px; }
         #fighter-student .guardian-halo { width: 230px; height: 230px; margin-left: -115px; bottom: 20px; }
         #fighter-student .sword-orbit { transform: scale(1.1); }
@@ -481,6 +648,8 @@
         .awaken-box img { width: 44px; height: 44px; image-rendering: pixelated; }
         .awaken-info { flex-grow: 1; font-size: 0.85rem; color: var(--text-beige); line-height: 1.5; }
         .awaken-stars { color: var(--text-gold); letter-spacing: 2px; }
+        .ride-switch { display: flex; gap: 8px; margin-top: 6px; }
+        .ride-switch .pixel-btn { flex: 1; padding: 6px 4px; }
         .item-count { position: absolute; top: 1px; right: 3px; color: #fff; font-size: 0.62rem; text-shadow: 0 0 3px #000, 0 0 3px #000; }
         .item-lv { position: absolute; top: 1px; left: 3px; color: #7dffb0; font-size: 0.62rem; text-shadow: 0 0 3px #000, 0 0 3px #000; }
         .item-slot { position: absolute; bottom: 0; left: 2px; color: #48d46d; font-size: 0.58rem; text-shadow: 0 0 3px #000; }
@@ -499,7 +668,7 @@
         .card-actions { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
         .common-actions { grid-template-columns: 1fr; }
         .action-btn-small { padding: 4px; font-size: 0.8rem; }
-        .card-edit-btn { position: absolute; top: 5px; right: 5px; background: none; border: none; color: #d0b090; cursor: pointer; font-size: 1.2rem; opacity: 0.6; z-index: 5; }
+        .card-edit-btn { position: absolute; top: 3px; right: 3px; background: rgba(0,0,0,0.45); border: none; border-radius: 6px; padding: 3px 5px; color: #d0b090; cursor: pointer; font-size: 1.1rem; line-height: 1; opacity: 0.75; z-index: 8; }
         .card-edit-btn:hover { opacity: 1; color: #fff; }
 
         /* 排行榜 */
@@ -528,7 +697,7 @@
         /* v8：今日狀態列、世界 Boss、每日奇遇 */
         #today-bar { display: none; gap: 12px; align-items: center; flex-wrap: wrap; margin: 0 auto 12px; padding: 8px 12px; background: rgba(30,22,14,0.9); border: 2px solid var(--border-color); box-sizing: border-box; }
         .tb-fortune { color: var(--text-gold); font-size: 1.05rem; text-shadow: 1px 1px 0 #000; }
-        #tb-boss { flex: 1; min-width: 260px; display: none; align-items: center; gap: 10px; cursor: pointer; position: relative; }
+        #tb-boss { flex: 1; min-width: min(260px, 72vw); display: none; align-items: center; gap: 10px; cursor: pointer; position: relative; }
         #tb-boss img { height: 48px; image-rendering: pixelated; }
         .tb-boss-main { flex: 1; min-width: 0; }
         #tb-boss-name { color: #ff8a7a; font-weight: bold; }
@@ -594,13 +763,27 @@
         #system-modal, #edit-student-modal, #batch-modal, #recruit-modal, #leaderboard-modal, #shop-modal, #sect-modal, #grant-modal, #settings-modal, #excel-modal { z-index: 2000; }
         #system-modal { z-index: 2500; }
         #loading-overlay { z-index: 9999; background: #1a1a1a; display: flex; }
+        #stale-modal { display: none; position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; padding: 16px; box-sizing: border-box; }
         #battle-stage { width: 820px; height: 520px; background-color: #1f1812; background-size: cover; position: relative; border: 4px solid #302010; box-shadow: 0 0 50px rgba(0,0,0,0.8); display: flex; flex-direction: column; justify-content: space-between; padding: 20px; transition: background-image 0.5s ease; }
+        @media (max-width: 860px) {
+            #battle-stage { width: 96vw; height: min(560px, 92vh); box-sizing: border-box; padding: 10px; }
+            #battle-stage .battle-top { padding: 0 6px; height: auto; flex: 1; min-height: 0; }
+            #battle-stage #battle-ui { height: auto; padding: 10px; gap: 8px; }
+            #battle-stage #battle-msg { font-size: 1.1rem; }
+            #battle-stage .battle-controls, #battle-stage .teacher-controls-flex { flex-wrap: wrap; gap: 10px !important; }
+            #battle-stage .fighter > img { height: min(120px, 32vw); }
+            #battle-stage #battle-fig { --u: 0.8px; --fx: 0.76; min-width: 0; }
+            #battle-stage #battle-fig.riding { width: 170px; }
+            #battle-stage #battle-fig .rider { height: calc(150 * var(--u)); }
+            #battle-stage #battle-fig.riding .rider { height: calc(var(--rh) * var(--u)); }
+            #battle-stage #battle-fig .sword-orbit, #battle-stage #battle-fig .sword-qi-ring { scale: 0.7; }
+        }
         .battle-top { display: flex; justify-content: space-between; align-items: flex-end; height: 60%; padding: 0 50px; }
         .fighter { display: flex; flex-direction: column; align-items: center; position: relative; }
-        .fighter img { height: 190px; image-rendering: pixelated; filter: drop-shadow(0 0 10px rgba(255,255,255,0.25)); transition: transform 0.2s; opacity: 1; }
+        .fighter > img, .fighter .rider { height: 190px; image-rendering: pixelated; filter: drop-shadow(0 0 10px rgba(255,255,255,0.25)); transition: transform 0.2s; opacity: 1; }
         .fighter img.treasure-chest { height: 130px; margin-bottom: 30px; animation: bounce 2s infinite; }
         @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        .fighter-name { background: rgba(0,0,0,0.7); color: var(--text-gold); padding: 2px 8px; border-radius: 4px; margin-bottom: 5px; border: 1px solid var(--border-color); }
+        .fighter-name { position: relative; z-index: 6; background: rgba(0,0,0,0.7); color: var(--text-gold); padding: 2px 8px; border-radius: 4px; margin-bottom: 5px; border: 1px solid var(--border-color); }
         #battle-ui { background: rgba(40,30,20,0.95); border: 2px solid var(--border-color); padding: 15px; text-align: center; height: 30%; display: flex; flex-direction: column; justify-content: center; gap: 15px; }
         #battle-msg { font-size: 1.5rem; color: var(--text-beige); margin: 0; }
         .battle-controls { display: flex; justify-content: center; gap: 20px; }
@@ -621,7 +804,7 @@
         #level-up-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: none; z-index: 9999; background: rgba(255, 215, 0, 0.1); justify-content: center; align-items: center; }
         #level-up-img { width: 320px; animation: levelUpZoom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         @keyframes levelUpZoom { from { transform: scale(0); } to { transform: scale(1); } }
-        #notification-bar { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(20, 10, 5, 0.9); border: 2px solid var(--text-gold); padding: 10px 30px; border-radius: 20px; color: var(--text-gold); font-size: 1.2rem; opacity: 0; transition: opacity 0.5s; pointer-events: none; z-index: 3000; }
+        #notification-bar { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: max-content; max-width: min(92vw, 900px); box-sizing: border-box; text-align: center; background: rgba(20, 10, 5, 0.9); border: 2px solid var(--text-gold); padding: 10px 30px; border-radius: 20px; color: var(--text-gold); font-size: 1.2rem; opacity: 0; transition: opacity 0.5s; pointer-events: none; z-index: 3000; }
         #item-get-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: none; z-index: 9998; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; flex-direction: column; }
         .item-card-anim { background: rgba(40,30,20,0.95); border: 3px solid var(--text-gold); padding: 30px; text-align: center; border-radius: 10px; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
@@ -644,6 +827,8 @@
                 <h1>宗門名錄</h1>
             </div>
             <div class="header-icons">
+                <button class="pixel-btn view-btn" id="viewSizeBtn" onclick="toggleCardSize()" title="大卡看細節，小卡全班一個畫面看完" aria-pressed="false"></button>
+                <button class="pixel-btn view-btn" id="viewFxBtn" onclick="toggleFx()" title="電腦跑不順、或覺得動畫太花時可以關掉" aria-pressed="false"></button>
                 <button class="pixel-btn" id="musicBtn" onclick="toggleMusic()" title="音樂開關">🔇</button>
                 <button id="loginBtn" class="pixel-btn" onclick="toggleTeacherMode()">🔑 登入</button>
             </div>
@@ -653,11 +838,11 @@
             <button class="pixel-btn gold" onclick="openShopDirect()">💰 萬寶閣</button>
             <button class="pixel-btn primary" onclick="openBossModal()">🐲 世界 Boss</button>
             <button class="pixel-btn info" onclick="openQuestModal()">📋 門派任務</button>
+            <button class="pixel-btn primary" onclick="openBattleModal()">⚔️ 隨機歷練</button>
             <button class="pixel-btn primary" onclick="openDuelSetup()">🥊 對戰</button>
             <button class="pixel-btn gold" onclick="openMarket()">🏮 江湖市集</button>
         </div>
         <div class="controls teacher-row teacher-only teacher-controls-header" style="display: none;">
-            <button class="pixel-btn" onclick="openBattleModal()">⚔️ 隨機歷練</button>
             <button class="pixel-btn success" onclick="openGrantModal()">🎁 獎賞</button>
             <button class="pixel-btn gold" onclick="openRumorModal()">📣 江湖傳聞</button>
             <button class="pixel-btn" id="undoBtn" onclick="undoLast()" disabled style="opacity:0.45;">↩️ 復原</button>
@@ -708,7 +893,7 @@
         </div>
     </div>
     <div class="grid-container" id="studentGrid"></div>
-    <div class="app-footer">宗門啟示錄 Steven 加強版 v10.7 · 2026-11-21　｜　原版：chunsheng612／GameWuxia（經作者同意改作與公開）　｜　寶箱圖：DustDFG（CC-BY 4.0）</div>
+    <div class="app-footer">宗門啟示錄 Steven 加強版 v10.8 · 2026-12-25　｜　原版：chunsheng612／GameWuxia（經作者同意改作與公開）　｜　寶箱圖：DustDFG（CC-BY 4.0）</div>
 </div>
 
 <!-- 戰鬥模態框 -->
@@ -718,9 +903,10 @@
         <div class="battle-top">
             <div class="fighter" id="fighter-student" style="opacity: 0;">
                 <div class="fighter-name" id="battle-student-name">弟子</div>
-                <div class="battle-fig-wrap">
+                <div class="battle-fig-wrap fig" id="battle-fig">
                     <div id="battle-student-gear"></div>
-                    <img id="battle-student-img" src="" alt="Student">
+                    <div class="fig-body"><div class="fig-bob"><img class="rider" id="battle-student-img" src="" alt="Student"></div></div>
+                    <div class="fig-front"></div>
                 </div>
             </div>
             <div class="fighter">
@@ -731,6 +917,7 @@
         <div id="battle-ui" class="pixel-border">
             <p id="battle-msg">遭遇了野生妖獸！</p>
             <p id="draw-info" style="display:none;"></p>
+            <p id="battle-free-note" hidden></p>
             <div class="battle-controls" id="battle-controls-start">
                 <button class="pixel-btn primary" style="font-size: 1.2rem; padding: 10px 30px;" onclick="pickRandomStudent()">🎲 隨機點名迎戰</button>
                 <button class="pixel-btn gold" style="font-size: 1.2rem; padding: 10px 30px;" onclick="pickRandomSect()">🏯 門派歷練</button>
@@ -740,6 +927,7 @@
                 <div class="teacher-controls-flex" style="display: flex; gap: 20px;">
                     <button class="pixel-btn success" onclick="resolveBattle(true)">✅ 回答正確 (斬殺)</button>
                     <button class="pixel-btn primary" onclick="resolveBattle(false)">❌ 回答錯誤 (受傷)</button>
+                    <button class="pixel-btn" onclick="cancelBattlePick()" title="抽錯了或這位剛好不在：不算這次，放回籤筒">↩️ 不算</button>
                 </div>
             </div>
         </div>
@@ -966,9 +1154,10 @@
         <div id="qb-import" class="set-block" style="display:none;">
             <div id="qb-import-preview"></div>
             <div class="set-row">
-                <label class="set-check"><input type="radio" name="qb-import-mode" value="append" checked> 加在現有題目後面</label>
-                <label class="set-check"><input type="radio" name="qb-import-mode" value="replace"> 取代全部題目</label>
+                <label class="set-check"><input type="radio" name="qb-import-mode" value="append" checked onchange="showImportPlan()"> 加在現有題目後面</label>
+                <label class="set-check"><input type="radio" name="qb-import-mode" value="replace" onchange="showImportPlan()"> 取代全部題目</label>
             </div>
+            <div id="qb-import-plan" class="set-hint"></div>
             <div class="set-row set-actions">
                 <button class="pixel-btn action-btn-small success" id="qb-import-confirm" onclick="confirmQuestionImport()">確認匯入</button>
                 <button class="pixel-btn action-btn-small" onclick="cancelQuestionImport()">取消</button>
@@ -1062,7 +1251,11 @@
                 <div class="duel-sub" id="duel-sub-L"></div>
                 <div class="duel-hp"><div class="duel-hp-fill" id="duel-hp-L"></div><div class="duel-hp-text" id="duel-hp-text-L"></div></div>
                 <div class="duel-combo" id="duel-combo-L" title="連續答對 3 題蓄滿必殺"><i></i><i></i><i></i><span>必殺蓄滿！</span></div>
-                <div class="duel-fig"><div class="duel-gear" id="duel-gear-L"></div><img class="duel-img" id="duel-img-L" alt=""></div>
+                <div class="duel-fig fig" id="duel-fig-L">
+                    <div class="duel-gear" id="duel-gear-L"></div>
+                    <div class="fig-body"><div class="fig-bob"><img class="duel-img rider" id="duel-img-L" alt=""></div></div>
+                    <div class="fig-front"></div>
+                </div>
             </div>
             <div class="duel-center" id="duel-center">
                 <div class="duel-round" id="duel-round"></div>
@@ -1075,7 +1268,11 @@
                 <div class="duel-sub" id="duel-sub-R"></div>
                 <div class="duel-hp"><div class="duel-hp-fill" id="duel-hp-R"></div><div class="duel-hp-text" id="duel-hp-text-R"></div></div>
                 <div class="duel-combo" id="duel-combo-R" title="連續答對 3 題蓄滿必殺"><i></i><i></i><i></i><span>必殺蓄滿！</span></div>
-                <div class="duel-fig"><div class="duel-gear" id="duel-gear-R"></div><img class="duel-img" id="duel-img-R" alt=""></div>
+                <div class="duel-fig fig" id="duel-fig-R">
+                    <div class="duel-gear" id="duel-gear-R"></div>
+                    <div class="fig-body"><div class="fig-bob"><img class="duel-img rider" id="duel-img-R" alt=""></div></div>
+                    <div class="fig-front"></div>
+                </div>
             </div>
         </div>
         <div class="duel-answers" id="duel-answers">
@@ -1087,6 +1284,16 @@
             <button class="pixel-btn" id="duel-pause-btn" onclick="toggleDuelPause()">⏸ 暫停</button>
             <button class="pixel-btn primary" id="duel-quit-btn" onclick="endDuelEarly()">結束對戰</button>
         </div>
+    </div>
+</div>
+
+<!-- v10.8：另一個分頁存過檔，這一頁先停住，免得舊資料把新的分數蓋掉 -->
+<div id="stale-modal" role="alertdialog" aria-labelledby="stale-title">
+    <div class="pixel-border" style="background:var(--panel-bg); padding:22px; width:420px; max-width:100%; box-sizing:border-box; text-align:center; display:flex; flex-direction:column; gap:14px; align-items:center;">
+        <h2 id="stale-title" style="margin:0; color:var(--text-gold); font-size:1.25rem;">遊戲在另一個分頁也開著</h2>
+        <p style="margin:0; line-height:1.7;">那邊剛剛存了新的資料。<br>為了不要把分數蓋掉，這一頁先停住。</p>
+        <button class="pixel-btn gold" style="font-size:1.05rem; padding:10px 22px;" onclick="location.reload()">🔄 載入最新的資料</button>
+        <p class="set-hint">同一台電腦開一個分頁就好</p>
     </div>
 </div>
 
@@ -1274,6 +1481,18 @@
             <div class="set-row set-actions">
                 <button class="pixel-btn action-btn-small" onclick="resetDrawn()">重設抽籤紀錄</button>
             </div>
+            <label class="set-check set-free-draw">沒登入時，每人每天前 <input type="number" id="set-free-draw" min="0" max="20" onchange="saveFreeDraw()"> 次答對有獎勵</label>
+            <p class="set-hint">隨機歷練不用登入也能抽人。填 0 就是沒登入只能抽人、不給獎勵；你登入時不限次數。沒登入時全班每天最多遇到 <span id="set-free-chest"></span> 次神秘寶箱。</p>
+        </div>
+
+        <div class="sect-section-label">每日奇遇機率</div>
+        <div class="set-block">
+            <div id="set-fortune-list"></div>
+            <p id="set-fortune-log" class="set-hint"></p>
+            <div class="set-row set-actions">
+                <button class="pixel-btn action-btn-small" onclick="resetFortuneWeights()">還原建議機率</button>
+            </div>
+            <p class="set-hint">改了馬上生效，今天已經抽到的不會變。同一種奇遇不會連續兩次抽到，百分比已經算進去了。</p>
         </div>
         </div>
 
@@ -1467,6 +1686,82 @@
         aura_gold:    { id:'aura_gold',    name:'金光氣場', type:'aura', chestTier:3, rgb:'255,215,0',   price:2000, desc:'金光護體，一代宗師風範。' }
     };
 
+    // v10.8：騎乘。靈獸只有一張圖，用 clip-path 切成「翅膀（會拍）／後半身／前半身」三層，人夾在中間，看起來就是坐在背上。
+    // m 圖的大小、x/y 位置、seat 坐墊高度、dx 人往左右挪多少（都以 200 高的舞台為準）；flip 左右翻面；
+    // wings 每片翅膀的 o 關節、a 拍動角度、d 一拍幾秒；rein 是牽在手上的光索（100×100 的座標）
+    const RIDES = {
+        pet_kunpeng: { m: 275, x: -134.62, y: -35.62, seat: 106, dx: -4, flip: false,
+            wings: [
+                { o: '48% 50%', a: 7, d: 1.5, clip: 'polygon(18% 15%,36% 27%,47% 40%,50% 50%,46% 56%,30% 57%,18% 42%)' },
+                { o: '65.5% 45%', a: -7, d: 1.5, clip: 'polygon(65.5% 18%,82% 18%,82% 42%,70% 50%,65.5% 46%)' }
+            ],
+            body: 'polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%,18% 15%,36% 27%,43% 40%,42% 50%,40% 56%,30% 57%,18% 42%,18% 15%,0% 0%,67.2% 18%,82% 18%,82% 42%,71% 50%,68% 44%,67.2% 18%,0% 0%)',
+            front: 'polygon(40% 56%,43% 50%,50% 48.5%,56.5% 47%,56.5% 24%,66.5% 24%,70% 46%,70% 100%,25% 100%,25% 56%)',
+            rein: 'M61 46 Q 55 52 48 45' },
+        pet_zhuque: { m: 215, x: -107.08, y: -11.2, seat: 92, dx: -20, flip: false,
+            wings: [
+                { o: '46% 56%', a: 5, d: 1.9, clip: 'polygon(0% 0%,37% 0%,40% 40%,47% 50%,46% 60%,28% 63.5%,20% 60%,0% 45%)' },
+                { o: '63% 56%', a: -5, d: 1.9, clip: 'polygon(70% 8%,100% 8%,100% 48%,78% 66%,65% 66%,60% 52%,68.5% 44%)' }
+            ],
+            body: 'polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%,0% 0%,37% 0%,36% 36%,38% 47%,34% 55%,24% 62%,20% 60%,0% 45%,0% 0%,0% 0%,70% 8%,100% 8%,100% 48%,80% 66%,71% 62%,68% 50%,69% 44%,70% 8%,0% 0%)',
+            front: 'polygon(30% 62%,32% 54.5%,42% 50.5%,50% 50%,50% 17%,70% 17%,70% 42%,62% 50%,66% 66%,72% 66%,72% 100%,0% 100%,0% 62%)',
+            rein: 'M64 41 Q 54 56 43 47' },
+        pet_qinglong: { m: 225, x: -111.38, y: -13.88, seat: 66, dx: -36, flip: false,
+            wings: [
+                { o: '20% 69%', a: 8, d: 2.4, clip: 'polygon(5% 42%,26.2% 42%,26.2% 60%,23.5% 70%,10% 70%)' },
+                { o: '76.5% 43%', a: 9, d: 1.9, clip: 'polygon(76.5% 20%,90% 20%,90% 46%,76.5% 46%)' }
+            ],
+            body: 'polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%,5% 42%,26.2% 42%,26.2% 60%,22% 67%,10% 67%,5% 42%,0% 0%,77.5% 20%,90% 20%,90% 46%,77.5% 46%,77.5% 20%,0% 0%)',
+            front: 'polygon(24% 68%,26% 64.5%,31% 63%,41% 64.5%,46% 72%,55% 80%,55% 100%,10% 100%,10% 80%,18% 72%)',
+            rein: 'M53 40 Q 46 52 38 53' },
+        pet_whelp: { m: 168, x: -88.2, y: -13.12, seat: 107, dx: 0, flip: true, tight: true,
+            wings: [
+                { o: '62% 52%', a: 9, d: 1.1, clip: 'polygon(100% 26%,62% 26%,60% 50%,62% 62%,69% 70%,100% 72%)' }
+            ],
+            body: 'polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%,100% 26%,67% 26%,65% 50%,67% 62%,72% 70%,100% 72%,100% 26%,0% 0%)',
+            front: 'polygon(63% 0%,54.5% 0%,54.5% 24%,42% 24%,42% 0%,20% 0%,0% 30%,0% 100%,90% 100%,90% 70%,63% 62%)',
+            rein: '' }
+    };
+    const RIDER_ART = {
+        fm: [
+            { ar: 0.6667, top: 0.045, cut: 0.6, cx: 0.49 },
+            { ar: 0.6667, top: 0.098, cut: 0.6, cx: 0.515, arms: true },
+            { ar: 0.6667, top: 0.092, cut: 0.6, cx: 0.5 },
+            { ar: 0.6667, top: 0.117, cut: 0.6, cx: 0.505, arms: true, clip: 'polygon(0% 0%,100% 0%,100% 64%,67% 64%,67% 60%,0% 60%)' }
+        ],
+        fg: [
+            { ar: 1, top: 0.023, cut: 0.6, cx: 0.505 },
+            { ar: 1, top: 0.057, cut: 0.6, cx: 0.5 },
+            { ar: 1, top: 0.043, cut: 0.6, cx: 0.51 },
+            { ar: 1, top: 0.045, cut: 0.6, cx: 0.495 }
+        ],
+        bm: [
+            { ar: 1, top: 0.072, cut: 0.66, cx: 0.525 },
+            { ar: 1, top: 0.137, cut: 0.64, cx: 0.47 },
+            { ar: 1, top: 0.041, cut: 0.6, cx: 0.535, clip: 'polygon(0% 0%,100% 0%,100% 60%,34% 60%,29% 66%,20% 80%,0% 80%)' },
+            { ar: 1, top: 0.096, cut: 0.62, cx: 0.51, arms: true, clip: 'polygon(0% 0%,100% 0%,100% 72%,65.5% 72%,65.5% 62%,0% 62%)' }
+        ],
+        bg: [
+            { ar: 0.9167, top: 0.15, cut: 0.66, cx: 0.41 },
+            { ar: 0.9167, top: 0.121, cut: 0.66, cx: 0.405 },
+            { ar: 0.9167, top: 0.121, cut: 0.66, cx: 0.41 },
+            { ar: 0.9159, top: 0.089, cut: 0.62, cx: 0.57 }
+        ]
+    };
+    // 角色圖：ar 寬高比、top 頭頂、cut 腰線、cx 身體中心（都是佔整張圖的比例）；clip 是手或劍伸到腰線下面的特例
+    const RIDER_H = 88;   // 騎乘時頭頂到腰的高度，每張角色圖都縮成一樣大
+
+    // v10.8：五種氣場的特效。back 在身後、front 在身前（只有第一個氣場有）；戴第二、三個時用 lite，免得全部疊在一起太亂
+    const FX = function (cls, inner) { return cls.split(',').map(function (c) { return '<i class="' + c + '">' + (inner || '') + '</i>'; }).join(''); };
+    const FX_COIL = FX('half', FX('flat', FX('coil')));
+    const AURA_FX = {
+        aura_crimson: { k: 'crimson', back: FX('glow,tg tg1,tg tg2,tg tg3,tg tg4,ring,lift,lift lift2'), front: FX('lift,lift lift2'), lite: FX('tg tg1,tg tg4') },
+        aura_jade:    { k: 'jade',    back: FX('glow,hex,hex2') + FX('dna dnaL,dna dnaR', '<b></b>'), front: FX('scan'), lite: FX('hex') },
+        aura_frost:   { k: 'frost',   back: FX('moon') + FX('flat', FX('flake')) + FX('mist m1,mist m2') + FX('bitbox b1,bitbox b2', '<i></i>'), front: FX('bitbox b3,bitbox b4', '<i></i>'), lite: FX('bitbox b1,bitbox b2', '<i></i>') },
+        aura_thunder: { k: 'thunder', back: FX('glow') + FX_COIL + FX('bolt z1,bolt z2,bolt z3'), front: FX_COIL, lite: FX('bolt z1,bolt z2') },
+        aura_gold:    { k: 'gold',    back: FX('glow,rays,bagua,hud,ring'), front: FX('mote o1,mote o2,mote o3'), lite: FX('hud') }
+    };
+
     // v4：造型（原版 4 階角色圖，升到該等級解鎖，之後可自由換穿）
     const OUTFITS = [
         { name:'初入江湖', level:1 },
@@ -1597,7 +1892,12 @@
         { id: 'eye', name: "浮空魔眼", src: BASE_URL + "images/monsters/flying_eye.gif", icon: BASE_URL + "images/monsters/flying_eye.gif", cp: 450 }
     ];
 
-    let students = JSON.parse(localStorage.getItem('wuxia_class_data')) || [];
+    // v10.8：每個分頁各記一份名冊，存檔時整份寫入，後存的會把先存的分數蓋掉。
+    // 所以記住這一頁上次讀到、存進去的內容，寫之前先比對；別的分頁改過就停住、不再寫入，按一下重新載入最新的資料
+    const seenRaw = {};
+    let staleTab = false, fullWarned = false;
+    function readKey(key) { return seenRaw[key] = localStorage.getItem(key); }
+    let students = JSON.parse(readKey('wuxia_class_data')) || [];
 
     /* ── 新增功能的狀態 ───────────────────────────── */
     const SECT_KEY = 'wuxia_class_sects';
@@ -1607,7 +1907,7 @@
     const NAME_MAX = 12;
 
     let sects = [];
-    try { sects = JSON.parse(localStorage.getItem(SECT_KEY)) || []; } catch (e) { sects = []; }
+    try { sects = JSON.parse(readKey(SECT_KEY)) || []; } catch (e) { sects = []; }
 
     // v8：世界 Boss、每日奇遇（跟弟子資料分開存，但復原和備份都會一起帶）
     const EVENTS_KEY = 'wuxia_class_events';
@@ -1615,14 +1915,20 @@
     const MARKET_MAX = 60, MARKET_PER_SELLER = 5, MARKET_LOG_MAX = 30;
     const BOSS_DAY_EXP = 200;   // 估血量用：一位弟子一天大約拿到的修為
     const BOSS_PRESETS = [{ label: '約 3 天', days: 3 }, { label: '約 1 週', days: 5 }, { label: '約 2 週', days: 10 }];
+    // w：v10.8 起每種奇遇的比重（原本每種機會一樣大），設定裡可以改；needText 是現在抽不到的原因
     const FORTUNES = [
-        { id: 'exp2',     icon: '🌊', name: '修為湧泉',     desc: '今天所有加修為 ×2' },
-        { id: 'coin2',    icon: '💰', name: '妖丹雨',       desc: '今天所有加妖丹 ×2' },
-        { id: 'sale',     icon: '🏷️', name: '萬寶閣特賣',   desc: '今天萬寶閣全部八折' },
-        { id: 'bossweak', icon: '🎯', name: '妖王弱點暴露', desc: '今天對世界 Boss 的傷害 ×2', need: function () { return !!events.boss; } },
-        { id: 'duel2',    icon: '🥊', name: '以武會友',     desc: '今天對戰勝負雙方的獎勵 ×2' },
-        { id: 'sect2',    icon: '🤝', name: '同門齊心',     desc: '今天門派任務獎勵 ×2', need: function () { return sects.length > 0 && events.quests.length > 0; } }
+        { id: 'exp2',     w: 5, icon: '🌊', name: '修為湧泉',     desc: '今天所有加修為 ×2' },
+        { id: 'coin2',    w: 5, icon: '💰', name: '妖丹雨',       desc: '今天所有加妖丹 ×2' },
+        { id: 'sale',     w: 2, icon: '🏷️', name: '萬寶閣特賣',   desc: '今天萬寶閣全部八折' },
+        { id: 'bossweak', w: 2, icon: '🎯', name: '妖王弱點暴露', desc: '今天對世界 Boss 的傷害 ×2', need: function () { return !!events.boss; }, needText: '現在沒有世界 Boss' },
+        { id: 'duel2',    w: 3, icon: '🥊', name: '以武會友',     desc: '今天對戰勝負雙方的獎勵 ×2' },
+        { id: 'sect2',    w: 3, icon: '🤝', name: '同門齊心',     desc: '今天門派任務獎勵 ×2', need: function () { return sects.length > 0 && events.quests.length > 0; }, needText: '還沒有門派或門派任務' }
     ];
+    const FORTUNE_WEIGHTS = [[0, '不出現'], [1, '很少'], [2, '少'], [3, '普通'], [5, '多']];
+    const FORTUNE_LOG_MAX = 10;
+    // v10.8：隨機歷練免登入。沒登入時每人每天前幾次答對有獎勵（設定可改）、全班每天最多遇到幾次神秘寶箱
+    const FREE_DRAW_DAILY = 3;
+    const FREE_TREASURE_DAILY = 3;
     // v9：門派任務預設清單（kind 'homework' 用缺交座號判斷；v9.9 起有交的人各自領獎）
     const DEFAULT_QUESTS = [
         { id: 'q_homework', name: '準時交作業', kind: 'homework', coins: 50, exp: 30 },
@@ -1632,7 +1938,7 @@
     const QUEST_MAX = 10;
     const SEASON_REMIND_MS = 30 * 86400000;
     let events = sanitizeEvents(null);
-    try { events = sanitizeEvents(JSON.parse(localStorage.getItem(EVENTS_KEY))); } catch (e) {}
+    try { events = sanitizeEvents(JSON.parse(readKey(EVENTS_KEY))); } catch (e) {}
     let undoStack = [];
     let lastPickedStudentId = null;
     let lbDuelKey = 'n';      // v10.3：對戰榜比 n 場數 / c 答對題數
@@ -1668,9 +1974,11 @@
         });
         let loadedCount = 0; const total = allAssets.length;
         const overlay = document.getElementById('loading-overlay');
-        if(total === 0) { overlay.style.display = 'none'; return; }
-        allAssets.forEach(src => { const img = new Image(); img.onload = img.onerror = () => { loadedCount++; if(loadedCount >= total) setTimeout(() => { overlay.style.display = 'none'; }, 500); }; img.src = src; });
-        setTimeout(() => { overlay.style.display = 'none'; }, 5000);
+        // 圖都到齊後重畫一次名錄：圖還沒到就開始的動畫，瀏覽器會一直用主程式算、不交給顯示卡，電腦會比較喘
+        const done = () => { if (overlay.style.display === 'none') return; overlay.style.display = 'none'; renderGrid(); };
+        if(total === 0) { done(); return; }
+        allAssets.forEach(src => { const img = new Image(); img.onload = img.onerror = () => { loadedCount++; if(loadedCount >= total) setTimeout(done, 500); }; img.src = src; });
+        setTimeout(done, 5000);
     }
 
     window.onload = () => {
@@ -1951,12 +2259,89 @@
         return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
     }
 
+    // ── v10.8：騎乘 ──
+    // 現在騎著的靈獸設定；沒有靈獸、選了「守護在身後」、或舊版戰寵（沒有大圖）回傳 null
+    function rideOf(s) {
+        const id = s && s.equipped && s.equipped.pet;
+        return (id && RIDES[id] && s.petMode !== 'guard') ? RIDES[id] : null;
+    }
+    // 角色圖要多大、放哪裡、從哪裡切掉：每張圖的頭頂和腰線都不一樣高，算成一樣大、剛好坐在坐墊上
+    function rideVars(s, R, battle) {
+        const a = RIDER_ART[(battle ? 'b' : 'f') + (s.gender === 'female' ? 'g' : 'm')][getStudentInfo(s).artIndex];
+        const h = RIDER_H / (a.cut - a.top), w = h * a.ar;
+        let clip = a.clip || `inset(0 0 ${((1 - a.cut) * 100).toFixed(1)}% 0)`;
+        if (R.tight && a.arms) {
+            // 坐在兩支角中間：手臂被角擋住，只剩手掌會像飄在旁邊，連手臂一起收掉
+            const x = v => (v * 100).toFixed(1) + '%', L = a.cx - 27 / w, Rt = a.cx + 27 / w, sh = a.top + (a.cut - a.top) * 0.52;
+            clip = `polygon(0 0, 100% 0, 100% ${x(sh)}, ${x(Rt)} ${x(sh)}, ${x(Rt)} ${x(a.cut)}, ${x(L)} ${x(a.cut)}, ${x(L)} ${x(sh)}, 0 ${x(sh)})`;
+        }
+        // sc、sh：飛劍繞圈的中心和上下幅度（最高到 165，最低到坐墊下面 20）
+        const hi = Math.min(165, R.seat + 75), lo = R.seat - 20;
+        const v = { m: R.m, mx: R.x, my: R.y, rh: h, rx: R.dx - (a.cx - 0.5) * w, rb: R.seat - (1 - a.cut) * h - 5, sc: (hi + lo) / 2, sh: (hi - lo) / 2 };
+        return Object.keys(v).map(k => `--${k}:${v[k].toFixed(1)}`).join('; ') + `; --rc:${clip}; --glow:${ITEMS[s.equipped.pet].glow}; --t:-${(String(s.id).slice(-2) * 1 || 0) % 17 / 5}s`;
+    }
+    // 靈獸的後層（翅膀＋身體）和前層（擋住腿的那一塊＋光索）
+    function mountHtml(s, R, front) {
+        const pet = getItemData(s.equipped.pet);
+        const img = (style, cls) => `<img src="${pet.src}" alt=""${cls ? ` class="${cls}"` : ''} style="${style}" onerror="this.style.display='none'">`;
+        const inner = front
+            ? img(`clip-path:${R.front}`) + (R.rein ? `<svg class="rein" viewBox="0 0 100 100" fill="none"><path d="${R.rein}" stroke="${pet.glow}" stroke-width="2.6" stroke-opacity="0.45"/><path d="${R.rein}" stroke="#fff" stroke-width="0.9"/></svg>` : '')
+            : R.wings.map(w => img(`--jo:${w.o}; --fa:${w.a}deg; --fd:${w.d}s; clip-path:${w.clip}`, 'wing')).join('') + img(`clip-path:${R.body}`);
+        return `<div class="mount${front ? ' front' : ''}${R.flip ? ' flip' : ''}">${inner}</div>`;
+    }
+    // 氣場特效：第一個氣場完整演出，第二、三個只加招牌的一兩樣；五種集齊又戴滿 3 格多一圈五彩光
+    function auraFxHtml(s, front) {
+        const on = equippedAuras(s);
+        let html = '';
+        on.forEach((id, n) => {
+            const f = AURA_FX[id];
+            const inner = front ? (n ? '' : f.front) : (n ? f.lite : f.back);
+            if (inner) html += `<div class="afx${front ? ' front' : ''} fx-${f.k}">${inner}</div>`;
+        });
+        if (!front && on.length >= 3 && ownsAllAuras(s)) html += `<div class="afx fx-rainbow">${FX('')}</div>`;
+        return html;
+    }
+    // 名錄卡片上的整個人物
+    function figureHtml(s, info) {
+        const R = rideOf(s);
+        return auraFxHtml(s) + gearLayersHtml(s)
+            + `<div class="fig-body"><div class="fig-bob">${R ? mountHtml(s, R) : ''}<img src="${info.avatar}" class="avatar-img rider" alt="" onerror="this.onerror=null; this.src='${PLAYER_ARTS[0]}'">${R ? mountHtml(s, R, true) : ''}</div></div>`
+            + auraFxHtml(s, true);
+    }
+    // 歷練、對戰的人物位置是固定的，換人時把靈獸、氣場、劍換上去；s 是 null 就清空
+    function paintFigure(fig, s) {
+        const gear = fig.firstElementChild, bob = fig.querySelector('.fig-bob');
+        // 同一個人、裝備沒變就不重畫（對戰每題都會叫一次，重畫會讓動畫一直從頭來）
+        const sig = s ? JSON.stringify([s.id, s.gender, s.equipped, s.petMode, s.petStars, s.swordLv, getStudentInfo(s).artIndex, ownsAllAuras(s)]) : '';
+        if (fig.dataset.sig === sig) return;
+        fig.dataset.sig = sig;
+        const R = rideOf(s);
+        fig.classList.toggle('riding', !!R);
+        fig.setAttribute('style', R ? rideVars(s, R, true) : '');
+        bob.querySelectorAll('.mount').forEach(m => m.remove());
+        if (R) { bob.insertAdjacentHTML('afterbegin', mountHtml(s, R)); bob.insertAdjacentHTML('beforeend', mountHtml(s, R, true)); }
+        gear.innerHTML = s ? auraFxHtml(s) + gearLayersHtml(s) : '';
+        fig.querySelector('.fig-front').innerHTML = s ? auraFxHtml(s, true) : '';
+    }
+    // 被打到：整個人（騎著靈獸就連靈獸）一起晃
+    function shakeFigure(img, color, special) {
+        const body = img.closest('.fig-body') || img;
+        body.classList.toggle('special-shake', !!special);
+        body.classList.remove('shake-effect'); void body.offsetWidth; body.classList.add('shake-effect');
+        playHitEffect(img, color);   // 閃光加在角色圖上：跟搖晃放同一個元素的話，兩個動畫會互相蓋掉
+    }
+
     // 守護靈＋飛劍的圖層（卡片和戰鬥畫面共用）
     function gearLayersHtml(s) {
         let html = '';
         const eq = s.equipped || {};
         const pet = eq.pet ? getItemData(eq.pet) : null;
-        if (pet) {
+        if (pet && rideOf(s)) {
+            const stars = petStars(s, eq.pet), g = `style="--glow:${pet.glow}"`;
+            html += `<div class="ride-glow star-${stars}" ${g}></div>`;
+            if (stars >= 2) html += `<div class="ride-ring" ${g}></div>`;
+            if (stars >= 3) html += `<div class="guardian-halo" ${g}></div>`;
+        } else if (pet) {
             const stars = petStars(s, eq.pet);
             const glow = pet.glow || '#ffd700';
             if (stars >= 3) html += `<div class="guardian-halo" style="--glow:${glow}"></div>`;
@@ -1974,8 +2359,8 @@
             // 殘影做出劍光拖尾；v10：合併等級越高殘影越多
             const trails = [[0.36, 0.1], [0.3, 0.12], [0.24, 0.16], [0.12, 0.35], [0, 1]].slice(lv >= 2 ? 0 : (lv === 1 ? 1 : 2));
             trails.forEach(([lag, op]) => {
-                html += `<div class="sword-orbit${lag ? ' ghost' : ''}${lvc}" style="--lag:${lag + offset}s; --glow:${glow}; opacity:${op}">`
-                    + `<div class="ox"><div class="oy">${!lag && lv >= 2 ? '<i class="sword-spark"></i>' : ''}<img class="sword-img" src="${sword.src}" alt=""></div></div></div>`;
+                ['front', 'back'].forEach(side => html += `<div class="sword-orbit ${side}${lag ? ' ghost' : ''}${lvc}" style="--lag:${lag + offset}s; --glow:${glow}">`
+                    + `<div class="ox" style="opacity:${op}"><div class="oy">${!lag && lv >= 2 ? '<i class="sword-spark"></i>' : ''}<img class="sword-img" src="${sword.src}" alt=""></div></div></div>`);
             });
             if (lv >= 3 && !qiRing) qiRing = `<div class="sword-qi-ring" style="--glow:${glow}"></div>`;
         });
@@ -2018,14 +2403,16 @@
         const list = equippedAuras(s).map(id => AURAS[id]);
         if (!list.length) return { cls: '', style: '' };
         const c = [list[0].rgb, (list[1] || list[0]).rgb, (list[2] || list[1] || list[0]).rgb];
-        const multi = list.length >= 2;
-        const rainbow = list.length >= 3 && ownsAllAuras(s);
-        return { cls: ' has-aura' + (multi ? ' multi-aura' : '') + (rainbow ? ' aura-rainbow' : ''), style: `--aura-rgb:${c[0]}; --aura-rgb2:${c[1]}; --aura-rgb3:${c[2]}`, multi: multi };
+        return { cls: ' has-aura' + (list.length >= 2 ? ' multi-aura' : ''), style: `--aura-rgb:${c[0]}; --aura-rgb2:${c[1]}; --aura-rgb3:${c[2]}` };
     }
 
     // quiet：打怪勝利自己有音效，不再疊加分聲
-    function updateExp(index, amount, quiet) {
+    function updateExp(index, amount) {
         if (!requireTeacher('加扣修為')) return;
+        applyExp(index, amount);
+    }
+    // 不檢查登入的內部版本：只給已經自己把關的流程用（歷練答對），卡片按鈕一律走 updateExp
+    function applyExp(index, amount, quiet) {
         if (!quiet) playScoreSfx(amount > 0);
         const s = students[index];
         if (!s) return;
@@ -2741,14 +3128,28 @@
         const next = stars + 1;
         const starText = '★'.repeat(stars) + '☆'.repeat(AWAKEN_MAX - stars);
         const info = stars >= AWAKEN_MAX
-            ? '已覺醒至最高星，守護靈光環全開'
-            : `覺醒到 ${next} 星：${salePrice(AWAKEN_COST[next])} 妖丹${fortuneIs('sale') ? '（特賣）' : ''}，戰力再 +${AWAKEN_CP[next]}` + (next === AWAKEN_MAX ? '，多一圈光環' : '');
+            ? '已覺醒至最高星，光環全開'
+            : `覺醒到 ${next} 星：${salePrice(AWAKEN_COST[next])} 妖丹${fortuneIs('sale') ? '（特賣）' : ''}，戰力再 +${AWAKEN_CP[next]}` + (next === AWAKEN_MAX ? '，多一圈光環' : '，腳下多一圈能量環');
+        const canRide = !!RIDES[petId], riding = !!rideOf(s);
         box.innerHTML = `<div class="awaken-box">
                 <img src="${pet.icon || pet.src}" alt="">
                 <div class="awaken-info">${pet.name}　<span class="awaken-stars">${starText}</span><br><span style="color:#aaa;">${info}</span></div>
                 ${stars < AWAKEN_MAX ? `<button class="pixel-btn gold action-btn-small teacher-only" onclick="awakenPet(${index})">覺醒</button>` : ''}
-            </div>`;
+            </div>
+            ${canRide ? `<div class="ride-switch" role="group" aria-label="靈獸的位置">
+                <button class="pixel-btn action-btn-small${riding ? ' success' : ''}" aria-pressed="${riding}" onclick="setPetMode(${index}, 'ride')">🏇 騎在背上</button>
+                <button class="pixel-btn action-btn-small${riding ? '' : ' success'}" aria-pressed="${!riding}" onclick="setPetMode(${index}, 'guard')">🛡️ 守護在身後</button>
+            </div>` : ''}`;
         updateTeacherUI();
+    }
+
+    // 騎乘或守護只是外觀，跟換造型一樣學生自己就能切
+    function setPetMode(index, mode) {
+        const s = students[index];
+        if (!s) return;
+        playSfx(sfxClick);
+        s.petMode = mode === 'guard' ? 'guard' : 'ride';
+        saveQuiet(); renderGrid(); openInventory(index);
     }
 
     function awakenPet(index) {
@@ -2963,27 +3364,31 @@
 
     function renderGrid() {
         const grid = document.getElementById('studentGrid'); grid.innerHTML = '';
+        // 動畫的時間對齊「開網頁到現在幾秒」：加分重畫名錄時，全班的動畫才不會一起從頭跳
+        grid.style.setProperty('--t0', '-' + (performance.now() / 1000).toFixed(2) + 's');
         students.forEach((s, index) => {
             const info = getStudentInfo(s);
             const look = auraLook(s);
+            const ride = rideOf(s);
             const auraClass = info.level >= 70 ? 'aura-high' : (info.level >= 40 ? 'aura-mid' : 'aura-low');
             const onLeave = isOnLeave(s);
             const card = document.createElement('div'); card.className = 'student-card pixel-border' + (onLeave ? ' on-leave' : ''); card.id = `card-${index}`;
             card.innerHTML = `
-                <button class="card-edit-btn teacher-only" onclick="openEditModal(String(students[${index}].id))">⚙️</button>
                 <div class="card-header">
-                    <div class="student-name">${escHtml(s.name)} ${onLeave ? '<span class="leave-badge">請假</span>' : ''} ${s.title ? `<span class="title-badge">${escHtml(titleName(s.title))}</span>` : ''} ${sectBadgeHtml(s)}</div>
+                    <div class="student-name"><span class="sn">${escHtml(s.name)}</span> ${onLeave ? '<span class="leave-badge">請假</span>' : ''} ${s.title ? `<span class="title-badge">${escHtml(titleName(s.title))}</span>` : ''} ${sectBadgeHtml(s)}</div>
                     <div class="level-badge">Lv.${info.level}</div>
                 </div>
                 ${badgeRowHtml(s)}
-                <div class="avatar-area ${auraClass}${look.cls}"${look.style ? ` style="${look.style}"` : ''}>
-                    ${gearLayersHtml(s)}
-                    <img src="${info.avatar}" class="avatar-img" onerror="this.src='${PLAYER_ARTS[0]}'">
+                <div class="avatar-area fig ${auraClass}${look.cls}${ride ? ' riding' : ''}" style="${look.style}; ${ride ? rideVars(s, ride) : ''}">
+                    ${figureHtml(s, info)}
+                    <button class="card-edit-btn teacher-only" onclick="openEditModal(String(students[${index}].id))" title="編輯 ${escHtml(s.name)}">⚙️</button>
                 </div>
                 <div class="stat-row"><span class="stat-label">修為</span><div class="bar-container"><div class="bar-fill bar-exp" style="width: ${info.pct}%"></div></div><span class="stat-value">${info.expText}</span></div>
-                <div class="stat-row"><span class="stat-label">妖丹</span><div class="coin-display">💰 ${s.coins || 0}</div></div>
-                <div class="stat-row"><span class="stat-label">聲望</span><div class="rep-display">🌟 ${repOf(s)} <span class="rep-rank">${repRank(repOf(s))}</span></div></div>
-                <div class="common-actions"><button class="pixel-btn info action-btn-small" onclick="openInventory(${index})">🎒 行囊</button></div>
+                <div class="card-foot">
+                    <div class="stat-row"><span class="stat-label">妖丹</span><div class="coin-display">💰 ${s.coins || 0}</div></div>
+                    <div class="stat-row"><span class="stat-label">聲望</span><div class="rep-display">🌟 ${repOf(s)} <span class="rep-rank">${repRank(repOf(s))}</span></div></div>
+                    <div class="common-actions"><button class="pixel-btn info action-btn-small" onclick="openInventory(${index})" title="${escHtml(s.name)} 的行囊">🎒<span class="bag-text"> 行囊</span></button></div>
+                </div>
                 <div class="card-actions teacher-only">
                     ${quickButtonsHtml(index)}
                     <button class="pixel-btn action-btn-small info" onclick="updateRep(${index}, 1)">🌟 聲望 +1</button>
@@ -2992,26 +3397,92 @@
                 </div>`;
             grid.appendChild(card);
         });
+        if (figWatcher) { figWatcher.disconnect(); grid.querySelectorAll('.fig').forEach(f => figWatcher.observe(f)); }
         updateTeacherUI();
+    }
+    // ── v10.8：大卡／小卡、特效開關（只記在這台電腦，不進備份）──
+    const VIEW_KEY = 'wuxia_view';
+    let view = { small: false, fxOff: false };
+    try { const v = JSON.parse(localStorage.getItem(VIEW_KEY)); if (v && typeof v === 'object') view = { small: v.small === true, fxOff: v.fxOff === true }; } catch (e) {}
+    function applyView() {
+        document.body.classList.toggle('cards-small', view.small);
+        document.body.classList.toggle('fx-off', view.fxOff);
+        const a = document.getElementById('viewSizeBtn'), b = document.getElementById('viewFxBtn');
+        const label = (icon, text) => icon + '<span class="vt"> ' + text + '</span>';   // 手機上只留圖示
+        a.innerHTML = view.small ? label('🔳', '大卡') : label('🔲', '小卡');
+        a.setAttribute('aria-pressed', String(view.small));
+        b.innerHTML = view.fxOff ? label('💤', '特效：關') : label('✨', '特效：開');
+        b.setAttribute('aria-pressed', String(!view.fxOff));
+    }
+    function saveView() { try { localStorage.setItem(VIEW_KEY, JSON.stringify(view)); } catch (e) {} applyView(); }
+    function toggleCardSize() { playSfx(sfxClick); view.small = !view.small; saveView(); }
+    function toggleFx() { playSfx(sfxClick); view.fxOff = !view.fxOff; saveView(); showNotify(view.fxOff ? '動畫已停住，電腦會跑得比較順' : '特效全開！'); }
+    applyView();
+
+    // 捲到畫面外的卡片先把動畫停住（28 個人一起動，舊電腦會喘）
+    const figWatcher = 'IntersectionObserver' in window
+        ? new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('still', !e.isIntersecting)), { rootMargin: '80px' }) : null;
+    // 歷練、對戰的舞台照螢幕大小整塊放大（原本固定 820、1180 寬，在教室大螢幕上只佔中間一塊）。
+    // 用 scale 不用 transform：必殺技的畫面震動會改 transform，兩個不會互相蓋掉
+    const STAGE_MAX = { 'battle-stage': 1.7, 'duel-stage': 1.5 };
+    function fitStage(id) {
+        const el = document.getElementById(id);
+        if (!el.offsetWidth) return;
+        const k = Math.min(STAGE_MAX[id], window.innerWidth * 0.97 / el.offsetWidth, window.innerHeight * 0.96 / el.offsetHeight);
+        el.style.scale = k > 1.02 ? k.toFixed(3) : '';
+    }
+    function stageScale(stage) { return stage.getBoundingClientRect().width / stage.offsetWidth || 1; }
+    window.addEventListener('resize', () => Object.keys(STAGE_MAX).forEach(fitStage));
+
+    // 歷練、對戰是全螢幕，後面的名錄也先停
+    (function () {
+        const cover = ['battle-modal', 'duel-modal'].map(id => document.getElementById(id));
+        const watch = new MutationObserver(() => document.body.classList.toggle('grid-paused', cover.some(m => m.style.display === 'flex')));
+        cover.forEach(m => watch.observe(m, { attributes: true, attributeFilter: ['style'] }));
+    })();
+
+    // ── v10.8：沒登入也能歷練（每人每天前幾次答對有獎勵；老師登入時不限）──
+    function freeDrawLeft(s) {
+        const f = s && s.freeDraw;
+        const used = (f && f.d === todayStr()) ? f.n : 0;
+        return Math.max(0, settings.freeDrawDaily - used);
+    }
+    function useFreeDraw(s) {
+        const n = (s.freeDraw && s.freeDraw.d === todayStr()) ? s.freeDraw.n : 0;
+        s.freeDraw = { d: todayStr(), n: n + 1 };
+    }
+    function freeTreasureLeft() {
+        const t = events.freeTreasure;
+        return Math.max(0, FREE_TREASURE_DAILY - ((t && t.d === todayStr()) ? t.n : 0));
+    }
+    // 一打開就算一次，關掉重開也不能一直等寶箱
+    function rollTreasure() {
+        if (Math.random() >= 0.2) return false;
+        if (isTeacherMode) return true;
+        if (!settings.freeDrawDaily || !freeTreasureLeft()) return false;
+        events.freeTreasure = { d: todayStr(), n: FREE_TREASURE_DAILY - freeTreasureLeft() + 1 };
+        saveEvents();
+        return true;
     }
 
     // 戰鬥
     function openBattleModal() {
-        if (!requireTeacher('隨機歷練')) return;
         if(students.length === 0) { showNotify("宗門無人，無法歷練！"); return; }
         playSfx(sfxClick); playBGM('battle');
         const bgUrl = BATTLE_BG[Math.floor(Math.random() * BATTLE_BG.length)];
         document.getElementById('battle-stage').style.backgroundImage = `url('${bgUrl}')`;
         const modal = document.getElementById('battle-modal');
-        if (Math.random() < 0.2) { isTreasureEncounter = true; setupTreasureEncounter(); } else { isTreasureEncounter = false; setupMonsterEncounter(); }
+        isTreasureEncounter = rollTreasure();
+        if (isTreasureEncounter) setupTreasureEncounter(); else setupMonsterEncounter();
         battleSectId = null;
         currentBattleStudentIndex = -1;
         document.getElementById('fighter-student').style.opacity = '0';
-        document.getElementById('battle-student-gear').innerHTML = '';
+        paintFigure(document.getElementById('battle-fig'), null);
         document.getElementById('battle-controls-start').style.display = 'flex';
         document.getElementById('battle-controls-judge').style.display = 'none';
         updateDrawInfo();
         modal.style.display = 'flex';
+        fitStage('battle-stage');
     }
 
     function setupMonsterEncounter() {
@@ -3035,15 +3506,25 @@
 
     function closeBattleModal() { playSfx(sfxClick); playBGM('main'); document.getElementById('battle-modal').style.display = 'none'; }
 
+    // 抽錯、或這位剛好離開：不算這次。開了「抽過的人不會再被抽到」時放回籤筒
+    let lastDrawAdded = null;
+    function cancelBattlePick() {
+        if (lastDrawAdded !== null) {
+            settings.drawnIds = settings.drawnIds.filter(function (id) { return String(id) !== lastDrawAdded; });
+            lastDrawAdded = null;
+            saveSettings();
+        }
+        closeBattleModal();
+    }
+
     function pickRandomStudent() {
-        if (!requireTeacher('點名')) return;
         // 今天請假的人不進抽籤池
         const present = students.map((s, i) => i).filter(i => !isOnLeave(students[i]));
         if (!present.length) { showNotify(students.length ? '今天沒有可以點的人（全部請假）' : '還沒有弟子'); return; }
         battleSectId = null;
         playSfx(sfxClick);
         document.getElementById('battle-controls-start').style.display = 'none';
-        document.getElementById('battle-student-gear').innerHTML = '';
+        paintFigure(document.getElementById('battle-fig'), null);
         document.getElementById('battle-msg').innerText = "天道輪盤轉動中...";
 
         // 先決定最後抽中誰
@@ -3081,8 +3562,10 @@
             if (!isLast) { speed += 10; setTimeout(animateRoll, speed); }
             else {
                 lastPickedStudentId = s.id;
+                lastDrawAdded = null;
                 if (settings.drawNoRepeat && settings.drawnIds.indexOf(String(s.id)) < 0) {
                     settings.drawnIds.push(String(s.id));
+                    lastDrawAdded = String(s.id);
                     saveSettings();
                 }
                 updateDrawInfo();
@@ -3095,10 +3578,14 @@
         const flash = document.getElementById('battle-flash'); flash.style.animation = 'flash 0.5s'; setTimeout(() => flash.style.animation = '', 500);
         // 抽中後才讓守護靈和飛劍出場（輪盤轉動時不顯示，免得一直閃）
         const gear = document.getElementById('battle-student-gear');
-        gear.innerHTML = gearLayersHtml(student);
+        const fig = document.getElementById('battle-fig');
+        paintFigure(fig, student);
         if (gear.innerHTML) { gear.classList.remove('guardian-enter'); void gear.offsetWidth; gear.classList.add('guardian-enter'); }
+        const riding = !!rideOf(student);
+        const body = fig.querySelector('.fig-body');
+        body.classList.remove('ride-enter', 'shake-effect'); void body.offsetWidth; body.classList.toggle('ride-enter', riding);
         const pet = student.equipped && student.equipped.pet ? getItemData(student.equipped.pet) : null;
-        const petLine = pet ? `${pet.name}現身護主！` : '';
+        const petLine = pet ? (riding ? `騎著${pet.name}登場！` : `${pet.name}現身護主！`) : '';
         document.getElementById('battle-msg').innerText = (isTreasureEncounter ? `${student.name} 嘗試開啟寶箱！` : `${student.name} 挺身而出！`) + petLine;
         document.getElementById('battle-controls-judge').style.display = 'block';
         playSfx(sfxLevelUp);
@@ -3106,13 +3593,13 @@
 
     // ── 門派歷練：抽一個門派出戰，答對時今天有來的人都拿獎勵 ──
     function pickRandomSect() {
-        if (!requireTeacher('門派歷練')) return;
         const pool = sects.filter(k => presentMembers(k.id).length);
         if (!pool.length) { showNotify(sects.length ? '今天每個門派都沒有來的人' : '還沒有門派，先到「🏯 門派」立派'); return; }
         playSfx(sfxClick);
         currentBattleStudentIndex = -1;
+        lastDrawAdded = null;
         document.getElementById('battle-controls-start').style.display = 'none';
-        document.getElementById('battle-student-gear').innerHTML = '';
+        paintFigure(document.getElementById('battle-fig'), null);
         document.getElementById('battle-msg').innerText = "天道輪盤轉動中...";
         const final = pool[Math.floor(Math.random() * pool.length)];
         const show = (k) => {
@@ -3172,15 +3659,17 @@
         const studentImg = document.getElementById('battle-student-img');
         document.getElementById('battle-controls-judge').style.display = 'none';
         if (!isWin) {
-            playSfx(sfxAttack); studentImg.classList.add('shake-effect');
-            playHitEffect(studentImg, '#ff6b6b');
+            playSfx(sfxAttack); shakeFigure(studentImg, '#ff6b6b');
             document.getElementById('battle-msg').innerText = isTreasureEncounter ? "開啟失敗！寶箱消失了..." : "回答錯誤！全派受到傷害！";
             setTimeout(closeBattleModal, 1500);
             return;
         }
-        const members = sect ? presentMembers(sect.id) : [];
-        if (!members.length) { showNotify('這個門派今天沒有來的人'); closeBattleModal(); return; }
+        const here = sect ? presentMembers(sect.id) : [];
+        if (!here.length) { showNotify('這個門派今天沒有來的人'); closeBattleModal(); return; }
+        const members = isTeacherMode ? here : here.filter(s => freeDrawLeft(s) > 0);
+        if (!members.length) { battleNoReward(monsterImg, `${sect.name} 答對了！（今天的歷練獎勵都領完了，明天再來）`); return; }
         pushUndo(`${sect.name} 門派歷練`);
+        if (!isTeacherMode) members.forEach(useFreeDraw);
         playSfx(sfxWin);
         monsterImg.classList.add('shake-effect'); playHitEffect(monsterImg, '#ffd45a');
         const expGain = boostExp(isTreasureEncounter ? 100 : 50);
@@ -3196,7 +3685,8 @@
         });
         bossHit(expGain * members.length);
         saveData(); renderGrid();
-        const head = `${sect.name} ${members.length} 人每人獲得 ${expGain} Exp / ${coinGain} 妖丹！` + (lvUp ? `（${lvUp} 人升級）` : '');
+        const head = `${sect.name} ${members.length} 人每人獲得 ${expGain} Exp / ${coinGain} 妖丹！` + (lvUp ? `（${lvUp} 人升級）` : '')
+            + (members.length < here.length ? `（${here.length - members.length} 人今天的獎勵領完了）` : '');
         document.getElementById('battle-msg').innerText = head;
         if (lvUp) { playSfx(sfxLevelUp); showLevelUpEffect(); }
         setTimeout(() => {
@@ -3211,13 +3701,26 @@
         }, 500);
     }
 
+    // 沒登入、今天次數用完：照樣把妖獸打倒，但不發獎勵
+    function battleNoReward(monsterImg, msg) {
+        playSfx(sfxWin);
+        monsterImg.classList.add('shake-effect'); playHitEffect(monsterImg, '#ffd45a');
+        document.getElementById('battle-controls-judge').style.display = 'none';
+        document.getElementById('battle-msg').innerText = msg;
+        setTimeout(() => { monsterImg.style.opacity = '0'; setTimeout(closeBattleModal, 1800); }, 500);
+    }
+
     function resolveBattle(isWin) {
-        if (!requireTeacher('判定戰鬥')) return;
         if (battleSectId) { resolveSectBattle(isWin); return; }
         if(currentBattleStudentIndex === -1) return;
         const monsterImg = document.getElementById('battle-monster-img');
         const studentImg = document.getElementById('battle-student-img');
         const s = students[currentBattleStudentIndex];
+        if (!s) { closeBattleModal(); return; }
+        if (isWin && !isTeacherMode && freeDrawLeft(s) <= 0) {
+            battleNoReward(monsterImg, settings.freeDrawDaily ? `${s.name} 答對了！（今天 ${settings.freeDrawDaily} 次歷練獎勵領完了，明天再來）` : `${s.name} 答對了！（師尊登入才有獎勵）`);
+            return;
+        }
         if(isWin) {
             playSfx(sfxWin);
             const hit = () => { monsterImg.classList.add('shake-effect'); playHitEffect(monsterImg, '#ffd45a'); };
@@ -3228,7 +3731,8 @@
             const expGain = boostExp(expBase);
             const coinGain = boostCoins(isTreasureEncounter ? 200 : 50);
             // 先加修為（這一步會記復原點），掉寶和妖丹放在後面，按復原才會一起退回
-            updateExp(currentBattleStudentIndex, expBase, true);
+            applyExp(currentBattleStudentIndex, expBase, true);
+            if (!isTeacherMode) useFreeDraw(s);
             if (isTreasureEncounter) {
                 document.getElementById('battle-msg').innerText = `開啟成功！獲得 ${expGain} Exp / ${coinGain} 妖丹！`;
                 const pet = treasurePetDrop(s);
@@ -3240,8 +3744,7 @@
             saveData(); renderGrid();
             setTimeout(() => { monsterImg.style.opacity = '0'; setTimeout(closeBattleModal, 1500); }, flew ? 900 : 500);
         } else {
-            playSfx(sfxAttack); studentImg.classList.add('shake-effect');
-            playHitEffect(studentImg, '#ff6b6b');
+            playSfx(sfxAttack); shakeFigure(studentImg, '#ff6b6b');
             document.getElementById('battle-msg').innerText = isTreasureEncounter ? "開啟失敗！寶箱消失了..." : "回答錯誤！受到傷害！";
             setTimeout(closeBattleModal, 1500);
         }
@@ -3273,10 +3776,11 @@
         const st = stage.getBoundingClientRect();
         const a = fromImg.getBoundingClientRect();
         const b = targetImg.getBoundingClientRect();
-        const x0 = a.left + a.width / 2 - st.left - stage.clientLeft;
-        const y0 = a.top + a.height * 0.35 - st.top - stage.clientTop;
-        const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
-        const dy = (b.top + b.height / 2) - (a.top + a.height * 0.35);
+        const k = stageScale(stage);
+        const x0 = (a.left + a.width / 2 - st.left) / k - stage.clientLeft;
+        const y0 = (a.top + a.height * 0.35 - st.top) / k - stage.clientTop;
+        const dx = ((b.left + b.width / 2) - (a.left + a.width / 2)) / k;
+        const dy = ((b.top + b.height / 2) - (a.top + a.height * 0.35)) / k;
         const img = document.createElement('img');
         img.src = sword.src; img.className = 'flying-sword' + swordLvClass(s, sword.id); img.alt = '';
         img.style.setProperty('--glow', sword.glow || '#ffd700');
@@ -3287,7 +3791,7 @@
             { transform: 'translate(-50%,-50%) translateY(0) rotate(-20deg) scale(0.6)', opacity: 0, easing: 'ease-out' },
             { transform: 'translate(-50%,-50%) translateY(-70px) rotate(60deg) scale(1)', opacity: 1, offset: 0.4, easing: 'ease-in' },
             { transform: `translate(-50%,-50%) translate(${dx}px, ${dy}px) rotate(60deg) scale(1.15)`, opacity: 1 }
-        ], { duration: SWORD_FLY_MS, easing: 'linear' }).onfinish = () => img.remove();
+        ], { duration: SWORD_FLY_MS, easing: 'linear', fill: 'forwards' }).onfinish = () => img.remove();
         spawnBattleFx(sword.id === 'sword_fire' ? 'fire' : 'lightning');
         return true;
     }
@@ -3335,21 +3839,44 @@
         if(card) { const floatEl = document.createElement('div'); floatEl.className = 'float-text'; floatEl.innerText = text; floatEl.style.left = '50%'; floatEl.style.top = '50%'; floatEl.style.transform = 'translate(-50%, -50%)'; card.appendChild(floatEl); setTimeout(() => floatEl.remove(), 1600); }
     }
     function showLevelUpEffect() { const overlay = document.getElementById('level-up-overlay'); overlay.style.display = 'flex'; setTimeout(() => overlay.style.display = 'none', 2000); }
+    // 存檔的唯一出口，回傳有沒有存進去；value 是 null 就清掉
+    function writeKey(key, value) {
+        if (staleTab) return false;
+        if (localStorage.getItem(key) !== seenRaw[key]) { stopStaleTab(); return false; }
+        try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); } catch (e) { return false; }
+        seenRaw[key] = value;
+        return true;
+    }
+    // 瀏覽器空間滿了一定要講，不然重新整理後才發現分數不見
+    function warnNotSaved() {
+        if (staleTab) return;
+        if (fullWarned) { showNotify('沒有存進去：瀏覽器的空間滿了，請先按 📤 備份'); return; }
+        fullWarned = true;
+        setTimeout(function () { showCustomModal({ title: '存不下了', msg: '這台電腦的瀏覽器空間滿了，剛剛的變動沒有存進去，重新整理就會不見。請先按 📤 備份，把現在的資料存成檔案。' }); }, 0);
+    }
+    window.addEventListener('storage', function (e) {
+        if (e.key === null || ['wuxia_class_data', SECT_KEY, EVENTS_KEY, SETTINGS_KEY, QUESTION_KEY].indexOf(e.key) >= 0) stopStaleTab();
+    });
+    function stopStaleTab() {
+        if (staleTab) return;
+        staleTab = true;
+        const box = document.getElementById('stale-modal');
+        Array.from(document.body.children).forEach(function (el) { if (el !== box) el.inert = true; });   // 後面的按鈕用鍵盤也按不到
+        box.style.display = 'flex';
+        box.querySelector('button').focus();
+    }
     function saveData() {
-        settleProgress();
-        localStorage.setItem('wuxia_class_data', JSON.stringify(students));
-        localStorage.setItem(SECT_KEY, JSON.stringify(sects));
-        markBackupDirty();
-        showNotify("宗門名冊已保存");
+        if (saveQuiet()) showNotify("宗門名冊已保存");
     }
     // 內部用：只存不提示（避免每次獎賞都跳「已保存」）
     function saveQuiet() {
         settleProgress();
-        localStorage.setItem('wuxia_class_data', JSON.stringify(students));
-        localStorage.setItem(SECT_KEY, JSON.stringify(sects));
+        const a = writeKey('wuxia_class_data', JSON.stringify(students)), b = writeKey(SECT_KEY, JSON.stringify(sects));
+        if (!a || !b) warnNotSaved();
         markBackupDirty();
+        return a && b;
     }
-    function resetAll() { showCustomModal({ title: "解散宗門", msg: "確定要燒毀名冊？所有資料將消失。", showCancel: true, onConfirm: () => { pushUndo('重置前的名冊'); localStorage.removeItem('wuxia_class_data'); localStorage.removeItem(SECT_KEY); students = []; sects = []; events = sanitizeEvents({ fortune: events.fortune }); ensureSeason(); ensureDuelPeriod(); saveEvents(); renderGrid(); showNotify("一切回歸虛無...（可按復原救回）"); } }); }
+    function resetAll() { showCustomModal({ title: "解散宗門", msg: "確定要燒毀名冊？所有資料將消失。", showCancel: true, onConfirm: () => { if (!writeKey('wuxia_class_data', null) || !writeKey(SECT_KEY, null)) return; pushUndo('重置前的名冊'); students = []; sects = []; events = sanitizeEvents({ fortune: events.fortune, fortuneLog: events.fortuneLog, freeTreasure: events.freeTreasure }); ensureSeason(); ensureDuelPeriod(); saveEvents(); renderGrid(); showNotify("一切回歸虛無...（可按復原救回）"); } }); }
     /* ══════════════════════════════════════════════════════════
        以下為加購功能：門派、獎賞、復原、匯出匯入
        原版沒有這些，其餘玩法與畫面皆維持原樣
@@ -3406,14 +3933,14 @@
     function sectBadgeHtml(s) {
         var k = getSect(s.sectId);
         if (!k) return '';
-        return '<span class="sect-badge" style="color:' + escHtml(k.color) + '">' + escHtml(k.emblem) + ' ' + escHtml(k.name) + '</span>';
+        return '<span class="sect-badge" title="' + escHtml(k.name) + '" style="color:' + escHtml(k.color) + '">' + escHtml(k.emblem) + '<span class="sb-name"> ' + escHtml(k.name) + '</span></span>';
     }
 
     // ── v8：世界 Boss、每日奇遇 ──
     function cleanTime(v) { const n = Number(v); return (isFinite(n) && n > 0) ? Math.floor(n) : Date.now(); }
     function sanitizeEvents(raw) {
         const out = {
-            boss: null, bossHistory: [], fortune: null,
+            boss: null, bossHistory: [], fortune: null, fortuneLog: [], freeTreasure: null,
             season: null, seasonHistory: [], seasonRewards: { sect: [300, 200, 100], student: [300, 200, 100] },
             quests: DEFAULT_QUESTS.map(function (q) { return Object.assign({}, q); }), questDone: null,
             rumors: [],
@@ -3448,6 +3975,13 @@
             && FORTUNES.some(function (x) { return x.id === f.id; })) {
             out.fortune = { date: f.date, id: f.id };
         }
+        // v10.8：最近抽到的奇遇（新的在前）、沒登入的歷練今天遇過幾次寶箱
+        const isDate = function (v) { return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v); };
+        (Array.isArray(raw.fortuneLog) ? raw.fortuneLog : []).slice(0, FORTUNE_LOG_MAX).forEach(function (h) {
+            if (h && isDate(h.date) && FORTUNES.some(function (x) { return x.id === h.id; })) out.fortuneLog.push({ date: h.date, id: h.id });
+        });
+        const ft = raw.freeTreasure;
+        if (ft && typeof ft === 'object' && isDate(ft.d)) out.freeTreasure = { d: ft.d, n: Math.min(99, cleanInt(ft.n)) };
         const se = raw.season;
         if (se && typeof se === 'object') out.season = { no: Math.max(1, Math.min(9999, cleanInt(se.no))), startedAt: cleanTime(se.startedAt) };
         (Array.isArray(raw.seasonHistory) ? raw.seasonHistory : []).slice(0, 24).forEach(function (h) {
@@ -3551,7 +4085,7 @@
         return out;
     }
     function saveEvents() {
-        try { localStorage.setItem(EVENTS_KEY, JSON.stringify(events)); } catch (e) {}
+        if (!writeKey(EVENTS_KEY, JSON.stringify(events))) warnNotSaved();
         markBackupDirty();
     }
     function todayFortune() {
@@ -3656,12 +4190,43 @@
         bar.style.display = (f || b || (isTeacherMode && students.length)) ? 'flex' : 'none';
     }
 
+    // v10.8：照比重抽，而且不會跟上一次一樣（除非只剩一種可以抽）
+    function fortuneWeight(f) {
+        const w = settings.fortuneWeights;
+        return w && typeof w[f.id] === 'number' ? w[f.id] : f.w;
+    }
+    // 現在抽得到的奇遇；老師把抽得到的全部設成「不出現」時改用預設比重，避免沒得抽
+    function fortunePool() {
+        const ok = FORTUNES.filter(function (x) { return !x.need || x.need(); });
+        const on = ok.map(function (x) { return { f: x, w: fortuneWeight(x) }; }).filter(function (x) { return x.w > 0; });
+        return on.length ? on : ok.map(function (x) { return { f: x, w: x.w }; });
+    }
+    function pickFortune(rng) {
+        let pool = fortunePool();
+        const last = events.fortuneLog[0] || events.fortune;
+        const others = pool.filter(function (x) { return !last || x.f.id !== last.id; });
+        if (others.length) pool = others;
+        let r = (rng || Math.random)() * pool.reduce(function (a, x) { return a + x.w; }, 0);
+        for (let i = 0; i < pool.length; i++) { r -= pool[i].w; if (r < 0) return pool[i].f; }
+        return pool[pool.length - 1].f;
+    }
+    // 長期下來每種大約佔幾成（已經算進「不會連續兩次一樣」）
+    function fortuneShares() {
+        const pool = fortunePool();
+        const sum = pool.reduce(function (a, x) { return a + x.w; }, 0);
+        const v = pool.map(function (x) { return pool.length > 1 ? x.w * (sum - x.w) : 1; });
+        const all = v.reduce(function (a, x) { return a + x; }, 0);
+        const out = {};
+        pool.forEach(function (x, i) { out[x.f.id] = v[i] / all; });
+        return out;
+    }
+
     function drawFortune() {
         if (!requireTeacher('抽奇遇')) return;
         if (todayFortune()) { showNotify('今天已經抽過奇遇了'); return; }
-        const pool = FORTUNES.filter(function (x) { return !x.need || x.need(); });
-        const f = pool[Math.floor(Math.random() * pool.length)];
+        const f = pickFortune();
         events.fortune = { date: todayStr(), id: f.id };
+        events.fortuneLog = [events.fortune].concat(events.fortuneLog).slice(0, FORTUNE_LOG_MAX);
         saveEvents();
         const body = document.getElementById('event-body');
         body.innerHTML = '';
@@ -4420,8 +4985,9 @@
     }
 
     // ── 復原上一步 ──
-    function pushUndo(label) {
-        undoStack.push({ label: label, snap: JSON.stringify({ students: students, sects: sects, events: events }) });
+    // more：匯入存檔會把設定、題庫也換掉，換掉的部分一起記
+    function pushUndo(label, more) {
+        undoStack.push({ label: label, snap: JSON.stringify(Object.assign({ students: students, sects: sects, events: events }, more)) });
         if (undoStack.length > UNDO_LIMIT) undoStack.shift();
         updateUndoBtn();
     }
@@ -4434,6 +5000,7 @@
         btn.title = last ? '復原：' + last.label : '目前沒有可復原的動作';
     }
     function undoLast() {
+        if (!requireTeacher('復原')) return;
         var last = undoStack.pop();
         if (!last) { showNotify('目前沒有可以復原的動作'); return; }
         playSfx(sfxClick);
@@ -4441,12 +5008,25 @@
         students = (snap.students || []).map(normalizeStudent);
         sects = snap.sects || [];
         // 奇遇一天只抽一次，復原不能把它退掉（不然可以重抽）
-        if (snap.events) { events = sanitizeEvents(Object.assign({}, snap.events, { fortune: events.fortune })); saveEvents(); }
+        if (snap.events) { events = sanitizeEvents(Object.assign({}, snap.events, { fortune: events.fortune, fortuneLog: events.fortuneLog, freeTreasure: events.freeTreasure })); saveEvents(); }
+        // 匯入後又改過設定或加過題目：那部分維持現在的，不然剛做好的會跟著不見
+        const keep = [];
+        let saved = true;
+        if (snap.settings && last.after.settings !== JSON.stringify(backupSettings())) keep.push('設定');
+        else if (snap.settings) {
+            // 口令和登入紀錄用現在的，不能跟著退回去
+            settings = Object.assign({}, snap.settings, { passwordHash: settings.passwordHash, pwResets: settings.pwResets, lastLoginAt: settings.lastLoginAt });
+            saveSettings();
+            applyRewardCards();
+            applyShopPrices();
+        }
+        if (snap.questions && last.after.questions !== JSON.stringify(questions)) keep.push('題庫');
+        else if (snap.questions) { questions = sanitizeQuestions(snap.questions); saved = saveQuestions(); }
         saveQuiet();
         renderGrid();
         updateUndoBtn();
         if (document.getElementById('sect-modal').style.display === 'flex') renderSectModal();
-        showNotify('已復原：' + last.label);
+        showNotify('已復原：' + last.label + (keep.length ? '（匯入後你改過' + keep.join('和') + '，那部分維持現在的）' : '') + (saved ? '' : '，但瀏覽器空間不夠，題庫沒存進去，重新整理後會不見'));
     }
 
     // ── 門派管理 ──
@@ -4976,6 +5556,20 @@
     }
 
     // ── 匯出 / 匯入存檔 ──
+    // 故意不含口令雜湊，檔案給別人時不會把口令帶出去
+    function backupSettings() {
+        return {
+            quickButtons: settings.quickButtons,
+            rewardPrices: settings.rewardPrices,
+            rewardCards: settings.rewardCards,
+            retiredCards: settings.retiredCards,
+            shopPrices: settings.shopPrices,
+            drawNoRepeat: settings.drawNoRepeat,
+            fortuneWeights: settings.fortuneWeights,
+            freeDrawDaily: settings.freeDrawDaily,
+            malesUpTo: settings.malesUpTo
+        };
+    }
     function exportSave() {
         playSfx(sfxClick);
         var d = new Date();
@@ -4986,16 +5580,7 @@
             exportedAt: d.toISOString(),
             sects: sects,
             students: students,
-            settings: {
-                // 故意不含口令雜湊，檔案給別人時不會把口令帶出去
-                quickButtons: settings.quickButtons,
-                rewardPrices: settings.rewardPrices,
-                rewardCards: settings.rewardCards,
-                retiredCards: settings.retiredCards,
-                shopPrices: settings.shopPrices,
-                drawNoRepeat: settings.drawNoRepeat,
-                malesUpTo: settings.malesUpTo
-            },
+            settings: backupSettings(),
             questions: questions,
             events: events
         };
@@ -5019,6 +5604,7 @@
         try { return localStorage.getItem(BACKUP_DIRTY_KEY) === '1'; } catch (e) { return false; }
     }
     function markBackupDirty() {
+        if (staleTab) return;
         try { localStorage.setItem(BACKUP_DIRTY_KEY, '1'); } catch (e) {}
         updateBackupBtn();
     }
@@ -5033,10 +5619,23 @@
     }
     // 瀏覽器規定離開時只能跳它自己的固定提醒，不能自訂文字或直接下載
     window.addEventListener('beforeunload', function (e) {
-        if (!isBackupDirty()) return;
+        if (staleTab || !isBackupDirty()) return;
         e.preventDefault();
         e.returnValue = '';
     });
+
+    // 匯入備份時，今天抽過的奇遇、今天遇過幾次寶箱要兩邊合起來看：換電腦不會不見，匯入舊檔也不能重抽
+    function mergeDaily(mine, file) {
+        const t = todayStr(), seen = {};
+        const box = [mine.freeTreasure, file.freeTreasure].filter(function (x) { return x && x.d === t; }).map(function (x) { return x.n; });
+        return {
+            fortune: [mine.fortune, file.fortune].find(function (x) { return x && x.date === t; }) || mine.fortune || file.fortune,
+            fortuneLog: mine.fortuneLog.concat(file.fortuneLog, mine.fortune || [], file.fortune || [])
+                .filter(function (x) { if (seen[x.date]) return false; seen[x.date] = true; return true; })
+                .sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, FORTUNE_LOG_MAX),
+            freeTreasure: box.length ? { d: t, n: Math.max.apply(null, box) } : null
+        };
+    }
 
     function importSaveFile(input) {
         var file = input.files && input.files[0];
@@ -5056,11 +5655,11 @@
                     ? '這是原版的舊資料（' + result.students.length + ' 位弟子，沒有門派）。要用它覆蓋目前資料嗎？'
                         + '匯入後到「🏯 門派」用批次功能分派，匯入後也還可以按「復原」。'
                     : '要用這份存檔覆蓋目前資料嗎？（' + result.students.length + ' 位弟子、'
-                        + result.sects.length + ' 個門派' + (result.questions ? '、' + result.questions.length + ' 題題庫' : '') + '）匯入後還可以按「復原」。'
-                        + (result.questions ? '（題庫會換成備份裡的，這部分不能復原）' : ''),
+                        + result.sects.length + ' 個門派' + (result.questions ? '、' + result.questions.length + ' 題題庫' : '') + '）匯入後還可以按「復原」，設定和題庫也會一起回來。',
                 showCancel: true,
                 onConfirm: function () {
-                    pushUndo('匯入存檔前的資料');
+                    pushUndo('匯入存檔前的資料', { settings: result.settings && settings, questions: result.questions && questions });
+                    let saved = true;
                     students = result.students;
                     sects = result.sects;
                     if (result.settings) {
@@ -5071,11 +5670,11 @@
                     }
                     if (result.questions) {
                         questions = result.questions;
-                        saveQuestions();
+                        saved = saveQuestions();
                     }
+                    undoStack[undoStack.length - 1].after = { settings: JSON.stringify(backupSettings()), questions: JSON.stringify(questions) };
                     if (result.events) {
-                        result.events.fortune = events.fortune;
-                        events = result.events;
+                        events = Object.assign(result.events, mergeDaily(events, result.events));
                         saveEvents();
                     } else {
                         // 舊備份沒有賽季：以前累積的修為不算進本季
@@ -5086,7 +5685,7 @@
                     lastPickedStudentId = null;
                     saveQuiet();
                     renderGrid();
-                    showNotify('已匯入 ' + students.length + ' 位弟子、' + sects.length + ' 個門派');
+                    showNotify('已匯入 ' + students.length + ' 位弟子、' + sects.length + ' 個門派' + (saved ? '' : '，但瀏覽器空間不夠，題庫沒存進去，重新整理後會變回原本的'));
                 }
             });
         };
@@ -5180,6 +5779,7 @@
                 equipped: equipped,
                 outfit: (Number.isInteger(s.outfit) && s.outfit >= 0 && s.outfit < OUTFITS.length) ? s.outfit : null,
                 petStars: petStarsClean,
+                petMode: s.petMode === 'guard' ? 'guard' : 'ride',
                 swordLv: swordLvClean,
                 rep: Math.min(99999, cleanInt(s.rep)),
                 // v10：成就、統計、師徒（師父是不是還在，讀進來後 settleProgress 會再檢查）
@@ -5198,6 +5798,7 @@
                 mentorLv: (Number.isInteger(s.mentorLv) && s.mentorLv >= 1 && s.mentorLv <= 9999) ? s.mentorLv : null,
                 sectId: (sid && seenSect[sid]) ? sid : null,
                 leaveDate: (typeof s.leaveDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.leaveDate)) ? s.leaveDate : null,
+                freeDraw: (s.freeDraw && typeof s.freeDraw.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.freeDraw.d)) ? { d: s.freeDraw.d, n: Math.min(99, cleanInt(s.freeDraw.n)) } : null,
                 freeDuel: (s.freeDuel && typeof s.freeDuel.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.freeDuel.d)) ? { d: s.freeDuel.d, n: Math.min(99, cleanInt(s.freeDuel.n)) } : null,
                 seasonBase: (typeof s.seasonBase === 'number' && isFinite(s.seasonBase)) ? cleanInt(s.seasonBase) : 0,
                 // v10.3：買了先存著的寶箱 { k 種類, t 等級, p 付了多少 }
@@ -5254,6 +5855,8 @@
         retiredCards: [],      // 從萬寶閣下架的卡（學生可能已經買了，要查得到名字）
         drawNoRepeat: false,
         drawnIds: [],
+        fortuneWeights: null,  // null＝用建議比重
+        freeDrawDaily: FREE_DRAW_DAILY,
         malesUpTo: 15
     };
     let xlsxLoading = null;
@@ -5263,7 +5866,7 @@
     // ── 設定的讀寫與清洗 ──
     function loadSettings() {
         let raw = null;
-        try { raw = JSON.parse(localStorage.getItem(SETTINGS_KEY)); } catch (e) { raw = null; }
+        try { raw = JSON.parse(readKey(SETTINGS_KEY)); } catch (e) { raw = null; }
         if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
             settings = sanitizeSettings(raw, settings);
         }
@@ -5440,7 +6043,7 @@
     }
 
     function saveSettings() {
-        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+        if (!writeKey(SETTINGS_KEY, JSON.stringify(settings))) warnNotSaved();
     }
 
     function sanitizeSettings(raw, base) {
@@ -5463,7 +6066,10 @@
                 ? raw.pwResets.map(Number).filter(function (t) { return isFinite(t) && t > 0; }).slice(-10)
                 : (base.pwResets || []),
             lastLoginAt: (isFinite(Number(raw.lastLoginAt)) && Number(raw.lastLoginAt) > 0) ? Number(raw.lastLoginAt) : (base.lastLoginAt || 0),
-            shopPrices: raw.shopPrices !== undefined ? sanitizeShopPrices(raw.shopPrices) : (base.shopPrices || null)
+            shopPrices: raw.shopPrices !== undefined ? sanitizeShopPrices(raw.shopPrices) : (base.shopPrices || null),
+            // v10.8：奇遇比重（沒改過是 null）、沒登入的歷練每人每天前幾次答對有獎勵
+            fortuneWeights: raw.fortuneWeights !== undefined ? sanitizeFortuneWeights(raw.fortuneWeights) : (base.fortuneWeights || null),
+            freeDrawDaily: sanitizeFreeDraw(raw.freeDrawDaily !== undefined ? raw.freeDrawDaily : base.freeDrawDaily)
         };
         const rp = (raw.rewardPrices && typeof raw.rewardPrices === 'object') ? raw.rewardPrices : {};
         DEFAULT_REWARD_CARDS.forEach(function (r) {
@@ -5482,6 +6088,23 @@
             out.rewardCards = null;
         }
         return out;
+    }
+
+    // 只收下拉選單裡有的比重；跟預設完全一樣就當作沒改過
+    function sanitizeFortuneWeights(raw) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+        const out = {};
+        let changed = false;
+        FORTUNES.forEach(function (f) {
+            const ok = FORTUNE_WEIGHTS.some(function (w) { return w[0] === raw[f.id]; });
+            out[f.id] = ok ? raw[f.id] : f.w;
+            if (out[f.id] !== f.w) changed = true;
+        });
+        return changed ? out : null;
+    }
+    function sanitizeFreeDraw(v) {
+        const n = Math.round(Number(v));
+        return (v !== null && v !== undefined && v !== '' && isFinite(n) && n >= 0 && n <= 20) ? n : FREE_DRAW_DAILY;
     }
 
     // ── v5：自訂特權卡 ──
@@ -6072,7 +6695,7 @@
         return quickButtons().map(function (b) {
             let cls = 'pixel-btn action-btn-small';
             let style = '';
-            if (b.amount < 0) style = ' style="color:#ff6b6b; border-color:#581212"';
+            if (b.amount < 0) style = ' style="background:linear-gradient(to bottom,#b04848,#8a2f2f); border-color:#581212"';   // 原本咖啡底紅字，投影時看不清楚
             else if (b.kind === 'coins') cls += ' gold';
             else if (b.amount >= 300) cls += ' success';
             const fn = (b.kind === 'coins') ? 'updateCoins' : 'updateExp';
@@ -6091,6 +6714,11 @@
     function updateDrawInfo() {
         const el = document.getElementById('draw-info');
         if (!el) return;
+        const note = document.getElementById('battle-free-note');
+        note.hidden = isTeacherMode;
+        note.textContent = settings.freeDrawDaily
+            ? '🕊️ 師尊沒登入：每人每天前 ' + settings.freeDrawDaily + ' 次答對有獎勵'
+            : '🕊️ 師尊沒登入：可以抽人，但不發獎勵';
         const n = remainingDrawCount();
         if (n === null) { el.style.display = 'none'; return; }
         el.style.display = 'block';
@@ -6189,6 +6817,75 @@
         drawState.innerText = settings.drawNoRepeat
             ? '本輪尚未抽到 ' + n + ' 人（共 ' + students.length + ' 人）'
             : '目前只避免連續抽到同一人';
+        document.getElementById('set-free-draw').value = settings.freeDrawDaily;
+        document.getElementById('set-free-chest').textContent = FREE_TREASURE_DAILY;
+        renderFortuneWeights();
+    }
+
+    // ── v10.8：每日奇遇機率 ──
+    function renderFortuneWeights() {
+        const box = document.getElementById('set-fortune-list');
+        const share = fortuneShares();
+        box.innerHTML = '';
+        FORTUNES.forEach(function (f) {
+            const row = document.createElement('div');
+            row.className = 'set-row set-fortune-row';
+            const name = document.createElement('span');
+            name.className = 'set-price-name';
+            name.textContent = f.icon + ' ' + f.name;
+            const sub = document.createElement('small');
+            sub.textContent = f.desc.replace('今天', '');
+            name.appendChild(sub);
+            const sel = document.createElement('select');
+            sel.className = 'sect-assign-select';
+            sel.setAttribute('aria-label', f.name + '的機率');
+            FORTUNE_WEIGHTS.forEach(function (w) {
+                const o = document.createElement('option');
+                o.value = w[0]; o.textContent = w[1];
+                sel.appendChild(o);
+            });
+            sel.value = fortuneWeight(f);
+            sel.onchange = function () { setFortuneWeight(f.id, Number(sel.value)); };
+            const pct = document.createElement('span');
+            pct.className = 'set-fortune-pct';
+            const now = !f.need || f.need();
+            pct.textContent = share[f.id] ? '約 ' + Math.round(share[f.id] * 100) + '%' : (now ? '—' : f.needText);
+            row.appendChild(name); row.appendChild(sel); row.appendChild(pct);
+            box.appendChild(row);
+        });
+        const log = events.fortuneLog;
+        document.getElementById('set-fortune-log').textContent = log.length
+            ? '最近抽到：' + log.map(function (h) { const f = FORTUNES.find(function (x) { return x.id === h.id; }); return h.date.slice(5).replace('-', '/') + ' ' + f.icon + f.name; }).join('、')
+            : '還沒有抽過的紀錄（這一版開始記）';
+    }
+    function setFortuneWeight(id, w) {
+        if (!requireTeacher('改奇遇機率')) return;
+        const all = {};
+        FORTUNES.forEach(function (f) { all[f.id] = fortuneWeight(f); });
+        all[id] = w;
+        if (!FORTUNES.some(function (f) { return all[f.id] > 0 && !f.need; })) {
+            showNotify('至少要留一種隨時都能抽到的奇遇');
+            renderFortuneWeights();
+            return;
+        }
+        settings.fortuneWeights = sanitizeFortuneWeights(all);
+        saveSettings();
+        renderFortuneWeights();
+    }
+    function resetFortuneWeights() {
+        if (!requireTeacher('改奇遇機率')) return;
+        settings.fortuneWeights = null;
+        saveSettings();
+        renderFortuneWeights();
+        showNotify('奇遇機率已還原建議值');
+    }
+    function saveFreeDraw() {
+        if (!requireTeacher('改歷練設定')) return;
+        settings.freeDrawDaily = sanitizeFreeDraw(document.getElementById('set-free-draw').value);
+        saveSettings();
+        document.getElementById('set-free-draw').value = settings.freeDrawDaily;
+        updateDrawInfo();
+        showNotify(settings.freeDrawDaily ? '沒登入時，每人每天前 ' + settings.freeDrawDaily + ' 次答對有獎勵' : '沒登入時只能抽人，不給獎勵');
     }
 
     function saveQuickButtons() {
@@ -6654,7 +7351,14 @@
         showNotify('已匯入 ' + added + ' 位弟子' + (skipped ? '（跳過 ' + skipped + ' 位同名或超量）' : ''));
     }
 
-    function showNotify(msg) { const bar = document.getElementById('notification-bar'); bar.innerText = msg; bar.style.opacity = '1'; setTimeout(() => bar.style.opacity = '0', 3000); }
+    let notifyTimer = null;
+    function showNotify(msg) {
+        const bar = document.getElementById('notification-bar');
+        bar.innerText = msg;
+        bar.style.opacity = '1';
+        clearTimeout(notifyTimer); // 前一則還沒收掉就來新的：重新計時，不會剛出現就消失
+        notifyTimer = setTimeout(function () { bar.style.opacity = '0'; }, Math.min(6000, Math.max(3000, String(msg).length * 130)));
+    }
 
     /* ══════════════════════════════════════════════════════════
        v6 加購功能：題庫、答題對戰（個人／門派）
@@ -6665,7 +7369,7 @@
     const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 
     let questions = [];
-    try { questions = sanitizeQuestions(JSON.parse(localStorage.getItem(QUESTION_KEY))); } catch (e) { questions = []; }
+    try { questions = sanitizeQuestions(JSON.parse(readKey(QUESTION_KEY))); } catch (e) { questions = []; }
     let qbEditingId = null;
     let qbImportList = null;
 
@@ -6714,9 +7418,11 @@
     }
 
     function saveQuestions() {
-        try { localStorage.setItem(QUESTION_KEY, JSON.stringify(questions)); } catch (e) { showNotify('題庫存不下（瀏覽器空間不足）'); }
+        const ok = writeKey(QUESTION_KEY, JSON.stringify(questions));
+        if (!ok) showNotify('題庫存不下（瀏覽器空間不足）');
         qvaryPlans = null;
-        markBackupDirty();
+        if (ok) markBackupDirty();
+        return ok;
     }
 
     // 題目範圍：'' 全部、's:科目'、'u:科目\u0001單元'
@@ -6802,7 +7508,8 @@
         if (!q) { showNotify('這題的格式不對'); return; }
         if (qbEditingId) {
             const idx = questions.findIndex(function (x) { return x.id === qbEditingId; });
-            if (idx >= 0) questions[idx] = q; else questions.push(q);
+            if (idx < 0) { resetQuestionForm(); showNotify('這題已經不在題庫裡了，沒有存'); return; }
+            questions[idx] = q;
             showNotify('題目已修改');
         } else {
             if (questions.length >= QUESTION_MAX) { showNotify('題庫最多 ' + QUESTION_MAX + ' 題'); return; }
@@ -6846,6 +7553,7 @@
     }
 
     function renderQuestionList() {
+        if (qbImportList) showImportPlan();   // 預告開著時題庫有增減，數字跟著改
         const sel = document.getElementById('qb-filter');
         fillScopeSelect(sel, sel.value);
         const list = questionsInScope(sel.value);
@@ -6975,25 +7683,66 @@
         return { list: list, bad: bad };
     }
 
+    // v10.8：題目、選項、答案、科目、單元都一樣的，題庫裡只留一份；同一個檔案不小心匯入兩次也不會變成雙份
+    function questionKey(q) {
+        return JSON.stringify([q.subject, q.unit, q.text, q.options[q.answer], q.options.slice().sort()]);
+    }
+    // 照現在選的「加在後面／取代全部」，算出真正會放進去的題目
+    function planQuestionImport() {
+        const list = qbImportList || [];
+        const replace = document.querySelector('input[name="qb-import-mode"]:checked').value === 'replace';
+        const base = replace ? [] : questions;
+        const seen = new Set(base.map(questionKey));
+        const fresh = list.filter(function (q) {
+            const k = questionKey(q);
+            if (seen.has(k)) return false;
+            seen.add(k);
+            return true;
+        });
+        const room = Math.max(0, QUESTION_MAX - base.length);
+        return { replace: replace, base: base, adding: fresh.slice(0, room), same: list.length - fresh.length, over: Math.max(0, fresh.length - room) };
+    }
+    // 按下確認之前，先講清楚會放進幾題、跳過幾題、會不會清掉現在的題目
+    function showImportPlan() {
+        const el = document.getElementById('qb-import-plan');
+        const btn = document.getElementById('qb-import-confirm');
+        el.textContent = '';
+        btn.disabled = true;
+        if (!qbImportList || !qbImportList.length) return;
+        const p = planQuestionImport();
+        el.className = p.replace || p.over ? 'qb-import-bad' : 'set-hint';
+        if (!p.adding.length && !p.over) {
+            el.textContent = '這些題目題庫裡都已經有了，不用再匯入。';
+            return;
+        }
+        let s = p.replace ? '按確認後，現在的 ' + questions.length + ' 題會全部清掉，換成 ' + p.adding.length + ' 題' : '按確認後放進 ' + p.adding.length + ' 題';
+        if (p.same) s += '；' + p.same + ' 題' + (p.replace ? '重複' : '題庫裡已經有') + '，自動跳過';
+        if (p.over) s += '；題庫最多 ' + QUESTION_MAX + ' 題，最後 ' + p.over + ' 題放不下';
+        el.textContent = s + '。';
+        btn.disabled = !p.adding.length;
+    }
+
     function showQuestionImportPreview(parsed) {
         const box = document.getElementById('qb-import');
         const pv = document.getElementById('qb-import-preview');
         pv.innerHTML = '';
         box.style.display = 'flex';
+        // 上次選過「取代全部」的話，這次回到「加在後面」，免得不小心清掉整個題庫
+        document.querySelector('input[name="qb-import-mode"][value="append"]').checked = true;
         // 結果在題庫視窗下方，螢幕小會被擠出畫面，讀完自動捲過去
         setTimeout(function () { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 0);
         if (parsed.error) {
             qbImportList = null;
             pv.textContent = parsed.error;
             showNotify('題目沒有匯入，原因寫在下方');
-            document.getElementById('qb-import-confirm').disabled = true;
+            showImportPlan();
             return;
         }
         qbImportList = parsed.list;
-        document.getElementById('qb-import-confirm').disabled = !parsed.list.length;
+        showImportPlan();
         const head = document.createElement('div');
         head.className = 'set-state';
-        head.textContent = '讀到 ' + parsed.list.length + ' 題可以匯入' + (parsed.bad.length ? '，' + parsed.bad.length + ' 列有問題會跳過' : '');
+        head.textContent = '讀到 ' + parsed.list.length + ' 題' + (parsed.bad.length ? '，另外 ' + parsed.bad.length + ' 列有問題會跳過' : '');
         pv.appendChild(head);
         parsed.list.slice(0, 3).forEach(function (q) {
             const d = document.createElement('div');
@@ -7023,17 +7772,19 @@
     function confirmQuestionImport() {
         if (!requireTeacher('匯入題目')) return;
         if (!qbImportList || !qbImportList.length) return;
-        const modeEl = document.querySelector('input[name="qb-import-mode"]:checked');
-        const replace = modeEl && modeEl.value === 'replace';
-        const base = replace ? [] : questions;
-        const room = QUESTION_MAX - base.length;
-        const total = qbImportList.length;
-        const adding = qbImportList.slice(0, Math.max(0, room));
-        questions = sanitizeQuestions(base.concat(adding));
-        saveQuestions();
+        const p = planQuestionImport();
+        if (!p.adding.length) return;
+        const before = questions;
+        questions = sanitizeQuestions(p.base.concat(p.adding));
+        if (!saveQuestions()) {
+            questions = before;
+            showNotify('瀏覽器的空間不夠，題目沒有匯入，原本的題庫還在');
+            return;
+        }
+        if (p.replace) resetQuestionForm();   // 正在編輯的那題已經被換掉了
         cancelQuestionImport();
         renderQuestionList();
-        showNotify('已匯入 ' + adding.length + ' 題' + (adding.length < total ?'（題庫最多 ' + QUESTION_MAX + ' 題，多的沒放進去）' : '') + '，題庫共 ' + questions.length + ' 題');
+        showNotify('已匯入 ' + p.adding.length + ' 題' + (p.same ? '（' + p.same + ' 題重複，跳過）' : '') + (p.over ? '（題庫最多 ' + QUESTION_MAX + ' 題，' + p.over + ' 題放不下）' : '') + '，題庫共 ' + questions.length + ' 題');
     }
 
     // ══ v10.2：對戰題目數字自動換（Steven 10/6：防學生背答案，不用重新匯入題庫）══
@@ -7586,6 +8337,7 @@
         duel.terrain = DUEL_TERRAIN[bgIdx] || null;
         document.getElementById('duel-stage').style.backgroundImage = `url('${BATTLE_BG[bgIdx]}')`;
         document.getElementById('duel-modal').style.display = 'flex';
+        fitStage('duel-stage');
         if (duel.terrain) showNotify('這場地形：' + duelTerrainLabel(duel.terrain));
         document.getElementById('duel-answers').style.display = '';
         document.getElementById('duel-quit-btn').innerText = '結束對戰';
@@ -7632,15 +8384,14 @@
         combo.querySelectorAll('i').forEach(function (bar, n) { bar.classList.toggle('on', n < side.combo); });
         combo.classList.toggle('full', side.combo >= DUEL_COMBO_NEED);
         const img = document.getElementById('duel-img-' + k);
-        const gear = document.getElementById('duel-gear-' + k);
         if (rep) {
             const info = getStudentInfo(rep);
             if (img.dataset.src !== info.battleAvatar) { img.src = info.battleAvatar; img.dataset.src = info.battleAvatar; }
-            const look = auraLook(rep);
-            gear.innerHTML = (look.style ? `<div class="duel-aura-ring${look.multi ? ' multi' : ''}" style="${look.style}"></div>` : '') + gearLayersHtml(duelGearView(rep));
+            paintFigure(document.getElementById('duel-fig-' + k), duelGearView(rep));
         } else {
             img.removeAttribute('src');
-            gear.innerHTML = '';
+            delete img.dataset.src;
+            paintFigure(document.getElementById('duel-fig-' + k), null);
         }
     }
 
@@ -7665,7 +8416,7 @@
         duel.startedAt = performance.now();
         document.getElementById('duel-round').textContent = '第 ' + duel.round + ' 題' + (q.subject || q.unit ? '｜' + [q.subject, q.unit].filter(Boolean).join(' ') : '')
             + (duel.terrain ? '｜地形 ' + duel.terrain.icon + duel.terrain.name : '');
-        document.getElementById('duel-question').textContent = q.text;
+        duelPaintQuestion(document.getElementById('duel-question'), q.text);
         document.getElementById('duel-result').textContent = '';
         document.getElementById('duel-result').style.fontSize = '';
         document.getElementById('duel-next-btn').style.display = 'none';
@@ -7857,10 +8608,8 @@
         const slow = specialName ? DUEL_SPECIAL_SLOW : 1;
         const flyMs = SWORD_FLY_MS * slow;
         const hit = function () {
-            toImg.classList.toggle('special-shake', !!specialName);
-            toImg.classList.remove('shake-effect'); void toImg.offsetWidth; toImg.classList.add('shake-effect');
-            playHitEffect(toImg, attKey === 'L' ? '#7fd8ff' : '#ff8a7a');
-            const fig = toImg.parentElement.parentElement;
+            shakeFigure(toImg, attKey === 'L' ? '#7fd8ff' : '#ff8a7a', !!specialName);
+            const fig = document.getElementById('duel-side-' + defKey);
             const n = document.createElement('div');
             n.className = 'duel-dmg' + (specialName ? ' special' : '');
             n.textContent = '-' + dmg;
@@ -7874,10 +8623,11 @@
             const st = stage.getBoundingClientRect();
             const a = fromImg.getBoundingClientRect();
             const b = toImg.getBoundingClientRect();
-            const x0 = a.left + a.width / 2 - st.left - stage.clientLeft;
-            const y0 = a.top + a.height * 0.35 - st.top - stage.clientTop;
-            const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
-            const dy = (b.top + b.height / 2) - (a.top + a.height * 0.35);
+            const k = stageScale(stage);
+            const x0 = (a.left + a.width / 2 - st.left) / k - stage.clientLeft;
+            const y0 = (a.top + a.height * 0.35 - st.top) / k - stage.clientTop;
+            const dx = ((b.left + b.width / 2) - (a.left + a.width / 2)) / k;
+            const dy = ((b.top + b.height / 2) - (a.top + a.height * 0.35)) / k;
             const img = document.createElement('img');
             img.src = sword.src; img.className = 'flying-sword' + (specialName ? ' special' : '') + swordLvClass(rep, sword.id); img.alt = '';
             img.style.setProperty('--glow', sword.glow || '#ffd700');
@@ -7889,7 +8639,7 @@
                 { transform: 'translate(-50%,-50%) translateY(0)' + flip + ' rotate(-20deg) scale(0.6)', opacity: 0, easing: 'ease-out' },
                 { transform: 'translate(-50%,-50%) translateY(-70px)' + flip + ' rotate(60deg) scale(1)', opacity: 1, offset: 0.4, easing: 'ease-in' },
                 { transform: `translate(-50%,-50%) translate(${dx}px, ${dy}px)` + flip + ' rotate(60deg) scale(1.15)', opacity: 1 }
-            ], { duration: flyMs, easing: 'linear' }).onfinish = function () { img.remove(); };
+            ], { duration: flyMs, easing: 'linear', fill: 'forwards' }).onfinish = function () { img.remove(); };
             hitMs = flyMs - 20;
             setTimeout(hit, hitMs);
         } else if (specialName) {
@@ -7911,7 +8661,9 @@
     function duelFitFigures() {
         if (!duel) return;
         const stage = document.getElementById('duel-stage');
-        let scale = 1;
+        // 人物原本的高、寬（跟 .duel-fig 的 CSS 一致）和最多放大幾倍；有空位就放大，沒空位就縮小
+        const base = window.matchMedia('(max-width: 760px)').matches ? { h: 118, w: 135, max: 1.3 } : { h: 190, w: 215, max: 1.4 };
+        let scale = base.max;
         ['L', 'R'].forEach(function (k) {
             const side = document.getElementById('duel-side-' + k);
             const fig = side.querySelector('.duel-fig');
@@ -7919,15 +8671,29 @@
             Array.prototype.forEach.call(side.children, function (c) { if (c !== fig) { others += c.offsetHeight; n++; } });
             const gap = parseFloat(getComputedStyle(side).rowGap) || 0;
             const room = side.clientHeight - others - gap * n - 12;
-            scale = Math.min(scale, room / 190);
+            scale = Math.min(scale, room / base.h, side.clientWidth / base.w);
         });
-        stage.style.setProperty('--fig-scale', Math.max(0.35, Math.min(1, scale)).toFixed(3));
+        stage.style.setProperty('--fig-scale', Math.max(0.35, scale).toFixed(3));
     }
     window.addEventListener('resize', function () {
         if (!duel || document.getElementById('duel-modal').style.display !== 'flex') return;
         if (duel.phase !== 'end') duelFitQuestion();
         duelFitFigures();
     });
+
+    // v10.8：填空題的「（ ）」放寬、用金色標出來，坐後排也看得出要填哪裡（匯入時全形空白會被收窄，所以顯示時再放寬）
+    function duelPaintQuestion(box, text) {
+        box.textContent = '';
+        String(text).split(/（\s*）/).forEach(function (part, i) {
+            if (i) {
+                const gap = document.createElement('span');
+                gap.className = 'duel-gap';
+                gap.textContent = '（　）';
+                box.appendChild(gap);
+            }
+            box.appendChild(document.createTextNode(part));
+        });
+    }
 
     // v10.7（Steven 11/21）：題目框大小固定，用這場範圍裡「最長的題目」當標準定字級和高度，
     // 每題一樣大、不會跳動，也不用上下捲。最長的放不下就整場一起縮字
@@ -7944,10 +8710,11 @@
         let byMax = null, byTotal = null; // 選項最長的那題、選項加起來最長的那題（答案區最高的候選）
         const maxLen = function (q) { return Math.max.apply(null, q.options.map(function (o) { return o.length; })); };
         const total = function (q) { return q.options.join('').length + q.options.length * 100; }; // 四個選項的比兩個高
+        const textW = function (t) { return t.length + (t.match(/（\s*）/g) || []).length; }; // 填空格顯示時會放寬，多算一點
         duel.pool.forEach(function (id) {
             const q = questions.find(function (x) { return x.id === id; });
             if (!q) return;
-            if (q.text.length > longest.length) longest = q.text;
+            if (textW(q.text) > textW(longest)) longest = q.text;
             q.options.forEach(function (o) { if (o.length > longOpt.length) longOpt = o; });
             if (!byMax || maxLen(q) > maxLen(byMax)) byMax = q;
             if (!byTotal || total(q) > total(byTotal)) byTotal = q;
@@ -7992,7 +8759,7 @@
         box.style.flex = 'none'; // 固定高度，不讓下面的結果文字把題目框擠扁
         box.style.overflowY = 'hidden';
         box.style.fontSize = '';
-        box.textContent = longest;
+        duelPaintQuestion(box, longest);
         // 不超過原本依螢幕算的字級
         let font = Math.min(DUEL_Q_FONT_MAX, parseFloat(getComputedStyle(box).fontSize));
         while (font > DUEL_Q_FONT_MIN) {
@@ -8003,7 +8770,7 @@
         box.style.fontSize = font + 'px';
         box.style.height = Math.min(room, box.offsetHeight) + 'px';
         box.style.overflowY = box.scrollHeight > box.clientHeight + 1 ? 'auto' : 'hidden'; // 縮到最小還放不下才捲
-        box.textContent = shown;
+        duelPaintQuestion(box, shown);
         duel.qFit = true;
     }
     // v10.7：結果文字太長（加成全中＋撐住＋長答案＋亂猜警告）時，只縮結果的字，不動題目框
