@@ -665,7 +665,7 @@
         .ev-hp-fill { height: 100%; border-radius: 9px; background: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0) 50%), linear-gradient(90deg, #9f1f2c, #ff6a4d); transition: width 0.5s ease-out; }
         .ev-hp span { position: absolute; inset: 0; text-align: center; font-size: 0.78rem; line-height: 17px; color: #fff; text-shadow: 0 1px 2px #000, 0 0 2px #000; }
         .tb-dmg { position: absolute; right: 20%; top: -8px; color: #ffd45a; font-size: 1.6rem; font-weight: bold; text-shadow: 2px 2px 0 #000; animation: levelUpFloat 1.4s forwards; pointer-events: none; z-index: 5; }
-        #boss-modal, #event-modal, #season-modal, #quest-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1100; justify-content: center; align-items: center; }
+        #boss-modal, #event-modal, #season-modal, #quest-modal, #hs-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1100; justify-content: center; align-items: center; }
         .ev-panel { background: var(--panel-bg); padding: 20px; width: min(520px, 94vw); max-height: 90vh; max-height: 90dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; }
         .ev-panel h2, .ev-panel h3 { margin: 0; color: var(--text-gold); text-align: center; text-shadow: 2px 2px 0 #000; }
         .ev-panel p { margin: 0; color: var(--text-beige); text-align: center; line-height: 1.6; }
@@ -699,6 +699,38 @@
         .quest-preview div { color: var(--text-beige); font-size: 0.9rem; line-height: 1.6; }
         .quest-edit-row { display: grid; grid-template-columns: 1fr 70px 70px auto; gap: 6px; align-items: center; color: var(--text-beige); }
         .quest-edit-row input { width: 100%; box-sizing: border-box; }
+        /* v11：結算作業（會投影，字大一點；名單點開才看得到） */
+        #hs-modal .ev-panel { width: min(860px, 94vw); }
+        #hs-body { display: flex; flex-direction: column; gap: 12px; }
+        #hs-btns, .hs-mid { display: flex; justify-content: center; align-items: center; gap: 8px 14px; flex-wrap: wrap; color: var(--text-beige); }
+        #hs-btns { position: sticky; bottom: -20px; z-index: 1; margin: 0 -4px -20px; padding: 10px 0 18px; background: #10152c; box-shadow: 0 -8px 10px #10152c; }   /* 名單很長時也按得到，不用捲到底 */
+        .hs-line { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; padding: 4px 0; color: var(--text-beige); font-size: 1.1rem; }
+        .hs-line b { flex: 0 0 7.6em; }
+        .hs-line .hs-n { flex: 0 0 3.4em; text-align: right; font-weight: 700; }
+        .hs-line .hs-t { flex: 1 1 11em; min-width: 0; overflow-wrap: anywhere; }
+        .hs-line.good b { color: #7dd87d; } .hs-line.bad b { color: #ff9d8f; } .hs-line.wait b { color: #ffd27a; } .hs-line.mute b { color: #b9b9c9; }
+        .hs-who { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-left: 1.5em; color: var(--text-beige); }
+        .hs-who span { min-width: 0; overflow-wrap: anywhere; line-height: 1.5; }
+        #hs-body .action-btn-small { flex: none; padding: 6px 10px; font-size: 0.92rem; }
+        #hs-body .hs-note { color: #b9c2de; font-size: 0.92rem; }
+        #hs-body .hs-warn { color: #ffb39c; }
+        #hs-body h3 { text-wrap-style: balance; }
+        .hs-hand summary { cursor: pointer; color: var(--text-gold); text-align: center; }
+        .hs-hand[open] { display: flex; flex-direction: column; gap: 6px; }
+        .hs-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 8px 14px; }
+        .hs-seat { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--text-beige); }
+        .hs-seat input { flex: none; width: 60px; text-align: center; }
+        .hs-seat span { min-width: 0; overflow-wrap: anywhere; }
+        .hs-link { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--text-gold); }
+        .hs-link span { flex: 1 1 12em; min-width: 0; overflow-wrap: anywhere; user-select: text; }
+        .hs-paste { width: 100%; min-height: 70px; font-family: inherit; font-size: 1rem; }
+        .inv-hw { color: var(--text-beige); font-size: 0.9rem; line-height: 1.8; }
+        .inv-hw summary { cursor: pointer; color: var(--text-brown); }
+        .inv-hw div { overflow-wrap: anywhere; }
+        .set-link label { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--text-beige); font-size: 0.88rem; }
+        .set-link input[type="number"] { width: 84px; }
+        .set-link input[type="date"] { min-width: 0; max-width: 100%; font-family: inherit; }
+        @media (max-width: 520px) { .hs-line b { flex: 1 1 auto; } .hs-line .hs-t { flex: 1 1 100%; order: 3; } }
         .lb-history { color: #bbb; font-size: 0.85rem; line-height: 1.6; }
         .lb-duel-end { display: flex; justify-content: center; align-items: center; gap: 8px; color: var(--text-beige); font-size: 0.9rem; flex-wrap: wrap; }
         .lb-duel-end input { min-width: 0; max-width: 100%; font-family: inherit; font-size: 0.9rem; padding: 2px 4px; }
@@ -869,6 +901,7 @@
             <button class="pixel-btn gold" onclick="openMarket()"><img class="ic" src="images/ui/market.webp" width="96" height="96" alt="">江湖市集</button>
         </div>
         <div class="controls teacher-row teacher-only teacher-controls-header" style="display: none;">
+            <button class="pixel-btn info" id="hsBtn" onclick="hsOpen()" hidden><img class="ic" src="images/ui/quest.webp" width="96" height="96" alt="">結算作業</button>
             <button class="pixel-btn success" onclick="openGrantModal()"><img class="ic" src="images/ui/gift.webp" width="96" height="96" alt="">獎賞</button>
             <button class="pixel-btn gold" onclick="openRumorModal()"><img class="ic" src="images/badge/rumor.webp" width="96" height="96" alt="">江湖傳聞</button>
             <button class="pixel-btn" id="undoBtn" onclick="undoLast()" disabled style="opacity:0.45;"><img class="ic" src="images/ui/undo.webp" width="96" height="96" alt="">復原</button>
@@ -919,7 +952,7 @@
         </div>
     </div>
     <div class="grid-container" id="studentGrid"></div>
-    <div class="app-footer">宗門啟示錄 Steven 加強版 v10.9 · 2026-12-26　｜　原版：chunsheng612／GameWuxia（經作者同意改作與公開）</div>
+    <div class="app-footer">宗門啟示錄 Steven 加強版 v11.0 · 2026-12-26　｜　原版：chunsheng612／GameWuxia（經作者同意改作與公開）</div>
 </div>
 
 <!-- 戰鬥模態框 -->
@@ -1032,6 +1065,7 @@
         <div id="inv-chests"></div>
         <div id="inv-merge"></div>
         <div id="inv-awaken"></div>
+        <div id="inv-hw"></div>
         <div class="inv-section-label">武林成就（達成條件自動拿到，每枚聲望 +1）</div>
         <div id="inv-badges" class="badge-grid"></div>
         <div class="inv-section-label">造型（升級解鎖，解鎖後可以自由換穿）</div>
@@ -1080,6 +1114,7 @@
             <select id="edit-mentor" style="width:100%; margin-top:5px;"></select>
             <div style="color:#aaa; font-size:0.75rem; margin-top:4px;">徒弟每升一級，師父妖丹 +50、聲望 +1；一位師父最多帶 3 個徒弟</div>
         </div>
+        <label class="set-check" id="edit-safe-row"><input type="checkbox" id="edit-safe"> 結算作業時只加不扣（畫面上不會標出來）</label>
         <div style="display:flex; justify-content:space-between; margin-top:10px;">
             <button class="pixel-btn minus" onclick="confirmDeleteStudent()">逐出</button>
             <div>
@@ -1259,6 +1294,14 @@
         <h2><img class="ic" src="images/ui/quest.webp" width="96" height="96" alt=""> 門派任務</h2>
         <div id="quest-body" style="display:flex; flex-direction:column; gap:10px;"></div>
         <button class="pixel-btn" onclick="closeQuestModal()">關閉</button>
+    </div>
+</div>
+<!-- v11：結算作業（跟班級作業管理系統結合） -->
+<div id="hs-modal">
+    <div class="pixel-border ev-panel">
+        <h2><img class="ic" src="images/ui/quest.webp" width="96" height="96" alt=""> 結算作業</h2>
+        <div id="hs-body"></div>
+        <div id="hs-btns"></div>
     </div>
 </div>
 <!-- v8：奇遇翻牌、打倒 Boss 慶祝 -->
@@ -1479,6 +1522,7 @@
         <div class="lb-tabs set-tabs">
             <button class="pixel-btn action-btn-small lb-tab" data-set-tab="general" onclick="switchSettingsTab('general')">一般</button>
             <button class="pixel-btn action-btn-small lb-tab" data-set-tab="shop" onclick="switchSettingsTab('shop')">萬寶閣</button>
+            <button class="pixel-btn action-btn-small lb-tab" data-set-tab="hw" onclick="switchSettingsTab('hw')">作業系統</button>
             <button class="pixel-btn action-btn-small lb-tab" data-set-tab="save" onclick="switchSettingsTab('save')">存檔</button>
         </div>
 
@@ -1548,6 +1592,25 @@
                 <button class="pixel-btn action-btn-small" onclick="resetRewardCards()">還原預設</button>
             </div>
             <p class="set-hint">名稱最多 8 字、說明最多 40 字。改完要按「儲存特權卡」才會生效。刪掉的卡萬寶閣不再賣，但學生已經買的還在行囊裡，照樣可以使用。</p>
+        </div>
+        </div>
+
+        <div class="set-tab-page" data-set-page="hw">
+        <div class="sect-section-label">跟班級作業管理系統結合</div>
+        <div class="set-block set-link">
+            <p id="set-hs-state" class="set-state"></p>
+            <label>作業系統的網址<input type="text" id="set-hs-url" placeholder="打開你們班的作業系統，把上面整串網址貼過來" style="flex:1 1 220px; min-width:0; width:0;"></label>
+            <label>遲交扣 <input type="number" id="set-hs-late" min="0" max="99999"> 妖丹</label>
+            <label>到放學還沒交扣 <input type="number" id="set-hs-miss" min="0" max="99999"> 妖丹（之後補交，還到跟遲交一樣）</label>
+            <p id="set-hs-rich" class="set-hint"></p>
+            <label>從 <input type="date" id="set-hs-from"> 開始統計</label>
+            <label>從 <input type="date" id="set-hs-real"> 的作業起真的扣，之前只算給你看</label>
+            <div class="set-row set-actions">
+                <button class="pixel-btn action-btn-small success" onclick="saveLink()">儲存</button>
+                <button class="pixel-btn action-btn-small" id="set-hs-map" onclick="hsRemap()">重新對座號</button>
+                <button class="pixel-btn action-btn-small minus" id="set-hs-off" onclick="dropLink()">停用</button>
+            </div>
+            <p class="set-hint">存好以後，上面那排會多一顆「結算作業」，每天早上收完作業按一次。準時交齊的照「門派任務」的作業任務給獎；遲交、沒交隔天早上才扣，一天最多扣一次，扣到 0 為止。修為不扣，因為會影響同門的名次。這裡拿不到作業系統的帳號，也拿不到姓名，只有座號和有沒有交。某一位只想加、不想扣：按他卡片上的齒輪。</p>
         </div>
         </div>
 
@@ -1919,6 +1982,7 @@
     // 不用 window.onload：那要等網頁上每一張圖都到齊，學校網路有一張圖卡住，全班就會一直停在載入畫面
     document.addEventListener('DOMContentLoaded', () => {
         loadSettings();
+        hsShowBtn();
         ensureSeason();
         ensureDuelPeriod();
         updateBackupBtn();
@@ -2972,6 +3036,7 @@
         renderStoredChests(index);
         renderMergeBox(index);
         renderAwakenBox(index);
+        renderHwLog(s);
         renderOutfitPicker(index);
         modal.style.display = 'flex';
     }
@@ -3296,6 +3361,8 @@
             ms.appendChild(o);
         });
         ms.value = s.mentorId && mentorOf(s) ? String(s.mentorId) : '';
+        document.getElementById('edit-safe').checked = !!s.hwSafe;
+        document.getElementById('edit-safe-row').style.display = settings.hw ? '' : 'none';
         document.getElementById('edit-student-modal').style.display = 'flex';
     }
 
@@ -3312,6 +3379,7 @@
             if (mid && (!m || m === s || String(m.mentorId || '') === String(s.id) || apprenticesOf(m).filter(x => x !== s).length >= MENTOR_MAX)) { showNotify('這位不能當師父（不能拜自己、不能互拜、一位師父最多 ' + MENTOR_MAX + ' 個徒弟）'); return; }
             pushUndo('編輯 ' + s.name + ' 的資料');
             s.name = newName; s.gender = newGender; s.title = newTitle;
+            if (document.getElementById('edit-safe').checked) s.hwSafe = true; else delete s.hwSafe;
             if (String(s.mentorId || '') !== String(mid || '')) { s.mentorId = m ? String(m.id) : null; s.mentorLv = m ? calculateLevel(s.exp || 0) : null; }
             saveData(); renderGrid(); document.getElementById('edit-student-modal').style.display = 'none';
             showNotify(m && String(s.mentorId) === String(m.id) ? `弟子資料已更新！${s.name} 拜 ${m.name} 為師` : "弟子資料已更新！");
@@ -4878,7 +4946,7 @@
         const miss = [], bad = [];
         (String(text || '').match(/\d+/g) || []).forEach(function (x) {
             const n = Number(x);
-            if (n >= 1 && n <= students.length) { if (miss.indexOf(n) < 0) miss.push(n); } else bad.push(n);
+            if (hsBySeat(n)) { if (miss.indexOf(n) < 0) miss.push(n); } else bad.push(n);
         });
         return { miss: miss, bad: bad };
     }
@@ -4898,7 +4966,7 @@
         const preview = document.getElementById('hw-preview-' + qid);
         if (!q || !input || !preview) return;
         const parsed = parseSeats(input.value);
-        const seatOf = function (s) { return students.indexOf(s) + 1; };
+        const seatOf = hsSeat;
         const done = questDoneList(qid);
         const line = function (text, color) { const d = document.createElement('div'); d.textContent = text; if (color) d.style.color = color; preview.appendChild(d); };
         preview.innerHTML = '';
@@ -4918,7 +4986,7 @@
             else if (had) line(head + '✔ 有交的人今天都領過了' + missText, '#aaa');
             else line(head + '❌ 全部缺交' + missText);
         });
-        const missStudents = parsed.miss.map(function (n) { return students[n - 1]; });
+        const missStudents = parsed.miss.map(hsBySeat);
         const onLeave = missStudents.filter(isOnLeave);
         if (onLeave.length) line('請假不算缺交：' + onLeave.map(function (s) { return seatOf(s) + ' 號 ' + s.name; }).join('、'), '#aaa');
         const noSect = missStudents.filter(function (s) { return !isOnLeave(s) && !getSect(s.sectId); });
@@ -4950,6 +5018,7 @@
             if (r.exp) s.exp = Math.max(0, (s.exp || 0) + r.exp);
             addRep(s, REP_QUEST);
             markQuestDone(q.id, 's' + s.id);
+            if (settings.hw) hsPut(s, todayStr(), { k: 'on', c: r.coins, x: r.exp, r: REP_QUEST, n: [] });   // 結算作業才知道這位今天領過了
         });
         afterQuestGrant(r.exp * list.length, '「' + q.name + '」：' + list.length + ' 位有交的弟子領獎！聲望各 +' + REP_QUEST);
     }
@@ -4974,14 +5043,18 @@
             const r = questReward(q);
             el(box, 'p', '', (q.kind === 'homework' ? '有交作業的人（不用等同門全交齊）每人 ' : '達成的門派，今天有來的人每人 ') + ([r.coins ? '妖丹 +' + r.coins : '', r.exp ? '修為 +' + r.exp : ''].filter(Boolean).join('、') || '（沒有獎勵）'));
             const done = questDoneList(q.id);
+            if (q.kind === 'homework' && isTeacherMode && settings.hw) el(box, 'button', 'pixel-btn info', '結算作業').onclick = hsOpen;
             if (q.kind === 'homework' && isTeacherMode && sects.length) {
-                el(box, 'p', '', '把作業系統的缺交座號打進來（頓號、空白、換行都可以），沒有人缺交就留空，按「檢查」先看結果。缺交的人補交後，再檢查一次就能補發給他').style.color = '#aaa';
-                const ta = el(box, 'textarea');
+                // 接上作業系統以後，手動輸入收起來，拿不到資料時才用
+                let hand = box;
+                if (settings.hw) { hand = el(box, 'details', 'hs-hand'); el(hand, 'summary', '', '拿不到資料時，改用手動輸入座號'); }
+                el(hand, 'p', '', '把作業系統的缺交座號打進來（頓號、空白、換行都可以），沒有人缺交就留空，按「檢查」先看結果。缺交的人補交後，再檢查一次就能補發給他' + (settings.hw ? '' : '。不想每天打：設定 → 作業系統')).style.color = '#aaa';
+                const ta = el(hand, 'textarea');
                 ta.id = 'hw-input-' + q.id;
                 ta.placeholder = '例如：3、15 22';
-                const btn = el(box, 'button', 'pixel-btn info', '檢查');
+                const btn = el(hand, 'button', 'pixel-btn info', '檢查');
                 btn.onclick = function () { checkHomework(q.id); };
-                const pv = el(box, 'div', 'quest-preview');
+                const pv = el(hand, 'div', 'quest-preview');
                 pv.id = 'hw-preview-' + q.id;
             }
             sects.forEach(function (k) {
@@ -5069,6 +5142,508 @@
         showNotify('已還原預設任務');
     }
 
+    // ══════════════════════════════════════════════════════════
+    //  v11：跟「班級作業管理系統」結合（結算作業）
+    //  作業系統只說幾號準時、遲交、沒交、請假；給多少、扣多少由這裡決定。這裡不用登入老師帳號，也拿不到姓名。
+    //  每位弟子每個上課日記一筆 s.hw[日期] = { k 狀態, c 妖丹, x 修為, r 聲望（實際給了或扣了多少）, n 哪幾科, w 這次不扣 }。
+    //  每次結算都拿最新狀況重新對帳、只補差額：按幾次都不會重複給或重複扣，老師事後改、學生補交也會自己補回來
+    // ══════════════════════════════════════════════════════════
+    const HS_LATE = 200, HS_MISS = 400;   // 遲交、到放學還沒交，建議扣多少（設定可改）
+    const HS_KEEP = 40;                   // 每個人留最近幾天的紀錄
+    const HS_WAIT_MS = 20000;
+    const HS_NAME = { on: '準時', late: '遲交', miss: '沒交', leave: '請假' };
+    const HS_RANK = { miss: 0, late: 1, leave: 2, on: 3 };
+    function hsBad(k) { return k === 'late' || k === 'miss'; }
+    let hs = null;       // 視窗現在的樣子 { pack, waive, open }
+    let hsWait = null;   // 正在等的小視窗 { win, origin, t0, timer }
+
+    function hsDay(d) { const x = new Date(d + 'T12:00:00'); return (x.getMonth() + 1) + '/' + x.getDate() + '（' + '日一二三四五六'[x.getDay()] + '）'; }
+    function hsQuest() { return events.quests.find(function (q) { return q.kind === 'homework'; }) || null; }
+    // 座號：沒特別設就是名單上的順序；0＝沒有座號（例如老師自己的角色），不結算
+    function hsSeat(s) { return Number.isInteger(s.seat) ? s.seat : students.indexOf(s) + 1; }
+    function hsBySeat(n) { return students.find(function (s) { return hsSeat(s) === n; }) || null; }
+    // 名單的指紋：有人進來、離開、換順序就要重新對一次座號，才不會扣錯人
+    function hsSig() {
+        let h = 5381;
+        const t = students.map(function (s) { return s.id + ':' + hsSeat(s); }).join();
+        for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+        return h.toString(36);
+    }
+    function hsLog(s, d) { const e = s.hw && typeof s.hw === 'object' ? s.hw[d] : null; return e && typeof e === 'object' && HS_NAME[e.k] ? e : null; }
+    function hsPut(s, d, e) {
+        if (!s.hw || typeof s.hw !== 'object' || Array.isArray(s.hw)) s.hw = {};
+        s.hw[d] = e;
+        Object.keys(s.hw).sort().slice(0, -HS_KEEP).forEach(function (k) { delete s.hw[k]; });
+    }
+    function sanitizeHwLog(raw) {
+        const out = {};
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+        const amt = function (v) { const n = Math.round(Number(v)); return isFinite(n) ? Math.max(-99999, Math.min(99999, n)) : 0; };
+        Object.keys(raw).filter(function (d) { return DATE_RE.test(d); }).sort().slice(-HS_KEEP).forEach(function (d) {
+            const e = raw[d];
+            if (!e || typeof e !== 'object' || !Object.prototype.hasOwnProperty.call(HS_NAME, e.k)) return;
+            out[d] = { k: e.k, c: amt(e.c), x: amt(e.x), r: amt(e.r), n: hsNames(e.n) };
+            if (e.w) out[d].w = 1;
+        });
+        return out;
+    }
+    function hsNames(a) { return (Array.isArray(a) ? a : []).slice(0, 12).map(function (x) { return cleanName(String(x == null ? '' : x), 12); }).filter(Boolean); }
+
+    // ── 設定 ──
+    // 只收「有 ?class= 的 https 網址」（本機測試可以用 localhost），其他參數都丟掉
+    function hsUrl(v) {
+        let t = String(v == null ? '' : v).trim(), u;
+        if (t && t.indexOf('://') < 0) t = 'https://' + t;
+        try { u = new URL(t); } catch (e) { return ''; }
+        const local = u.protocol === 'http:' && /^(localhost|127\.0\.0\.1)$/.test(u.hostname);
+        const cls = (u.searchParams.get('class') || '').trim();
+        if ((u.protocol !== 'https:' && !local) || !cls || cls.length > 40) return '';
+        return u.origin + u.pathname + '?class=' + encodeURIComponent(cls);
+    }
+    function sanitizeLink(raw) {
+        const url = raw && typeof raw === 'object' ? hsUrl(raw.url) : '';
+        if (!url) return null;
+        const num = function (v, d) { const n = Math.round(Number(v)); return (v !== null && v !== '' && isFinite(n) && n >= 0 && n <= 99999) ? n : d; };
+        const day = function (v, d) { return (typeof v === 'string' && DATE_RE.test(v)) ? v : d; };
+        const out = { url: url, late: num(raw.late, HS_LATE), miss: num(raw.miss, HS_MISS), since: day(raw.since, todayStr()) };
+        out.from = day(raw.from, out.since);
+        out.real = day(raw.real, hsDefaultDays().real);
+        out.ok = (typeof raw.ok === 'string' && /^[a-z0-9]{1,16}$/.test(raw.ok)) ? raw.ok : '';
+        return out;
+    }
+    // 建議的兩個日期：這個星期一開始統計，這個星期六起真的扣（週末設定就是下一週）
+    function hsDefaultDays() {
+        const p = function (n) { return String(n).padStart(2, '0'); };
+        const f = function (d) { return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+        const a = new Date(todayStr() + 'T12:00:00'), w = a.getDay();
+        a.setDate(a.getDate() + (w === 0 ? 1 : w === 6 ? 2 : 1 - w));
+        const b = new Date(a); b.setDate(b.getDate() + 5);
+        return { from: f(a), real: f(b) };
+    }
+    function hsClass() { try { return new URL(settings.hw.url).searchParams.get('class') || ''; } catch (e) { return ''; } }
+    function renderLinkSettings() {
+        const h = settings.hw, def = hsDefaultDays();
+        document.getElementById('set-hs-state').textContent = h ? '已接上：' + hsClass() + ' 班' : '還沒接上';
+        document.getElementById('set-hs-url').value = h ? h.url : '';
+        document.getElementById('set-hs-late').value = h ? h.late : HS_LATE;
+        document.getElementById('set-hs-miss').value = h ? h.miss : HS_MISS;
+        document.getElementById('set-hs-from').value = h ? h.from : def.from;
+        document.getElementById('set-hs-real').value = h ? h.real : def.real;
+        document.getElementById('set-hs-rich').textContent = hsRich();
+        document.getElementById('set-hs-map').hidden = document.getElementById('set-hs-off').hidden = !h;
+        hsShowBtn();
+    }
+    // 全班手上有多少，拿來決定要扣多少
+    function hsRich() {
+        const a = students.map(function (s) { return Math.max(0, parseInt(s.coins || 0) || 0); }).sort(function (x, y) { return x - y; });
+        if (!a.length) return '';
+        return '現在全班手上的妖丹：最少 ' + a[0].toLocaleString() + '、排中間的 ' + a[Math.floor(a.length / 2)].toLocaleString() + '、最多 ' + a[a.length - 1].toLocaleString();
+    }
+    function hsShowBtn() { document.getElementById('hsBtn').hidden = !settings.hw; }
+    function saveLink() {
+        if (!requireTeacher('接上作業系統')) return;
+        const val = function (id) { return document.getElementById(id).value; };
+        const url = hsUrl(val('set-hs-url'));
+        if (!url) { showNotify('網址不對：到作業系統打開你們班，把上面整串網址複製過來（裡面要有 class=）'); return; }
+        const late = Math.round(Number(val('set-hs-late'))), miss = Math.round(Number(val('set-hs-miss'))), from = val('set-hs-from'), real = val('set-hs-real');
+        if (val('set-hs-late') === '' || val('set-hs-miss') === '' || !(late >= 0 && late <= 99999) || !(miss >= 0 && miss <= 99999)) { showNotify('扣多少要填 0 到 99999'); return; }
+        if (late > miss) { showNotify('沒交扣的不能比遲交少，不然補交反而吃虧'); return; }
+        if (!DATE_RE.test(from) || !DATE_RE.test(real) || real < from) { showNotify('兩個日期都要填，「真的扣」不能比「開始統計」早'); return; }
+        const old = settings.hw, same = old && old.url === url;
+        settings.hw = { url: url, late: late, miss: miss, from: from, real: real, since: same ? old.since : todayStr(), ok: same ? old.ok : '' };
+        if (!saveSettings()) return;
+        markBackupDirty();
+        renderLinkSettings();
+        showNotify('存好了。上面那排多了「結算作業」');
+    }
+    function dropLink() {
+        if (!requireTeacher('停用')) return;
+        showCustomModal({ title: '停用跟作業系統的結合', msg: '「結算作業」會收起來。已經給的、扣的都不會變，之後可以再接上。', showCancel: true, confirmText: '停用', onConfirm: function () {
+            settings.hw = null; saveSettings(); markBackupDirty(); renderLinkSettings(); showNotify('已停用');
+        } });
+    }
+
+    function hsRemap() {
+        if (!requireTeacher('對座號') || !settings.hw) return;
+        settings.hw.ok = ''; saveSettings();
+        document.getElementById('settings-modal').style.display = 'none';
+        hsOpen();
+    }
+
+    // ── 跟作業系統拿資料 ──
+    // 外面來的資料全欄位洗過才用；格式不對就當作沒拿到
+    function hsClean(raw) {
+        if (typeof raw === 'string') { try { raw = JSON.parse(raw.trim()); } catch (e) { return null; } }
+        if (!raw || typeof raw !== 'object' || raw.app !== 'hwmgr' || raw.v !== 1) return null;
+        if (raw.err) return { err: String(raw.err).slice(0, 10) };
+        if (typeof raw.t !== 'string' || !DATE_RE.test(raw.t) || !Array.isArray(raw.seats) || !Array.isArray(raw.days)) return null;
+        const seats = raw.seats.map(Number).filter(function (n, i, a) { return Number.isInteger(n) && n >= 1 && n <= 99 && a.indexOf(n) === i; });
+        if (!seats.length) return null;
+        const seen = {}, days = [];
+        raw.days.slice(0, 16).forEach(function (y) {
+            if (!y || typeof y !== 'object' || typeof y.d !== 'string' || !DATE_RE.test(y.d) || y.d > raw.t || seen[y.d]) return;
+            seen[y.d] = true;
+            const st = {};
+            seats.forEach(function (n) {
+                const v = y.st && typeof y.st === 'object' ? y.st[n] : null;
+                if (Array.isArray(v) && ['on', 'late', 'miss', 'wait', 'leave'].indexOf(v[0]) >= 0) st[n] = [v[0], hsNames(v[1])];
+            });
+            days.push({ d: y.d, shut: (typeof y.shut === 'string' && /^\d{2}:\d{2}$/.test(y.shut)) ? y.shut : '', off: hsNames(y.off), st: st });
+        });
+        return { t: raw.t, cls: typeof raw.cls === 'string' ? raw.cls.slice(0, 40) : '', seats: seats, days: days };
+    }
+    window.addEventListener('message', function (e) {
+        // 只收「剛剛自己開的那個小視窗」而且網址對得上的
+        if (!hsWait || e.source !== hsWait.win || e.origin !== hsWait.origin) return;
+        const p = hsClean(e.data);
+        if (p) hsGot(p);
+    });
+    function hsStop() { if (hsWait) clearInterval(hsWait.timer); hsWait = null; }
+    function hsOpen() {
+        if (!requireTeacher('結算作業')) return;
+        if (!settings.hw) { openSettingsModal('hw'); return; }
+        playSfx(sfxClick);
+        document.getElementById('quest-modal').style.display = 'none';
+        hsStop();
+        const url = settings.hw.url;
+        let win = null;
+        try { win = window.open(url + '&for=wuxia', 'hwlink', 'width=430,height=420'); } catch (e) {}
+        document.getElementById('hs-modal').style.display = 'flex';
+        if (!win) { hsFail('block'); return; }
+        const w = hsWait = { win: win, origin: new URL(url).origin, t0: Date.now(), gone: 0 };
+        w.timer = setInterval(function () {
+            if (hsWait !== w) { clearInterval(w.timer); return; }
+            let closed = false;
+            try { closed = w.win.closed; } catch (e) {}
+            if (closed && ++w.gone > 2) hsFail('closed');   // 關掉以後再等一下：資料可能還在路上
+            else if (Date.now() - w.t0 > HS_WAIT_MS) hsFail('slow');
+        }, 400);
+        hsView('正在跟作業系統拿資料…', '', [['取消', '', hsClose]]);
+    }
+    function hsClose() { hsStop(); hs = null; document.getElementById('hs-modal').style.display = 'none'; }
+    const HS_FAIL = {
+        block: ['瀏覽器擋住了小視窗', '網址列最右邊有一個小圖示，按它，選「一律允許」，再按一次「再試一次」。'],
+        closed: ['沒有拿到資料', '作業系統的小視窗關掉了，可是沒有把資料交過來。'],
+        slow: ['等太久了', '作業系統還沒回答，可能是網路慢。'],
+        login: ['作業系統還沒登入', '在剛剛跳出來的小視窗登入，登入好按「再試一次」。'],
+        pend: ['作業系統有紀錄還沒上傳', '現在結算會少算。先打開作業系統，等角落的「⚠ 未儲存」不見，再按「再試一次」。'],
+        net: ['作業系統連不上雲端', '等一下再試。'],
+        class: ['作業系統看不到這個班', '到設定 → 作業系統，看一下網址對不對。'],
+        old: ['這份資料不是今天的', '再跟作業系統拿一次。'],
+        other: ['這是別班的資料', '到設定 → 作業系統，看一下網址是不是你們班。']
+    };
+    function hsFail(code) {
+        hsStop();
+        const f = HS_FAIL[code] || HS_FAIL.closed;
+        hsView(f[0], f[1], [['再試一次', 'success', hsOpen], ['改用貼上', '', hsPaste], ['關閉', '', hsClose]]);
+    }
+    // 兩邊不在同一個 Chrome 使用者時，小視窗拿不到登入狀態，改成複製貼上
+    function hsPaste() {
+        hsStop();
+        const el = hsView('用貼的', '在開著作業系統的那個瀏覽器打開下面這個網址，按「複製」，再貼到框裡。', [['關閉', '', hsClose]]);
+        const link = settings.hw.url + '&for=wuxia', row = el(null, 'div', 'hs-link');
+        el(row, 'span', '', link);
+        const b = el(row, 'button', 'pixel-btn action-btn-small', '複製網址');
+        b.onclick = function () {
+            const done = function () { showNotify('網址複製好了'); };
+            try { navigator.clipboard.writeText(link).then(done, function () { showNotify('複製不了，請自己選起來複製'); }); } catch (e) { showNotify('複製不了，請自己選起來複製'); }
+        };
+        const ta = el(null, 'textarea', 'hs-paste');
+        ta.placeholder = '貼在這裡';
+        ta.oninput = function () {
+            if (!ta.value.trim()) return;
+            const p = hsClean(ta.value);
+            if (!p || p.err) { showNotify('這不是作業系統複製出來的資料'); return; }
+            hsGot(p);
+        };
+        ta.focus();
+    }
+    function hsGot(p) {
+        hsStop();
+        if (p.err) { hsFail(p.err); return; }
+        if (p.cls !== hsClass()) { hsFail('other'); return; }
+        if (p.t !== todayStr()) { hsFail('old'); return; }
+        hs = { pack: p, waive: {}, open: {} };
+        document.getElementById('notification-bar').style.opacity = '0';   // 剛剛的提示不要蓋住「確定結算」
+        if (settings.hw.ok !== hsSig() || hsSeatDiff(p.seats).length) hsMap(); else hsRender();
+    }
+
+    // ── 對座號 ──
+    // 作業系統的每個座號都要剛好有一位弟子；回傳對不起來的說明
+    function hsSeatDiff(seats, get) {
+        const out = [], count = {};
+        students.forEach(function (s) { const n = get ? get(s) : hsSeat(s); if (n) count[n] = (count[n] || 0) + 1; });
+        const extra = Object.keys(count).map(Number).filter(function (n) { return seats.indexOf(n) < 0; });
+        const lack = seats.filter(function (n) { return !count[n]; });
+        const dup = Object.keys(count).filter(function (n) { return count[n] > 1; });
+        if (lack.length) out.push('作業系統有 ' + lack.join('、') + ' 號，這裡沒有');
+        if (extra.length) out.push('這裡有 ' + extra.join('、') + ' 號，作業系統沒有');
+        if (dup.length) out.push(dup.join('、') + ' 號重複了');
+        return out;
+    }
+    function hsMap() {
+        const seats = hs.pack.seats, diff = hsSeatDiff(seats);
+        const el = hsView(settings.hw.ok ? '名單有變，再對一次座號' : '先對一次座號',
+            '號碼是作業系統的座號，名字是這裡的弟子。都對就按「都對」；不對就改號碼；沒有座號的（像老師自己的角色）把號碼清空。',
+            [['都對', 'success', save], ['先不要', '', hsClose]]);
+        const warn = el(null, 'p', 'hs-warn', diff.join('；')), grid = el(null, 'div', 'hs-map');
+        warn.hidden = !diff.length;
+        const rows = students.map(function (s) {
+            const r = el(grid, 'label', 'hs-seat'), i = el(r, 'input');
+            i.type = 'number'; i.min = 1; i.max = 99; i.value = hsSeat(s) || '';
+            el(r, 'span', '', s.name);
+            return { s: s, i: i };
+        });
+        const read = function (r) { return r.i.value === '' ? 0 : Math.round(Number(r.i.value)); };
+        function save() {
+            if (!requireTeacher('對座號')) return;
+            const bad = hsSeatDiff(seats, function (s) { return read(rows.find(function (r) { return r.s === s; })); });
+            if (bad.length) { warn.hidden = false; warn.textContent = bad.join('；'); warn.scrollIntoView({ block: 'center' }); return; }
+            pushUndo('對座號');
+            rows.forEach(function (r) { const n = read(r); if (n === students.indexOf(r.s) + 1) delete r.s.seat; else r.s.seat = n; });
+            settings.hw.ok = hsSig();
+            saveSettings();
+            saveQuiet();
+            hsRender();
+        }
+    }
+
+    // ── 對帳：每個人每一天，現在應該是多少、差多少 ──
+    // 只算不改；畫面和真的結算用同一份。waive['日期|弟子 id'] ＝ 這次在畫面上按過「這次不扣」（true）或取消（false）；
+    // waive['日期'] ＝ false：人數太多那天，老師按了「照扣」
+    function hsPlan(pack, waive) {
+        const t = todayStr(), h = settings.hw, q = hsQuest(), done = q ? questDoneList(q.id) : [];
+        const have = new Map(students.map(function (s) { return [s, Math.max(0, parseInt(s.coins || 0) || 0)]; }));
+        // 從舊的算到新的：同一個人好幾天一起補時，手上剩多少才算得對
+        return pack.days.filter(function (y) { return y.d >= h.from; }).sort(function (a, b) { return a.d < b.d ? -1 : 1; }).map(function (y) {
+            const now = y.d === t, stat = y.d < h.since, trial = y.d < h.real;
+            const rows = students.map(function (s) { const v = y.st[hsSeat(s)]; return v ? { s: s, k: v[0], n: v[1], e: hsLog(s, y.d), dc: 0, dx: 0, dr: 0, act: '' } : null; }).filter(Boolean);
+            // 一天有超過三分之一的人要扣，多半是整科晚收或登記錯：先設成不扣，老師確定沒錯再按「照扣」
+            const fresh = function (r) { return hsBad(r.k) && !(r.e && hsBad(r.e.k)); };   // 這次才要扣的（早上領過準時獎、後來變遲交的也算）
+            const many = !now && !trial && rows.filter(fresh).length > rows.length / 3, hold = many && waive[y.d] !== false;
+            rows.forEach(function (r) {
+                const key = y.d + '|' + r.s.id, w = key in waive ? waive[key] : fresh(r) ? (!!r.s.hwSafe || hold) : !!(r.e && r.e.w);
+                r.w = w && hsBad(r.k);
+                if (r.k === 'wait') return;
+                // 今天只給準時獎；遲交、沒交等明天早上再算，學生還有一天可以補、老師也有時間改
+                if (now && (r.k !== 'on' || r.e)) return;
+                if (r.e ? (r.e.k === r.k && !!r.e.w === !!r.w) : r.k === 'leave') return;
+                if (trial && hsBad(r.k)) return;   // 試算期什麼都不拿走
+                const cur = r.e || { c: 0, x: 0, r: 0 }, want = { c: 0, x: 0, r: 0 }, pay = q && !stat;
+                if (r.k === 'leave' && !(cur.c < 0)) return;   // 交齊了才請假回家的，準時獎不收回
+                if (r.k === 'on') {
+                    if (!pay && !r.e) return;   // 接上以前的日子不補準時獎：那幾天可能已經手動發過
+                    if (now && hwGot(done, r.s)) { r.act = 'had'; return; }   // 今天已經用手動輸入座號領過
+                    if (pay) { const rw = now ? questReward(q) : q; want.c = rw.coins; want.x = rw.exp; want.r = REP_QUEST; }
+                } else if (hsBad(r.k) && !r.w) want.c = -(r.k === 'late' ? h.late : h.miss);
+                // 修為、聲望給過就留著（只扣妖丹，等級和同門名次不會往下掉）；帳上記得，改回準時不會再給一次
+                r.dc = want.c - (cur.c || 0); r.dx = Math.max(0, want.x - (cur.x || 0)); r.dr = Math.max(0, want.r - (cur.r || 0));
+                // 狀況變好了就不會再多扣（上次妖丹不夠、沒扣滿的不追）
+                r.up = !!r.e && HS_RANK[r.k] > HS_RANK[r.e.k];
+                if (r.up) r.dc = Math.max(0, r.dc);
+                // 「這次不扣」：只會還，不會拿走
+                if (r.w) r.dc = Math.max(0, r.dc);
+                // 扣到 0 為止，不欠債
+                r.dc = Math.max(-have.get(r.s), r.dc);
+                have.set(r.s, have.get(r.s) + r.dc);
+                r.fine = want.c < 0 && r.dc < 0;
+                r.act = r.e ? (r.e.k === r.k ? 'waive' : 'change') : r.k === 'on' ? 'give' : 'minus';
+            });
+            return { d: y.d, shut: y.shut, off: y.off, now: now, stat: stat, trial: trial, many: many, rows: rows };
+        });
+    }
+    function hsApply() {
+        if (!requireTeacher('結算作業') || !hs) return;
+        if (hs.pack.t !== todayStr()) { hs = null; hsFail('old'); return; }   // 視窗開著過了午夜
+        if (settings.hw.ok !== hsSig()) { hsMap(); return; }   // 開著視窗時名單變了
+        const plan = hsPlan(hs.pack, hs.waive), q = hsQuest();
+        const todo = [];
+        plan.forEach(function (y) { y.rows.forEach(function (r) { if (r.act) todo.push([y, r]); }); });
+        if (!todo.length) { hsClose(); return; }
+        const gave = new Set(), took = new Set();
+        todo.forEach(function (x) { if (x[1].dc > 0) gave.add(x[1].s); if (x[1].fine) took.add(x[1].s); });
+        const text = [gave.size ? gave.size + ' 人領妖丹' : '', took.size ? took.size + ' 人扣妖丹' : ''].filter(Boolean).join('、') || '沒有人要加或扣';
+        pushUndo('結算作業（' + text + '）');
+        let exp = 0;
+        todo.forEach(function (x) {
+            const y = x[0], r = x[1], s = r.s, c = r.e || { c: 0, x: 0, r: 0 };
+            if (r.act === 'had') { hsPut(s, y.d, { k: 'on', c: q.coins, x: q.exp, r: REP_QUEST, n: [] }); return; }
+            s.coins = Math.max(0, (parseInt(s.coins || 0) || 0) + r.dc);
+            s.exp = (s.exp || 0) + r.dx;
+            addRep(s, r.dr);
+            exp += r.dx;
+            if (r.fine) noteMinus(s);
+            const e = { k: r.k, c: (c.c || 0) + r.dc, x: (c.x || 0) + r.dx, r: (c.r || 0) + r.dr, n: r.n };
+            if (r.w) e.w = 1;
+            hsPut(s, y.d, e);
+            if (y.now && r.k === 'on') markQuestDone(q.id, 's' + s.id);
+        });
+        bossHit(exp);
+        saveEvents();
+        saveQuiet();
+        renderGrid();
+        hsClose();
+        playSfx(sfxGetItem);
+        showNotify('結算好了：' + text);
+    }
+
+    // ── 畫面 ──
+    // 換一整頁內容，回傳造元素的小工具；btns 是 [字, 顏色, 按下去做什麼]
+    function hsView(title, msg, btns) {
+        const body = document.getElementById('hs-body'), foot = document.getElementById('hs-btns');
+        body.innerHTML = ''; foot.innerHTML = '';
+        const el = function (parent, tag, cls, text) {
+            const e = document.createElement(tag);
+            if (cls) e.className = cls;
+            if (text != null) e.textContent = text;
+            (parent || body).appendChild(e);
+            return e;
+        };
+        if (title) el(null, 'h3', '', title);
+        if (msg) el(null, 'p', '', msg);
+        btns.forEach(function (b) { el(foot, 'button', 'pixel-btn ' + b[1], b[0]).onclick = b[2]; });
+        document.querySelector('#hs-modal .ev-panel').scrollTop = 0;
+        return el;
+    }
+    function hsAmt(c, x) {
+        const f = function (n) { return (n > 0 ? '+' : '−') + Math.abs(n).toLocaleString(); };
+        return [c ? '妖丹 ' + f(c) : '', x ? '修為 ' + f(x) : ''].filter(Boolean).join('、') || '不加也不扣';
+    }
+    function hsRender() {
+        const h = settings.hw, plan = hsPlan(hs.pack, hs.waive).reverse(), q = hsQuest();
+        const top = document.querySelector('#hs-modal .ev-panel').scrollTop;
+        const act = plan.some(function (y) { return y.rows.some(function (r) { return r.act; }); });
+        const el = hsView('', '', act ? [['確定結算', 'success', hsApply], ['先不要', '', hsClose]] : [['好', '', hsClose]]);
+        const pick = function (y, k) { return y.rows.filter(function (r) { return r.k === k; }); };
+        // 一行：狀況、幾個人、會怎樣；名單要點開才看得到（這個畫面會投影）
+        const line = function (box, cls, name, list, text, key, detail) {
+            const r = el(box, 'div', 'hs-line ' + cls);
+            el(r, 'b', '', name); el(r, 'span', 'hs-n', list.length + ' 人'); el(r, 'span', 'hs-t', text);
+            if (!detail || !list.length) return;
+            const on = !!hs.open[key], b = el(r, 'button', 'pixel-btn action-btn-small', on ? '收起名單' : '看名單');
+            b.onclick = function () { hs.open[key] = !on; playSfx(sfxClick); hsRender(); };
+            if (on) list.forEach(function (x) { detail(el(box, 'div', 'hs-who'), x); });
+        };
+        const who = function (r) { return hsSeat(r.s) + ' 號 ' + r.s.name; };
+        const names = function (row, r) { el(row, 'span', '', who(r) + '　' + r.n.join('、')); };
+        // 會扣的人：每個人旁邊一顆「這次不扣」
+        const note = function (r) {
+            const std = -(r.k === 'late' ? h.late : h.miss), n = function (v) { return Math.abs(v).toLocaleString(); };
+            if (r.act === 'waive') return r.dc > 0 ? '（還 ' + n(r.dc) + '）' : r.dc < 0 ? '（補扣 ' + n(r.dc) + '）' : '';
+            if (r.w) return '';
+            if (!r.act) return r.e && r.e.k === r.k && r.e.c < 0 ? '（扣過 ' + n(r.e.c) + '）' : '';
+            if (r.act === 'change' && r.dc < 0 && r.dc !== std) return '（' + (r.e.k === 'on' ? '收回準時獎，一共扣 ' : '再扣 ') + n(r.dc) + '）';
+            return r.dc > std && r.dc <= 0 ? '（手上只剩 ' + n(r.dc) + '）' : '';
+        };
+        const toggle = function (y, row, r) {
+            const b = el(row, 'button', 'pixel-btn action-btn-small' + (r.w ? ' success' : ''), (r.w ? '✔ ' : '') + '這次不扣');
+            b.setAttribute('aria-pressed', String(r.w));
+            b.onclick = function () { hs.waive[y.d + '|' + r.s.id] = !r.w; hs.open[y.d + r.k] = true; playSfx(sfxClick); hsRender(); };
+        };
+        const fined = function (y) { return function (row, r) { el(row, 'span', '', who(r) + '　' + r.n.join('、') + note(r)); toggle(y, row, r); }; };
+        const bad = function (y) { return y.rows.filter(function (r) { return hsBad(r.k); }); };
+        const moves = function (y) { return y.rows.some(function (r) { return r.act; }); };
+        const give = function (y) { return y.rows.filter(function (r) { return r.act === 'give'; }); };
+        const chg = function (y) { return y.rows.filter(function (r) { return r.act === 'change' && (r.up || !hsBad(r.k)); }); };
+        const chgRow = function (y) { return function (row, r) { el(row, 'span', '', who(r) + '　' + HS_NAME[r.e.k] + ' → ' + HS_NAME[r.k] + '　' + hsAmt(r.dc, r.dx)); if (hsBad(r.k)) toggle(y, row, r); }; };
+        const today = plan.find(function (y) { return y.now; }), past = plan.filter(function (y) { return !y.now; });
+
+        if (today) {
+            const box = el(null, 'div', 'quest-box');
+            el(box, 'h3', '', '今天 ' + hsDay(today.d) + (today.shut ? '　' + today.shut + ' 按過「剩下記遲交」' : ''));
+            const on = pick(today, 'on'), g = give(today).length, late = pick(today, 'late'), wait = pick(today, 'wait'), lv = pick(today, 'leave');
+            if (!today.rows.length) el(box, 'p', '', '今天還沒有開始收，晚一點再按一次');
+            else {
+                const rw = q ? questReward(q) : { coins: 0, exp: 0 };
+                line(box, 'good', '準時', on, !q ? '門派任務裡沒有作業任務，所以不發獎' : (g || !on.length ? hsAmt(rw.coins, rw.exp) + (rw.coins > q.coins || rw.exp > q.exp ? '（今天奇遇加倍）' : '') : '') + (on.length > g ? (g ? '；' : '') + (on.length - g) + ' 人今天領過了' : ''));
+                if (wait.length) line(box, 'wait', '還沒交齊', wait, today.trial ? '還在試算，不會扣' : '今天先不扣。今天交齊扣 ' + h.late + '，沒交齊扣 ' + h.miss, 'wait', names);
+                if (late.length) line(box, 'wait', '遲交', late, today.trial ? '還在試算，不會扣' : '明天早上結算時扣 ' + h.late, 'late', names);
+                if (lv.length) line(box, 'mute', '請假', lv, '不給也不扣');
+                if (!today.shut && wait.length) el(box, 'p', 'hs-note', '作業系統還沒按「剩下記遲交」：現在補交還算準時');
+                if (today.off.length) el(box, 'p', 'hs-note', '還沒開始收：' + today.off.join('、'));
+            }
+        }
+
+        // 真的扣的日子，有要動的一天一塊
+        past.filter(function (y) { return !y.trial && moves(y); }).forEach(function (y) {
+            const box = el(null, 'div', 'quest-box');
+            el(box, 'h3', '', hsDay(y.d) + '的結果');
+            if (y.many) {
+                el(box, 'p', 'hs-warn', '這天要扣的人特別多，可能是整科晚收或登記錯了，先幫你設成不扣。');
+                const on = hs.waive[y.d] === false;
+                const b = el(el(box, 'div', 'hs-mid'), 'button', 'pixel-btn action-btn-small' + (on ? ' success' : ''), (on ? '✔ ' : '') + '沒有錯，照扣');
+                b.setAttribute('aria-pressed', String(on));
+                b.onclick = function () { if (on) delete hs.waive[y.d]; else hs.waive[y.d] = false; playSfx(sfxClick); hsRender(); };
+            }
+            [['late', '遲交', h.late], ['miss', '到放學還沒交', h.miss]].forEach(function (f) {
+                const L = pick(y, f[0]).filter(function (r) { return !r.up; }), off = L.filter(function (r) { return r.w; }).length;
+                if (L.length) line(box, 'bad', f[1], L, '妖丹 −' + f[2] + (off ? '（' + off + ' 人這次不扣）' : ''), y.d + f[0], fined(y));
+            });
+            const g = give(y), c = chg(y);
+            if (g.length) line(box, 'good', '準時（補發）', g, hsAmt(g[0].dc, g[0].dx));
+            if (c.length) line(box, 'wait', '後來有變', c, '補差額', y.d + 'chg', chgRow(y));
+            if (y.off.length) el(box, 'p', 'hs-note', '登記不到一半、當作那天沒收：' + y.off.join('、'));
+        });
+
+        // 試算期：真的扣以前，先看看會扣到誰、扣多少
+        const trial = past.filter(function (y) { return y.trial; });
+        if (trial.length && trial.length === past.length) {
+            const box = el(null, 'div', 'quest-box'), sum = new Map();
+            el(box, 'h3', '', '試算（還沒有真的扣）');
+            trial.slice().reverse().forEach(function (y) {
+                const r = el(box, 'div', 'hs-line mute');
+                el(r, 'b', '', hsDay(y.d)); el(r, 'span', 'hs-t', y.rows.length ? '遲交 ' + pick(y, 'late').length + ' 人、沒交 ' + pick(y, 'miss').length + ' 人' : '登記不到一半，當作那天沒收');
+                bad(y).forEach(function (x) { if (x.s.hwSafe) return; const a = sum.get(x.s) || { s: x.s, L: 0, M: 0 }; a[x.k === 'late' ? 'L' : 'M']++; sum.set(x.s, a); });
+            });
+            const list = Array.from(sum.values()).map(function (a) { a.c = a.L * h.late + a.M * h.miss; return a; }).sort(function (a, b) { return b.c - a.c || hsSeat(a.s) - hsSeat(b.s); });
+            line(box, 'bad', '真的扣的話', list, list.length ? '一共 ' + list.reduce(function (n, a) { return n + a.c; }, 0).toLocaleString() + ' 妖丹，最多的一位 ' + list[0].c.toLocaleString() : '沒有人要扣', 'sum', function (row, a) {
+                el(row, 'span', '', who(a) + '　' + [a.L ? '遲交 ' + a.L + ' 天' : '', a.M ? '沒交 ' + a.M + ' 天' : ''].filter(Boolean).join('、') + '　−' + a.c.toLocaleString() + '（手上 ' + (parseInt(a.s.coins || 0) || 0).toLocaleString() + '）');
+            });
+            el(box, 'p', 'hs-note', hsRich());
+            const r = el(box, 'div', 'hs-mid');
+            el(r, 'span', '', hsDay(h.real) + '起真的扣：遲交 ' + h.late + '、沒交 ' + h.miss);
+            el(r, 'button', 'pixel-btn action-btn-small', '改數字').onclick = function () { hsClose(); openSettingsModal('hw'); };
+        }
+        const fix = past.filter(function (y) { return y.trial && moves(y); });
+        if (fix.length) {
+            const box = el(null, 'div', 'quest-box');
+            el(box, 'h3', '', '前幾天的準時獎');
+            fix.forEach(function (y) {
+                const g = give(y), c = chg(y);
+                if (g.length) line(box, 'good', hsDay(y.d), g, '補發 ' + hsAmt(g[0].dc, g[0].dx));
+                if (c.length) line(box, 'wait', hsDay(y.d), c, '後來有變，補差額', y.d + 'chg', chgRow(y));
+            });
+        }
+        const still = past.filter(function (y) { return !y.trial && !moves(y); });
+        if (still.length) {
+            const box = el(null, 'div', 'quest-box');
+            el(box, 'h3', '', '前幾天（結算過了）');
+            still.forEach(function (y) {
+                const L = bad(y);
+                if (L.length) { line(box, 'mute', hsDay(y.d), L, '遲交或沒交', y.d + 'bad', fined(y)); return; }
+                const r = el(box, 'div', 'hs-line mute');
+                el(r, 'b', '', hsDay(y.d)); el(r, 'span', 'hs-t', y.rows.length ? '沒有人遲交' : '登記不到一半，當作那天沒收');
+            });
+        }
+        if (!plan.length) el(null, 'p', '', hsDay(h.from) + '開始統計，現在還沒有要結算的');
+        document.querySelector('#hs-modal .ev-panel').scrollTop = top;
+    }
+    // 行囊裡的作業紀錄：最近 10 天，平常收著
+    function renderHwLog(s) {
+        const box = document.getElementById('inv-hw');
+        box.innerHTML = '';
+        const days = settings.hw && s.hw && typeof s.hw === 'object' ? Object.keys(s.hw).filter(function (d) { return hsLog(s, d); }).sort().reverse().slice(0, 10) : [];
+        if (!days.length) return;
+        const d0 = document.createElement('details'), sm = document.createElement('summary');
+        d0.className = 'inv-hw'; sm.textContent = '作業紀錄（最近 ' + days.length + ' 天）'; d0.appendChild(sm);
+        days.forEach(function (d) {
+            const e = hsLog(s, d), p = document.createElement('div');
+            p.textContent = hsDay(d) + '　' + HS_NAME[e.k] + (e.n && e.n.length ? '　' + hsNames(e.n).join('、') : '') + '　' + (e.w && !e.c ? '這次沒有扣' : hsAmt(e.c, e.x));
+            d0.appendChild(p);
+        });
+        box.appendChild(d0);
+    }
+
     // ── 復原上一步 ──
     // more：匯入存檔會把設定、題庫也換掉，換掉的部分一起記
     function pushUndo(label, more) {
@@ -5109,6 +5684,7 @@
         }
         applyRewardCards();
         applyShopPrices();
+        hsShowBtn();
         renderGrid();
         updateUndoBtn();
         if (document.getElementById('sect-modal').style.display === 'flex') renderSectModal();
@@ -5652,7 +6228,8 @@
             drawNoRepeat: settings.drawNoRepeat,
             fortuneWeights: settings.fortuneWeights,
             freeDrawDaily: settings.freeDrawDaily,
-            malesUpTo: settings.malesUpTo
+            malesUpTo: settings.malesUpTo,
+            hw: settings.hw
         };
     }
     function exportSave() {
@@ -5764,6 +6341,7 @@
                     }
                     applyRewardCards();
                     applyShopPrices();
+                    hsShowBtn();
                     lastPickedStudentId = null;
                     renderGrid();
                     showNotify('已匯入 ' + students.length + ' 位弟子、' + sects.length + ' 個門派');
@@ -5861,6 +6439,9 @@
                 outfit: (Number.isInteger(s.outfit) && s.outfit >= 0 && s.outfit < OUTFITS.length) ? s.outfit : null,
                 petStars: petStarsClean,
                 petMode: s.petMode === 'guard' ? 'guard' : 'ride',
+                hw: sanitizeHwLog(s.hw),
+                seat: (Number.isInteger(s.seat) && s.seat >= 0 && s.seat <= 99) ? s.seat : undefined,
+                hwSafe: s.hwSafe === true ? true : undefined,
                 swordLv: swordLvClean,
                 rep: Math.min(99999, cleanInt(s.rep)),
                 // v10：成就、統計、師徒（師父是不是還在，讀進來後 settleProgress 會再檢查）
@@ -5938,6 +6519,7 @@
         drawnIds: [],
         fortuneWeights: null,  // null＝用建議的支數
         freeDrawDaily: FREE_DRAW_DAILY,
+        hw: null,              // 跟班級作業管理系統結合（v11），沒接上是 null
         malesUpTo: 15
     };
     let xlsxLoading = null;
@@ -6109,7 +6691,7 @@
     // ── v7：設定分標籤 ──
     let settingsTab = 'general';
     function switchSettingsTab(tab, silent) {
-        if (['general', 'shop', 'save'].indexOf(tab) < 0) tab = 'general';
+        if (['general', 'shop', 'hw', 'save'].indexOf(tab) < 0) tab = 'general';
         // 特權卡改到一半切標籤，內容要留著
         if (!silent && cardDraft === null && tab !== 'shop' && settingsTab === 'shop') cardDraft = readCardRows();
         settingsTab = tab;
@@ -6152,7 +6734,8 @@
             shopPrices: raw.shopPrices !== undefined ? sanitizeShopPrices(raw.shopPrices) : (base.shopPrices || null),
             // 奇遇每種放幾支籤（沒改過是 null）、沒登入的歷練每人每天前幾次答對有獎勵
             fortuneWeights: raw.fortuneWeights !== undefined ? sanitizeFortuneWeights(raw.fortuneWeights) : (base.fortuneWeights || null),
-            freeDrawDaily: sanitizeFreeDraw(raw.freeDrawDaily !== undefined ? raw.freeDrawDaily : base.freeDrawDaily)
+            freeDrawDaily: sanitizeFreeDraw(raw.freeDrawDaily !== undefined ? raw.freeDrawDaily : base.freeDrawDaily),
+            hw: raw.hw !== undefined ? sanitizeLink(raw.hw) : (base.hw || null)
         };
         const rp = (raw.rewardPrices && typeof raw.rewardPrices === 'object') ? raw.rewardPrices : {};
         DEFAULT_REWARD_CARDS.forEach(function (r) {
@@ -6903,6 +7486,7 @@
         document.getElementById('set-free-draw').value = settings.freeDrawDaily;
         document.getElementById('set-free-chest').textContent = FREE_TREASURE_DAILY;
         renderFortuneWeights();
+        renderLinkSettings();
     }
 
     // ── 每日奇遇的籤筒（v10.9）──
