@@ -952,7 +952,7 @@
         </div>
     </div>
     <div class="grid-container" id="studentGrid"></div>
-    <div class="app-footer">宗門啟示錄 Steven 加強版 v11.0 · 2026-12-26　｜　原版：chunsheng612／GameWuxia（經作者同意改作與公開）</div>
+    <div class="app-footer">宗門啟示錄 Steven 加強版 v11.1 · 2026-12-26　｜　原版：chunsheng612／GameWuxia（經作者同意改作與公開）</div>
 </div>
 
 <!-- 戰鬥模態框 -->
@@ -1668,7 +1668,6 @@
 
     const sfxClick = new Audio(BASE_URL + 'audio/sfx_button_click.mp3');
     const sfxLevelUp = new Audio(BASE_URL + 'audio/sfx_level_up.mp3');
-    const sfxWin = new Audio(BASE_URL + 'audio/sfx_battle_win.mp3');
     const sfxAttack = new Audio(BASE_URL + 'audio/sfx_player_attack.mp3');
     const sfxGetItem = new Audio(BASE_URL + 'audio/sfx_buy_item.mp3');
     const bgmMain = new Audio(BASE_URL + 'audio/bgm_main_game.mp3'); bgmMain.loop = true; bgmMain.volume = 0.3;
@@ -1689,13 +1688,16 @@
         o.connect(g); g.connect(ctx.destination);
         o.start(at); o.stop(at + dur + 0.02);
     }
+    function sfxCtx() {   // 現場合成聲音都用這一個；瀏覽器不支援就回傳 null
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!scoreAudioCtx) scoreAudioCtx = new AC();
+        if (scoreAudioCtx.state !== 'running') scoreAudioCtx.resume().catch(() => {});   // 手機切走再回來時狀態是 interrupted，也要叫醒
+        return scoreAudioCtx;
+    }
     function playScoreSfx(up) {
         try {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            if (!AC) return;
-            if (!scoreAudioCtx) scoreAudioCtx = new AC();
-            const ctx = scoreAudioCtx;
-            if (ctx.state === 'suspended') ctx.resume();
+            const ctx = sfxCtx(); if (!ctx) return;
             const t0 = ctx.currentTime + 0.01;
             if (up) {
                 [1047, 1319, 1568].forEach(function (f, i) {
@@ -1706,6 +1708,83 @@
                 scoreTone(ctx, t0, 196, 147, 0.2, 'square', 0.12);
                 scoreTone(ctx, t0 + 0.22, 165, 98, 0.38, 'square', 0.12);
             }
+        } catch (e) {}
+    }
+    // v11.1：打贏的「勝利聲」、對戰出招的「揮劍聲」也改成現場合成（原作者網站上的 sfx_battle_win.mp3 不見了）
+    // 做法：用數學把整段波形算出來再播，每次都一樣。想改聲音只要改 SYNTH_SOUNDS 裡的數字
+    const SYNTH_RATE = 44100, synthDone = {};
+    // 撥一下弦：波形在一小段「弦」裡繞圈，越繞越弱、越柔。at 第幾秒、freq 音高、ring 響幾秒
+    function synthPluck(out, at, freq, vol, ring) {
+        const loop = SYNTH_RATE / freq - 0.28, n = Math.floor(loop), fix = (1 - (loop - n)) / (1 + (loop - n));   // fix：補足不到一格的長度，音才會準
+        const string = new Float32Array(n), keep = Math.pow(0.001, 1 / (freq * ring));
+        for (let i = 0, v = 0; i < n; i++) { v += 0.8 * ((i < n * 0.12 ? 0.88 : -0.12) - v); string[i] = v; }
+        for (let i = Math.round(at * SYNTH_RATE), j = 0, was = 0, inWas = 0, v = 0; i < out.length; i++) {
+            const now = string[j], soft = keep * (0.72 * now + 0.28 * was);
+            v = fix * soft + inWas - fix * v; inWas = soft; was = now;
+            string[j] = v; j = j + 1 === n ? 0 : j + 1;
+            out[i] += vol * now;
+        }
+    }
+    // 敲一下會響的東西（鼓、鑼、劍身）：幾個音一起響、各自變弱。tones 每一項＝[音高, 大小, 響幾秒]
+    function synthRing(out, at, vol, tones) {
+        tones.forEach(function (t) {
+            const w = 2 * Math.PI * t[0] / SYNTH_RATE, keep = Math.pow(0.001, 1 / (t[2] * SYNTH_RATE)), turn = 2 * keep * Math.cos(w);
+            for (let i = Math.round(at * SYNTH_RATE), a = 0, b = keep * Math.sin(w); i < out.length; i++) {
+                out[i] += vol * t[1] * b;
+                const c = turn * b - keep * keep * a; a = b; b = c;
+            }
+        });
+    }
+    // 沙沙的空氣聲（咻、鑼的餘音）：level(秒) 多大聲，tone(秒) 多尖
+    function synthAir(out, at, secs, level, tone) {
+        for (let i = 0, k = Math.round(at * SYNTH_RATE), seed = 7, low = 0, band = 0; i < secs * SYNTH_RATE && k + i < out.length; i++) {
+            const t = i / SYNTH_RATE, f = 2 * Math.sin(Math.PI * tone(t) / SYNTH_RATE);
+            seed = seed * 16807 % 2147483647;   // 固定的亂數，每次都算出一樣的聲音
+            low += f * band; band += f * (seed / 1073741824 - 1 - low - 0.7 * band);
+            out[k + i] += level(t) * band;
+        }
+    }
+    // 大殿的回音
+    function synthHall(out, amount) {
+        const dry = out.slice();
+        [[1310, 0.8], [1637, 0.76], [1811, 0.73], [1927, 0.71]].forEach(function (e) {
+            const tail = new Float32Array(e[0]);
+            for (let i = 0, j = 0, v = 0; i < out.length; i++) { out[i] += amount * tail[j]; v += 0.6 * (tail[j] - v); tail[j] = dry[i] + e[1] * v; j = j + 1 === e[0] ? 0 : j + 1; }
+        });
+    }
+    const SYNTH_SOUNDS = {
+        // 勝利：古箏往上一刮，0.5 秒時鼓、鑼、和弦一起落下（剛好是飛劍打中的那一刻），最後高處「叮」一聲。A 調，跟升級聲、戰鬥音樂合得起來
+        win: { secs: 2.4, peak: 0.68, press: 2, make: function (out) {
+            [330, 370, 440, 494, 554, 659, 740, 880, 988].forEach(function (f, i) { synthPluck(out, 0.5 * Math.pow(i / 9, 0.9), f, 0.4 + i * 0.045, 1.2); });
+            [[220, 0.34], [330, 0.32], [440, 0.55], [659, 0.5], [880, 0.8], [1109, 0.5]].forEach(function (c, i) { synthPluck(out, 0.5 + i * 0.009, c[0], c[1], 4); });
+            [1319, 1760].forEach(function (f) { synthPluck(out, 0.86, f, 0.34, 2.6); });
+            synthRing(out, 0.5, 0.3, [[139, 1, 0.34], [221, 0.8, 0.26], [297, 0.6, 0.2], [368, 0.4, 0.14]]);
+            synthRing(out, 0.5, 0.075, [[659, 1, 1.5], [664, 0.8, 1.4], [988, 0.9, 1.1], [997, 0.7, 1], [1480, 0.7, 0.8], [1497, 0.5, 0.7], [2230, 0.5, 0.55], [3345, 0.35, 0.4], [4470, 0.25, 0.3]]);
+            synthAir(out, 0.5, 0.9, function (t) { return 0.11 * Math.exp(-t / 0.2); }, function () { return 5200; });
+            synthHall(out, 0.13);
+        } },
+        // 出招：舉劍時「錚」、衝出去時「咻」，0.5 秒收掉，接著就是打中的聲音。作答的按鈕聲會同時響（800～2000 Hz、前 0.2 秒最大），所以錚用更高的音、咻排在後面
+        swing: { secs: 0.5, peak: 0.42, press: 1.4, make: function (out) {
+            synthRing(out, 0.04, 0.2, [[2637, 1, 0.5], [3907, 0.8, 0.42], [5540, 0.55, 0.32], [7390, 0.3, 0.22]]);
+            synthAir(out, 0.13, 0.36, function (t) { return 0.9 * Math.pow(Math.sin(Math.PI * Math.pow(t / 0.36, 1.5)), 2); }, function (t) { return 700 + 4300 * Math.pow(t / 0.36, 1.8); });
+        } },
+    };
+    // 算好的存起來，同一種只算一次。喇叭放不出來的低音拿掉、最大聲固定、尖峰壓圓（小聲的地方才聽得到）、頭尾淡入淡出（不會「啪」一聲）
+    function synthWave(name) {
+        if (synthDone[name]) return synthDone[name];
+        const s = SYNTH_SOUNDS[name], out = new Float32Array(Math.round(s.secs * SYNTH_RATE));
+        s.make(out);
+        let top = 0;
+        for (let i = 0, low = 0; i < out.length; i++) { low += 0.022 * (out[i] - low); out[i] -= low; top = Math.max(top, Math.abs(out[i])); }
+        for (let i = 0; i < out.length; i++) out[i] = s.peak * Math.tanh(s.press * out[i] / top) / Math.tanh(s.press) * Math.min(1, i / 90, (out.length - 1 - i) / 2205);
+        return synthDone[name] = out;
+    }
+    function playSynth(name) {
+        try {
+            const ctx = sfxCtx(); if (!ctx) return;
+            const wave = synthWave(name), buf = ctx.createBuffer(1, wave.length, SYNTH_RATE), src = ctx.createBufferSource();
+            buf.getChannelData(0).set(wave);
+            src.buffer = buf; src.connect(ctx.destination); src.start();
         } catch (e) {}
     }
     function toggleMusic() { isMusicEnabled = !isMusicEnabled; const btn = document.getElementById('musicBtn'); btn.setAttribute('aria-pressed', String(isMusicEnabled)); if (isMusicEnabled) { playBGM('main'); } else { stopBGM(); } }
@@ -3710,7 +3789,7 @@
         if (!members.length) { battleNoReward(monsterImg, `${sect.name} 答對了！（今天的歷練獎勵都領完了，明天再來）`); return; }
         pushUndo(`${sect.name} 門派歷練`);
         if (!isTeacherMode) members.forEach(useFreeDraw);
-        playSfx(sfxWin);
+        playSynth('win');
         monsterImg.classList.add('shake-effect'); playHitEffect(monsterImg, '#ffd45a');
         const expGain = boostExp(isTreasureEncounter ? 100 : 50);
         const coinGain = boostCoins(isTreasureEncounter ? 200 : 50);
@@ -3743,7 +3822,7 @@
 
     // 沒登入、今天次數用完：照樣把妖獸打倒，但不發獎勵
     function battleNoReward(monsterImg, msg) {
-        playSfx(sfxWin);
+        playSynth('win');
         monsterImg.classList.add('shake-effect'); playHitEffect(monsterImg, '#ffd45a');
         document.getElementById('battle-controls-judge').style.display = 'none';
         battleSay(msg);
@@ -3762,7 +3841,7 @@
             return;
         }
         if(isWin) {
-            playSfx(sfxWin);
+            playSynth('win');
             const hit = () => { monsterImg.classList.add('shake-effect'); playHitEffect(monsterImg, '#ffd45a'); };
             // 有裝飛劍：劍先飛過去再打中
             const flew = flySwordStrike(s, monsterImg);
@@ -9254,7 +9333,6 @@
         const stage = document.getElementById('duel-stage');
         const rep = duel.sides[attKey].rep;
         const sword = rep ? getItemData(equippedSwords(duelGearView(rep))[0] || '') : null;
-        playSfx(sfxWin);
         if (specialName) {
             const b = document.createElement('div');
             b.className = 'duel-special';
@@ -9314,6 +9392,7 @@
         } else {
             hit();
         }
+        if (hitMs) playSynth('swing');   // 沒有劍、也不是必殺：直接打中，只有打中的聲音
         const flash = document.getElementById('duel-flash');
         const fl = specialName ? 900 * slow : 400;
         flash.style.animation = 'flash ' + (fl / 1000) + 's';
@@ -9628,7 +9707,7 @@
         bossHit(plan.win.exp * plan.win.people.length + plan.lose.exp * plan.lose.people.length);
         saveQuiet();
         renderGrid();
-        if (leveledUp.length) { playSfx(sfxLevelUp); showLevelUpEffect('升級！', leveledUp.length > 1 ? leveledUp.length + ' 位弟子突破' : leveledUp[0]); } else playSfx(sfxGetItem);
+        if (leveledUp.length) { playSfx(sfxLevelUp); showLevelUpEffect('升級！', leveledUp.length > 1 ? leveledUp.length + ' 位弟子突破' : leveledUp[0]); } else playSynth('win');
 
         const each = duel.mode === 'sect' ? '每人 ' : '';
         const accText = function (g) { return g.accurate ? '（答題精準 ×' + DUEL_ACCURATE_MULT + '）' : ''; };
