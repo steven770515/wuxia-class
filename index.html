@@ -952,7 +952,7 @@
         </div>
     </div>
     <div class="grid-container" id="studentGrid"></div>
-    <div class="app-footer">宗門啟示錄 Steven 加強版 v11.1 · 2026-12-26　｜　原版：chunsheng612／GameWuxia（經作者同意改作與公開）</div>
+    <div class="app-footer">宗門啟示錄 Steven 加強版 v11.2 · 2026-12-30　｜　原版：chunsheng612／GameWuxia（經作者同意改作與公開）</div>
 </div>
 
 <!-- 戰鬥模態框 -->
@@ -1610,7 +1610,8 @@
                 <button class="pixel-btn action-btn-small" id="set-hs-map" onclick="hsRemap()">重新對座號</button>
                 <button class="pixel-btn action-btn-small minus" id="set-hs-off" onclick="dropLink()">停用</button>
             </div>
-            <p class="set-hint">存好以後，上面那排會多一顆「結算作業」，每天早上收完作業按一次。準時交齊的照「門派任務」的作業任務給獎；遲交、沒交隔天早上才扣，一天最多扣一次，扣到 0 為止。修為不扣，因為會影響同門的名次。這裡拿不到作業系統的帳號，也拿不到姓名，只有座號和有沒有交。某一位只想加、不想扣：按他卡片上的齒輪。</p>
+            <p class="set-hint">存好以後，上面那排會多一顆「結算作業」，每天早上收完作業按一次。需要登入時，在小視窗用 Google 登入，武俠會自動收到資料。若看到「複製」，請按它，回武俠按「改用貼上」，再把資料貼進框裡。</p>
+            <p class="set-hint">準時交齊的照「門派任務」的作業任務給獎。遲交、沒交隔天早上才扣，一天最多扣一次，扣到 0 為止。修為不扣，因為會影響同門的名次。武俠會收到座號、繳交狀態和作業名稱，拿不到作業系統的帳號和學生姓名。某一位只想加、不想扣，可以按他卡片上的齒輪。</p>
         </div>
         </div>
 
@@ -5404,22 +5405,22 @@
         block: ['瀏覽器擋住了小視窗', '網址列最右邊有一個小圖示，按它，選「一律允許」，再按一次「再試一次」。'],
         closed: ['沒有拿到資料', '作業系統的小視窗關掉了，可是沒有把資料交過來。'],
         slow: ['等太久了', '作業系統還沒回答，可能是網路慢。'],
-        login: ['作業系統還沒登入', '在剛剛跳出來的小視窗登入，登入好按「再試一次」。'],
+        login: ['請在作業系統的小視窗用 Google 登入', '登入後會自動收到資料。如果小視窗顯示「複製」，請按它，再回這裡按「改用貼上」，把資料貼進框裡。登入後沒反應，請按「再試一次」。'],
         pend: ['作業系統有紀錄還沒上傳', '現在結算會少算。先打開作業系統，等角落的「⚠ 未儲存」不見，再按「再試一次」。'],
         net: ['作業系統連不上雲端', '等一下再試。'],
         class: ['作業系統看不到這個班', '到設定 → 作業系統，看一下網址對不對。'],
         old: ['這份資料不是今天的', '再跟作業系統拿一次。'],
         other: ['這是別班的資料', '到設定 → 作業系統，看一下網址是不是你們班。']
     };
-    function hsFail(code) {
-        hsStop();
+    function hsPrompt(code) {
         const f = HS_FAIL[code] || HS_FAIL.closed;
         hsView(f[0], f[1], [['再試一次', 'success', hsOpen], ['改用貼上', '', hsPaste], ['關閉', '', hsClose]]);
     }
+    function hsFail(code) { hsStop(); hsPrompt(code); }
     // 兩邊不在同一個 Chrome 使用者時，小視窗拿不到登入狀態，改成複製貼上
     function hsPaste() {
         hsStop();
-        const el = hsView('用貼的', '在開著作業系統的那個瀏覽器打開下面這個網址，按「複製」，再貼到框裡。', [['關閉', '', hsClose]]);
+        const el = hsView('貼上結算資料', '已經複製資料的話，直接貼進框裡。還沒複製的話，請在已登入作業系統的瀏覽器打開下面的網址，按「複製」，再回來貼上。', [['關閉', '', hsClose]]);
         const link = settings.hw.url + '&for=wuxia', row = el(null, 'div', 'hs-link');
         el(row, 'span', '', link);
         const b = el(row, 'button', 'pixel-btn action-btn-small', '複製網址');
@@ -5438,6 +5439,12 @@
         ta.focus();
     }
     function hsGot(p) {
+        // 選 Google 帳號可能超過 20 秒。只停計時，保留原視窗和來源網址，等同一個視窗回傳。
+        if (p.err === 'login' && hsWait) {
+            clearInterval(hsWait.timer);
+            hsPrompt('login');
+            return;
+        }
         hsStop();
         if (p.err) { hsFail(p.err); return; }
         if (p.cls !== hsClass()) { hsFail('other'); return; }
